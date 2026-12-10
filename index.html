@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期货持仓盈亏看板</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#202b38;--muted:#748091;--line:#e6ebf0;--orange:#ef6b24;--green:#169b62;--red:#d94336}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}.wrap{max-width:1080px;margin:auto;padding:25px 18px 40px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--orange);font-weight:800}h1{font-size:clamp(24px,4vw,34px);margin:7px 0}.sub{font-size:13px;color:var(--muted);line-height:1.7}
+.status{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#c58b2c}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.section,.info{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 24px #18273a0b}.card{padding:16px}.label{font-size:12px;color:var(--muted);margin-bottom:8px}.value{font-size:clamp(20px,3vw,28px);font-weight:850;font-variant-numeric:tabular-nums}.loss{color:var(--green)}.profit{color:var(--red)}.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.section{overflow:hidden;margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}h2{font-size:16px;margin:0}.desc{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:7px;flex-wrap:wrap}
+button,select{border:1px solid var(--line);background:white;color:#475569;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700}button{cursor:pointer}.primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;padding:10px 18px;background:#fbfcfd;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}.meta b{color:#475569}
+.scroll{overflow-x:auto}table{width:100%;min-width:730px;border-collapse:collapse}th,td{padding:12px 14px;text-align:right;border-bottom:1px solid #eef1f4;font-size:13px;white-space:nowrap}th{font-size:11px;color:var(--muted);background:#fafbfc}th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border:0}.contract{font-weight:800}.small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.price{width:100px;border:1px solid #dfe5ea;border-radius:7px;padding:7px;text-align:right;font-size:13px}.pnl{font-weight:800}.total td{background:#fff8f3;font-weight:800;border-top:1px solid #f6dfd1}.note{padding:12px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+.charttools{display:flex;gap:7px;flex-wrap:wrap}.chartbox{height:300px;padding:8px 14px 14px;position:relative}canvas{width:100%;height:100%;display:block}.chartmeta{padding:10px 18px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px}.info{padding:16px}.info h3{font-size:14px;margin:0 0 10px}.info p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:86px 1fr 88px;gap:9px;align-items:center;font-size:11px}.bar{height:8px;background:#eef1f4;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px}.footer{text-align:center;color:#98a2ad;font-size:11px;padding-top:18px}
+@media(max-width:760px){.wrap{padding:16px 10px 28px}header{display:block}.status{display:inline-flex;margin-top:10px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:13px}.head{align-items:flex-start;flex-direction:column}.bottom{grid-template-columns:1fr}.chartbox{height:250px}}
+</style></head><body><main class="wrap">
+<header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
+<div class="grid">
+<div class="card"><div class="label">合计浮动盈亏</div><div class="value loss" id="total">-55,796 元</div><div class="hint">绿色亏损 / 红色盈利</div></div>
+<div class="card"><div class="label">总持仓</div><div class="value" id="lots">48 手</div><div class="hint">5 个合约，全部为多单</div></div>
+<div class="card"><div class="label">距离整体回本</div><div class="value" id="breakeven">55,796 元</div><div class="hint">按当前价格测算</div></div>
+<div class="card"><div class="label">最近刷新</div><div class="value" id="last" style="font-size:21px">等待报价</div><div class="hint" id="intervalHint">默认每 5 秒</div></div>
+</div>
+<section class="section"><div class="head"><div><h2>持仓明细</h2><div class="desc">报价自动更新；手动修改某个价格后，该合约暂时切换为手动报价。</div></div><div class="actions">
+<select id="interval"><option value="1">1 秒</option><option value="3">3 秒</option><option value="5" selected>5 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="30">30 秒</option></select>
+<button class="primary" id="refresh">立即刷新</button><button id="pause">暂停刷新</button><button id="resume">恢复自动报价</button></div></div>
+<div class="meta"><span>数据源：<b>东方财富公开期货行情</b></span><span>交易所：<b>大连商品交易所</b></span><span>请求时间：<b id="reqtime">—</b></span><span>行情时间：<b id="quotetime">等待数据</b></span></div>
+<div class="scroll"><table><thead><tr><th>合约</th><th>方向</th><th>持仓</th><th>开仓均价</th><th>最新价</th><th>浮动盈亏</th></tr></thead><tbody id="rows"></tbody><tfoot><tr class="total"><td>合计</td><td>多单</td><td>48 手</td><td>—</td><td>—</td><td id="sum">-55,796 元</td></tr></tfoot></table></div>
+<div class="note">计算公式：(最新价 − 开仓均价) × 手数 × 10 吨。未计手续费、滑点、已实现盈亏及资金变动。公开行情可能延迟或中断；接口失败时保留最后一次有效报价，不把旧价格冒充实时价。本页面不连接交易账户，不会下单。</div></section>
+<section class="section"><div class="head"><div><h2>盈亏趋势</h2><div class="desc">每次完整获取五个合约行情后记录一个采样点，曲线保存在当前浏览器本地。</div></div><div class="charttools"><select id="series"><option value="total">总浮动盈亏</option><option value="palm">棕榈油合计</option><option value="soy">豆油合计</option><option value="meal">豆粕</option><option value="p2709">棕榈油2709</option><option value="p2705">棕榈油2705</option><option value="y2709">豆油2709</option><option value="y2705">豆油2705</option><option value="m2705">豆粕2705</option></select><select id="range"><option value="5">近 5 分钟</option><option value="15" selected>近 15 分钟</option><option value="60">近 1 小时</option><option value="all">全部</option></select><button id="clear">清空趋势</button></div></div>
+<div class="chartmeta"><span id="chartlatest">等待有效行情采样</span><span id="samples">0 个采样点</span></div><div class="chartbox"><canvas id="chart"></canvas></div></section>
+<div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。</p></div></div>
+<div class="footer">公开静态网页 · 行情来自第三方公开接口 · 不构成交易建议</div>
+</main>
+<script>
+"use strict";
+const API="https://futsseapi.eastmoney.com";
+const ps=[
+{name:"棕榈油2709",code:"p2709",lots:5,avg:8740,price:8902},
+{name:"棕榈油2705",code:"p2705",lots:4,avg:9760.5,price:8760},
+{name:"豆油2709",code:"y2709",lots:20,avg:8002.5,price:8193},
+{name:"豆油2705",code:"y2705",lots:9,avg:8966.4,price:8362},
+{name:"豆粕2705",code:"m2705",lots:10,avg:3010.8,price:2935}];
+const initial=ps.map(x=>x.price),$=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("zh-CN"),money=n=>(n>0?"+":"")+fmt(n)+" 元",pnl=p=>(p.price-p.avg)*p.lots*10;
+let busy=false,paused=false,timer=null,lastOk=null,history=[];
+try{history=JSON.parse(localStorage.getItem("futures-board-history")||"[]");if(!Array.isArray(history))history=[];}catch(e){history=[];}
+function snap(){let o={};ps.forEach(p=>o[p.code]=pnl(p));o.total=ps.reduce((a,p)=>a+pnl(p),0);o.palm=o.p2709+o.p2705;o.soy=o.y2709+o.y2705;o.meal=o.m2705;return o;}
+function record(){history.push({t:Date.now(),v:snap()});history=history.slice(-2500);try{localStorage.setItem("futures-board-history",JSON.stringify(history));}catch(e){}draw();}
+function summary(){
+ let total=ps.reduce((a,p)=>a+pnl(p),0);$("total").textContent=money(total);$("total").className="value "+(total>=0?"profit":"loss");$("breakeven").textContent=fmt(Math.max(0,-total))+" 元";$("lots").textContent=ps.reduce((a,p)=>a+p.lots,0)+" 手";$("sum").textContent=money(total);$("sum").className=total>=0?"profit":"loss";
+ $("bars").innerHTML="";let max=Math.max(1,...ps.map(p=>Math.abs(pnl(p))));ps.forEach(p=>{let v=pnl(p),d=document.createElement("div");d.className="barrow";d.innerHTML="<span>"+p.name+"</span><div class='bar'><div class='fill' style='width:"+(Math.abs(v)/max*100)+"%;background:"+(v>=0?"var(--red)":"var(--green)")+"'></div></div><b class='"+(v>=0?"profit":"loss")+"'>"+fmt(v)+"</b>";$("bars").appendChild(d);});
+ ps.forEach((p,i)=>{let c=$("pnl"+i);if(c){c.textContent=money(pnl(p));c.className="pnl "+(pnl(p)>=0?"profit":"loss");}let input=document.querySelector("[data-i='"+i+"']");if(input&&document.activeElement!==input)input.value=p.price;});
+}
+function render(){ $("rows").innerHTML="";ps.forEach((p,i)=>{let tr=document.createElement("tr");tr.innerHTML="<td><span class='contract'>"+p.name+"</span><span class='small'>"+p.code+"</span></td><td>多</td><td>"+p.lots+" 手</td><td>"+p.avg+"</td><td><input class='price' type='number' step='0.1' value='"+p.price+"' data-i='"+i+"'><span class='small' id='source"+i+"'>等待行情</span></td><td class='pnl' id='pnl"+i+"'>—</td>";$("rows").appendChild(tr);});document.querySelectorAll(".price").forEach(el=>el.addEventListener("input",e=>{let i=+e.target.dataset.i,v=+e.target.value;ps[i].manual=true;if(e.target.value!==""&&v>0){ps[i].price=v;summary();$("source"+i).textContent="手动报价";}}));document.querySelectorAll(".price").forEach(el=>el.addEventListener("change",()=>record()));summary();}
+function status(kind,msg){$("dot").className="dot "+kind;$("status").textContent=msg;}
+function timefmt(x){if(!x)return"接口未提供";let s=String(x);if(/^\d{14}$/.test(s))return s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8)+" "+s.slice(8,10)+":"+s.slice(10,12)+":"+s.slice(12,14);if(/^\d{6}$/.test(s))return s.slice(0,2)+":"+s.slice(2,4)+":"+s.slice(4,6);return s;}
+async function refresh(){
+ if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="刷新中…";
+ try{let r=await fetch(API+"/list/114?orderBy=dm&sort=asc&pageIndex=0&pageSize=500&_="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let data=await r.json(),list=Array.isArray(data.list)?data.list:[],map=new Map(list.map(q=>[String(q.dm||"").toLowerCase(),q])),count=0,times=[];
+ ps.forEach((p,i)=>{let q=map.get(p.code),v=Number(q&&(q.p??q.price??q.trade));if(q&&v>0&&Number.isFinite(v)){count++;if(!p.manual)p.price=v;let t=q.utime??q.time??q.updateTime;if(t)times.push(p.name+":"+timefmt(t));$("source"+i).textContent=p.manual?"手动报价":timefmt(t);}});
+ if(!count)throw Error("接口响应但未匹配到目标合约");lastOk=new Date();$("last").textContent=lastOk.toLocaleTimeString("zh-CN",{hour12:false});$("reqtime").textContent=$("last").textContent;$("quotetime").textContent=times.join(" · ")||"接口未提供";
+ status(count===5?"ok":"",count===5?"行情接口已连接":"部分合约更新 "+count+"/5");if(count===5)record();summary();$("intervalHint").textContent="每 "+$("interval").value+" 秒请求";
+ }catch(e){status("bad","行情接口连接失败");$("intervalHint").textContent="保留最后有效报价："+e.message;}finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="立即刷新";}
+}
+function draw(){
+ let c=$("chart"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,rect.width),h=Math.max(200,rect.height);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ let key=$("series").value,range=$("range").value,cut=range==="all"?0:Date.now()-Number(range)*60000,pts=history.filter(x=>x.t>=cut&&Number.isFinite(x.v[key]));$("samples").textContent=pts.length+" 个采样点（本浏览器）";if(!pts.length){$("chartlatest").textContent="等待行情";return;}
+ let val=pts.map(x=>x.v[key]),lo=Math.min(...val),hi=Math.max(...val);if(lo===hi){lo-=1000;hi+=1000;}let pad={l:70,r:15,t:15,b:30},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b,x=i=>pad.l+(pts.length===1?pw/2:i/(pts.length-1)*pw),y=v=>pad.t+(hi-v)/(hi-lo)*ph;
+ ctx.font="11px Arial";ctx.textAlign="right";ctx.textBaseline="middle";for(let i=0;i<=4;i++){let v=hi-(hi-lo)*i/4,yy=pad.t+ph*i/4;ctx.strokeStyle="#e8edf1";ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.fillStyle="#748091";ctx.fillText((v/10000).toFixed(1)+"万",pad.l-8,yy);}
+ if(lo<0&&hi>0){ctx.setLineDash([4,4]);ctx.strokeStyle="#bac4ce";ctx.beginPath();ctx.moveTo(pad.l,y(0));ctx.lineTo(w-pad.r,y(0));ctx.stroke();ctx.setLineDash([]);}
+ ctx.strokeStyle="#ef6b24";ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(x(i),y(p.v[key])):ctx.moveTo(x(i),y(p.v[key])));ctx.stroke();let last=pts[pts.length-1],v=last.v[key];ctx.fillStyle="#ef6b24";ctx.beginPath();ctx.arc(x(pts.length-1),y(v),4,0,Math.PI*2);ctx.fill();
+ ctx.textAlign="center";ctx.textBaseline="top";for(let i=0;i<Math.min(5,pts.length);i++){let j=Math.round(i*(pts.length-1)/Math.max(1,Math.min(5,pts.length)-1));ctx.fillStyle="#748091";ctx.fillText(new Date(pts[j].t).toLocaleTimeString("zh-CN",{hour12:false}),x(j),h-23);}
+ $("chartlatest").textContent=$("series").selectedOptions[0].textContent+"："+money(v)+" · "+new Date(last.t).toLocaleTimeString("zh-CN",{hour12:false});
+}
+function schedule(){if(timer)clearInterval(timer);if(!paused){let s=+$("interval").value;timer=setInterval(refresh,s*1000);$("intervalHint").textContent="每 "+s+" 秒请求";}else timer=null;}
+$("refresh").onclick=refresh;$("interval").onchange=schedule;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"恢复刷新":"暂停刷新";schedule();};$("resume").onclick=()=>{ps.forEach((p,i)=>{p.manual=false;p.price=initial[i];});summary();refresh();};$("series").onchange=draw;$("range").onchange=draw;$("clear").onclick=()=>{history=[];try{localStorage.removeItem("futures-board-history");}catch(e){}draw();};window.onresize=draw;
+render();draw();refresh();schedule();
+</script></body></html>
