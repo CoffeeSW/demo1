@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:10:01.014917+00:00",
+  "updated_at": "2026-12-10T04:12:26.946656+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -56,6 +56,14 @@
           "unit": "million bushels",
           "mom_pct": -4.76,
           "yoy_pct": -4.76
+        },
+        "average_price": {
+          "value": 12.1,
+          "previous": 12.0,
+          "prior_year": 10.5,
+          "unit": "$/bushel",
+          "mom_pct": 0.83,
+          "yoy_pct": 15.24
         }
       },
       "bias": {
@@ -89,6 +97,14 @@
           "mom_pct": -12.01,
           "yoy_pct": -16.54
         },
+        "production": {
+          "value": 32945.0,
+          "previous": 32945.0,
+          "prior_year": 30576.0,
+          "unit": "million pounds",
+          "mom_pct": 0.0,
+          "yoy_pct": 7.75
+        },
         "imports": {
           "value": 700.0,
           "previous": 700.0,
@@ -105,6 +121,14 @@
           "mom_pct": -0.3,
           "yoy_pct": 8.53
         },
+        "biofuel_use": {
+          "value": 17800.0,
+          "previous": 17800.0,
+          "prior_year": 14900.0,
+          "unit": "million pounds",
+          "mom_pct": 0.0,
+          "yoy_pct": 19.46
+        },
         "exports": {
           "value": 400.0,
           "previous": 400.0,
@@ -120,6 +144,14 @@
           "unit": "million pounds",
           "mom_pct": -5.51,
           "yoy_pct": 16.46
+        },
+        "average_price": {
+          "value": 68.0,
+          "previous": 70.0,
+          "prior_year": 64.08,
+          "unit": "cents/lb",
+          "mom_pct": -2.86,
+          "yoy_pct": 6.12
         }
       },
       "bias": {
@@ -151,6 +183,14 @@
           "unit": "thousand short tons",
           "mom_pct": -26.0,
           "yoy_pct": -16.33
+        },
+        "production": {
+          "value": 65800.0,
+          "previous": 65800.0,
+          "prior_year": 62608.0,
+          "unit": "thousand short tons",
+          "mom_pct": 0.0,
+          "yoy_pct": 5.1
         },
         "imports": {
           "value": 1000.0,
@@ -188,7 +228,7 @@
           "value": 340.0,
           "previous": 340.0,
           "prior_year": 325.32,
-          "unit": "thousand short tons",
+          "unit": "$/short ton",
           "mom_pct": 0.0,
           "yoy_pct": 4.51
         }
@@ -208,25 +248,137 @@
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
     },
     "palm": {
+      "status": "available",
+      "report_month": "2026-10",
+      "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
+      "release_date": "2026-12-10T00:00:00+00:00",
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
+      "article_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1255-october-2026",
+      "metrics": {
+        "production_cpo": {
+          "value": 2153701.0,
+          "previous": 2116950.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 1.74,
+          "yoy_pct": null
+        },
+        "total_stocks": {
+          "value": 3622690.0,
+          "previous": 3510554.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 3.19,
+          "yoy_pct": null
+        },
+        "exports": {
+          "value": 1712053.0,
+          "previous": 1097074.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 56.06,
+          "yoy_pct": null
+        },
+        "biodiesel_exports": {
+          "value": 5406.0,
+          "previous": 2930.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 84.51,
+          "yoy_pct": null
+        },
+        "imports": {
+          "value": 26227.0,
+          "previous": 58064.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": -54.83,
+          "yoy_pct": null
+        },
+        "ffb_price": {
+          "value": 47.11,
+          "previous": 50.44,
+          "prior_year": null,
+          "unit": "RM / 1% OER equivalent",
+          "mom_pct": -6.6,
+          "yoy_pct": null
+        }
+      },
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
       "label": "马来西亚棕榈油",
-      "status": "metadata_only",
-      "report_title": "October 2026",
-      "report_date": null,
-      "metrics": {},
       "bias": {
-        "bias": "数据待更新",
-        "detail": "当前没有足够的连续官方数据可供比较。",
+        "bias": "多空分化",
+        "detail": "指标变化方向不一致，暂不形成单边判断；production_cpo环比1.74%（增加偏空）；total_stocks环比3.19%（增加偏空）；imports环比54.83%（减少偏多）。",
         "score": 0,
-        "evidence": [],
+        "evidence": [
+          "production_cpo环比1.74%（增加偏空）",
+          "total_stocks环比3.19%（增加偏空）",
+          "imports环比54.83%（减少偏多）",
+          "exports环比56.06%（增加偏多）"
+        ],
         "method": "仅比较同一官方报告中本期与上期估值；库存/产量/进口增加偏空，出口/压榨/消费/生物燃料用量增加偏多。"
       },
-      "source_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1255-october-2026",
-      "source_name": "MPOB",
-      "message": "已找到MPOB月报目录，但官方统计表链接尚未出现。",
-      "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
+      "consensus": "未接入可追溯市场一致预期，不作预期差比较。",
+      "source_name": "Malaysian Palm Oil Board（MPOB）"
     }
   },
-  "mpob_history": [],
+  "mpob_history": [
+    {
+      "report_month": "2026-10",
+      "metrics": {
+        "production_cpo": {
+          "value": 2153701.0,
+          "previous": 2116950.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 1.74,
+          "yoy_pct": null
+        },
+        "total_stocks": {
+          "value": 3622690.0,
+          "previous": 3510554.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 3.19,
+          "yoy_pct": null
+        },
+        "exports": {
+          "value": 1712053.0,
+          "previous": 1097074.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 56.06,
+          "yoy_pct": null
+        },
+        "biodiesel_exports": {
+          "value": 5406.0,
+          "previous": 2930.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 84.51,
+          "yoy_pct": null
+        },
+        "imports": {
+          "value": 26227.0,
+          "previous": 58064.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": -54.83,
+          "yoy_pct": null
+        },
+        "ffb_price": {
+          "value": 47.11,
+          "previous": 50.44,
+          "prior_year": null,
+          "unit": "RM / 1% OER equivalent",
+          "mom_pct": -6.6,
+          "yoy_pct": null
+        }
+      },
+      "report_date": "2026-12-10T00:00:00+00:00",
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10"
+    }
+  ],
   "reports": {
     "wasde": {
       "status": "available",
@@ -237,12 +389,12 @@
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
     "mpob": {
-      "status": "metadata_only",
-      "title": "October 2026",
+      "status": "available",
+      "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
       "report_month": "2026-10",
-      "release_date": null,
-      "url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1255-october-2026",
-      "message": "已找到MPOB月报目录，但官方统计表链接尚未出现。"
+      "release_date": "2026-12-10T00:00:00+00:00",
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
     },
     "nass_crop_progress": {
       "status": "available",
@@ -262,32 +414,24 @@
     },
     "nass_crop_production": {
       "status": "available",
-      "title": "South Carolina Crop Production Report (Monthly)",
-      "release_date": "2025-09-26T12:00:00+0000",
-      "url": "https://esmis.nal.usda.gov/sites/default/release-files/9s162v719/j9604193p/6w926b629/AMS_2789.PDF",
+      "title": "South Carolina Crop Production Report",
+      "release_date": "2024-03-21T12:00:00+0000",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/5712m658s/cn69nr26h/vd66xn096/CO_GR210.TXT",
       "files": [
-        "https://esmis.nal.usda.gov/sites/default/release-files/9s162v719/j9604193p/6w926b629/AMS_2789.PDF"
+        "https://esmis.nal.usda.gov/sites/default/release-files/5712m658s/cn69nr26h/vd66xn096/CO_GR210.TXT"
       ],
-      "publication_id": "1611",
+      "publication_id": "924",
       "publication_identifier": [
-        "AMS_2789"
+        "CO_GR210"
       ],
       "message": "来自 USDA ESMIS 公开发布记录。"
     },
     "usda_export_sales": {
-      "status": "available",
-      "title": "National Weekly Pork Report FOB Omaha - Comprehensive",
-      "release_date": "2025-09-29T12:00:00+0000",
-      "url": "https://esmis.nal.usda.gov/sites/default/release-files/mk61rs54d/s1786n71m/8623kz99p/AMS_2681.PDF",
-      "files": [
-        "https://esmis.nal.usda.gov/sites/default/release-files/mk61rs54d/s1786n71m/8623kz99p/AMS_2681.PDF"
-      ],
-      "publication_id": "2303",
-      "publication_identifier": [
-        "lsdlm_pk681",
-        "AMS_2681"
-      ],
-      "message": "来自 USDA ESMIS 公开发布记录。"
+      "status": "link_only",
+      "title": "USDA Weekly Export Sales",
+      "release_date": null,
+      "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program",
+      "message": "USDA FAS官方每周出口销售报告入口；当前看板未接入其需授权的数据查询接口，因此不显示未经核验的周度数量。"
     },
     "eia": {
       "status": "link_only",
@@ -300,10 +444,10 @@
   },
   "source_status": {
     "wasde": "available",
-    "mpob": "metadata_only",
+    "mpob": "available",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
-    "export_sales": "available"
+    "export_sales": "link_only"
   },
   "method": "官方报告原始数值优先。环比为同一报告当前估值与上期估值比较；同比仅在可匹配上一年度同口径数据时计算。方向判断是规则化供需线索，不是价格预测。所有指标保留原报告单位。",
   "official_links": [
