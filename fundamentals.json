@@ -1,0 +1,75 @@
+{
+  "updated_at": null,
+  "commodities": {
+    "soybeans": {
+      "label": "美国大豆",
+      "status": "pending",
+      "metrics": {},
+      "bias": {
+        "bias": "数据待更新",
+        "detail": "等待USDA WASDE官方数据。"
+      }
+    },
+    "soy_oil": {
+      "label": "美国豆油",
+      "status": "pending",
+      "metrics": {},
+      "bias": {
+        "bias": "数据待更新",
+        "detail": "等待USDA WASDE官方数据。"
+      }
+    },
+    "soy_meal": {
+      "label": "美国豆粕",
+      "status": "pending",
+      "metrics": {},
+      "bias": {
+        "bias": "数据待更新",
+        "detail": "等待USDA WASDE官方数据。"
+      }
+    },
+    "palm": {
+      "label": "马来西亚棕榈油",
+      "status": "pending",
+      "metrics": {},
+      "bias": {
+        "bias": "数据待更新",
+        "detail": "等待MPOB官方月报。"
+      }
+    }
+  },
+  "mpob_history": [],
+  "reports": {},
+  "source_status": {},
+  "market_expectations": {
+    "status": "not_available",
+    "message": "尚无可追溯市场一致预期。"
+  },
+  "method": "官方报告原始数值优先；环比为同一报告当前估值与上期估值比较；同比仅在可匹配上一年度同口径数据时计算。所有指标保留原报告单位。",
+  "official_links": [
+    {
+      "name": "MPOB马来西亚棕榈油月度报告",
+      "url": "https://bepi.mpob.gov.my/index.php/monthly-release"
+    },
+    {
+      "name": "USDA WASDE供需报告",
+      "url": "https://usda.azureedge.us/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report"
+    },
+    {
+      "name": "USDA ESMIS公开报告数据库",
+      "url": "https://esmis.nal.usda.gov/"
+    },
+    {
+      "name": "USDA出口销售报告",
+      "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program"
+    },
+    {
+      "name": "USDA NASS Quick Stats",
+      "url": "https://www.nass.usda.gov/Quick_Stats/"
+    },
+    {
+      "name": "EIA能源数据",
+      "url": "https://www.eia.gov/opendata/"
+    }
+  ]
+}
