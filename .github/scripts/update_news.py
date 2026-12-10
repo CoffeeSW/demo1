@@ -459,6 +459,8 @@ def parse_wasde_xls(raw: bytes) -> dict:
                 "unit": unit, "mom_pct": pct_change(current, previous),
                 "yoy_pct": pct_change(current, prior_year),
             }
+    print("DEBUG WASDE sheets:", book.sheet_names())
+    print("DEBUG WASDE parsed:", json.dumps(result, ensure_ascii=False)[:9000])
     for key, val in result.items():
         if len(val.get("metrics", {})) < 2:
             print("WARN WASDE sparse section:", key, list(val.get("metrics", {}).keys()))
@@ -557,6 +559,7 @@ def fetch_mpob() -> dict:
                 if period:
                     candidates.append((period, urllib.parse.urljoin(base, href), text))
         if not candidates:
+            print("DEBUG MPOB archive links:", links.links[:25])
             return {"status": "unavailable", "message": "MPOB官方月报目录暂未提供可识别的月报链接。", "url": archive_url}
         candidates.sort(key=lambda x: (x[0][0], x[0][1]), reverse=True)
         period, article_url, article_title = candidates[0]
@@ -564,6 +567,7 @@ def fetch_mpob() -> dict:
         ap = LinkParser()
         ap.feed(article_html)
         report_link = next((urllib.parse.urljoin(base, href) for text, href in ap.links if "web_report1.php" in href), None)
+        print("DEBUG MPOB article:", article_url, "links:", ap.links[:20], "report_link:", report_link)
         if not report_link:
             return {"status": "metadata_only", "report_month": f"{period[0]}-{period[1]:02d}",
                     "title": article_title or f"MPOB {period[0]}-{period[1]:02d}",
