@@ -1,0 +1,52 @@
+{
+  "updated_at": null,
+  "summary": "等待首次定时采集。页面上线后将自动拉取公开RSS资讯。",
+  "items": [],
+  "analysis": {
+    "palm": {
+      "bias": "等待资讯",
+      "detail": "等待棕榈油相关资讯。",
+      "evidence": [],
+      "count": 0,
+      "caveat": "规则化初筛，不构成交易信号。"
+    },
+    "soy_oil": {
+      "bias": "等待资讯",
+      "detail": "等待豆油相关资讯。",
+      "evidence": [],
+      "count": 0,
+      "caveat": "规则化初筛，不构成交易信号。"
+    },
+    "soy_meal": {
+      "bias": "等待资讯",
+      "detail": "等待豆粕相关资讯。",
+      "evidence": [],
+      "count": 0,
+      "caveat": "规则化初筛，不构成交易信号。"
+    }
+  },
+  "source_status": {
+    "successful_feeds": 0,
+    "total_feeds": 0,
+    "errors": []
+  },
+  "method": "RSS采集 + 标题/摘要关键词初筛；非人工研报，也未调用生成式AI。",
+  "official_links": [
+    {
+      "name": "MPOB棕榈油行业月度数据",
+      "url": "https://bepi.mpob.gov.my/"
+    },
+    {
+      "name": "USDA WASDE供需报告",
+      "url": "https://usda.azureedge.us/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report"
+    },
+    {
+      "name": "USDA NASS报告入口",
+      "url": "https://www.nass.usda.gov/Publications/"
+    },
+    {
+      "name": "EIA能源资讯与数据",
+      "url": "https://www.eia.gov/"
+    }
+  ]
+}
