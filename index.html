@@ -16,6 +16,15 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 .chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0 18px 14px;font-size:12px}.chart-legend li{display:flex;align-items:center;gap:6px}.chart-legend li::before{content:"";width:12px;border-top:3px solid var(--series-color)}
 .bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px}.info{padding:16px}.info h3{font-size:14px;margin:0 0 10px}.info p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:86px 1fr 88px;gap:9px;align-items:center;font-size:11px}.bar{height:8px;background:#eef1f4;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px}.footer{text-align:center;color:#98a2ad;font-size:11px;padding-top:18px}
 @media(max-width:760px){.wrap{padding:14px 10px 28px}header{display:block;margin-bottom:12px}.status{display:inline-flex;margin-top:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.card{padding:11px;min-width:0}.value,.hint,.meta{overflow-wrap:anywhere}.head{align-items:flex-start;flex-direction:column;gap:8px;padding:12px}.meta,.note{padding:9px 12px}.bottom{grid-template-columns:minmax(0,1fr)}.chartbox{height:235px;padding:2px 4px 5px}.chartmeta,.chart-legend{padding-inline:12px}.positions :is(th,td){padding-inline:9px}.price{width:80px}}
+@media(max-width:760px){
+ .positions table{table-layout:fixed}
+ .positions th:nth-child(1){width:94px}
+ .positions th:nth-child(2){width:86px}
+ .positions th:nth-child(3){width:106px}
+ .positions th:nth-child(4),.positions th:nth-child(5){width:54px}
+ .positions th:nth-child(9){width:120px}
+ .positions th:nth-child(10){width:134px}
+}
 
 .news-summary{padding:14px 18px;background:#fffaf5;border-bottom:1px solid #f4e6db;font-size:13px;line-height:1.75;color:#475569}
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px}
@@ -26,6 +35,8 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 .news-evidence{padding-left:17px;margin:8px 0 0;color:#718096;font-size:11px;line-height:1.6}
 .news-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .news-list{display:grid;gap:0}
+.news-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;padding:12px 16px 16px;color:var(--muted);font-size:12px}
+.news-pagination[hidden]{display:none}.news-pagination button{min-height:40px}.news-pagination button:disabled{opacity:.5;cursor:default}
 .news-item{padding:13px 18px;border-top:1px solid #eef1f4}
 .news-item:first-child{border-top:0}
 .news-title{font-size:13px;font-weight:750;line-height:1.6;color:#243547;text-decoration:none}
@@ -77,12 +88,18 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 <div class="meta"><span>数据源：<b>东方财富公开期货行情</b></span><span>交易所：<b>大连商品交易所</b></span><span>请求时间：<b id="reqtime">—</b></span><span>最近行情（北京时间）：<b id="quotetime">等待数据</b></span></div>
 <div class="scroll" tabindex="0" role="region" aria-label="持仓和实时报价表格">
  <table>
-  <thead><tr><th scope="col">合约</th><th scope="col">方向</th><th scope="col">持仓</th><th scope="col">开仓均价</th><th scope="col">昨结</th><th scope="col">今开</th><th scope="col">日内最高 / 最低</th><th scope="col">最新价</th><th scope="col">当日涨跌幅</th><th scope="col">浮动盈亏</th></tr></thead>
+  <thead><tr><th scope="col">合约</th><th scope="col">当日涨跌幅</th><th scope="col">浮动盈亏</th><th scope="col">方向</th><th scope="col">持仓</th><th scope="col">开仓均价</th><th scope="col">昨结</th><th scope="col">今开</th><th scope="col">日内最高 / 最低</th><th scope="col">最新价</th></tr></thead>
   <tbody id="rows"></tbody>
-  <tfoot><tr class="total"><td>合计</td><td>多单</td><td>48 手</td><td colspan="6">—</td><td id="sum">-55,796 元</td></tr></tfoot>
+  <tfoot><tr class="total"><td>合计</td><td>—</td><td id="sum">-55,796 元</td><td>多单</td><td>48 手</td><td colspan="5">—</td></tr></tfoot>
  </table>
 </div>
 <div class="note">价格单位为元/吨，当日涨跌幅相对上一交易日结算价。手动改价用于持仓盈亏试算，当日涨跌幅按行情报价显示。浮动盈亏 = (最新价 − 开仓均价) × 手数 × 10 吨，未计手续费、滑点、已实现盈亏及资金变动。公开行情可能延迟，接口失败时保留最后一次有效行情。本页面不连接交易账户，也不会下单。</div></section>
+
+<section class="section" id="pnlSection">
+ <div class="head"><div><h2>盈亏趋势</h2><div class="desc">每次完整获取五个合约行情后记录一个采样点，曲线保存在当前浏览器本地。</div></div><div class="charttools"><select id="series" aria-label="盈亏趋势合约"><option value="total">总浮动盈亏</option><option value="palm">棕榈油合计</option><option value="soy">豆油合计</option><option value="meal">豆粕</option><option value="p2709">棕榈油2709</option><option value="p2705">棕榈油2705</option><option value="y2709">豆油2709</option><option value="y2705">豆油2705</option><option value="m2705">豆粕2705</option></select><select id="range" aria-label="盈亏趋势时间范围"><option value="5">近 5 分钟</option><option value="15" selected>近 15 分钟</option><option value="60">近 1 小时</option><option value="all">全部</option></select><button id="clear">清空趋势</button></div></div>
+ <div class="chartmeta"><span id="chartlatest">等待有效行情采样</span><span id="samples">0 个采样点</span></div>
+ <div class="chartbox"><canvas id="chart" role="img" aria-label="选中持仓的浮动盈亏走势"></canvas><p class="chart-empty" id="chartEmpty">所选时间范围暂无盈亏采样</p></div>
+</section>
 
 <section class="section" id="priceSection">
  <div class="head">
@@ -91,12 +108,6 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
  </div>
  <div class="chartmeta"><span id="priceLatest">等待有效行情采样</span><span id="priceSamples">0 个采样点</span></div>
  <div class="chartbox"><canvas id="priceChart" role="img" aria-label="选中合约的价格走势"></canvas><p class="chart-empty" id="priceChartEmpty">所选时间范围暂无有效行情采样</p></div>
-</section>
-
-<section class="section" id="pnlSection">
- <div class="head"><div><h2>盈亏趋势</h2><div class="desc">每次完整获取五个合约行情后记录一个采样点，曲线保存在当前浏览器本地。</div></div><div class="charttools"><select id="series" aria-label="盈亏趋势合约"><option value="total">总浮动盈亏</option><option value="palm">棕榈油合计</option><option value="soy">豆油合计</option><option value="meal">豆粕</option><option value="p2709">棕榈油2709</option><option value="p2705">棕榈油2705</option><option value="y2709">豆油2709</option><option value="y2705">豆油2705</option><option value="m2705">豆粕2705</option></select><select id="range" aria-label="盈亏趋势时间范围"><option value="5">近 5 分钟</option><option value="15" selected>近 15 分钟</option><option value="60">近 1 小时</option><option value="all">全部</option></select><button id="clear">清空趋势</button></div></div>
- <div class="chartmeta"><span id="chartlatest">等待有效行情采样</span><span id="samples">0 个采样点</span></div>
- <div class="chartbox"><canvas id="chart" role="img" aria-label="选中持仓的浮动盈亏走势"></canvas><p class="chart-empty" id="chartEmpty">所选时间范围暂无盈亏采样</p></div>
 </section>
 
 <section class="section" id="comparisonSection">
@@ -134,10 +145,15 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
  <div class="news-summary" id="newsSummary">正在读取最新农业期货资讯……</div>
  <div class="news-grid" id="newsAnalysis"></div>
  <div class="head" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px">
-  <div><h2 style="font-size:14px">最新资讯</h2><div class="desc">按发布时间排序；没有新消息时保留来源时间，不重复编造新闻。</div></div>
+  <div><h2 id="newsListTitle" tabindex="-1" style="font-size:14px">最新资讯</h2><div class="desc">按发布时间排序；没有新消息时保留来源时间，不重复编造新闻。</div></div>
   <span class="desc" id="newsCount">0 条</span>
  </div>
  <div class="news-list" id="newsList"><div class="news-empty">正在加载资讯……</div></div>
+ <nav class="news-pagination" id="newsPagination" aria-label="资讯分页" hidden>
+  <button type="button" id="newsPrevious" aria-controls="newsList" disabled>上一页</button>
+  <span id="newsPageStatus" aria-live="polite"></span>
+  <button type="button" id="newsNext" aria-controls="newsList" disabled>下一页</button>
+ </nav>
  <div class="news-sources" id="newsOfficialLinks"></div>
  <div class="news-foot" id="newsMethod">研判说明：等待数据。资讯聚合与关键词研判仅作信息参考，不构成交易建议。</div>
 </section>
@@ -184,10 +200,11 @@ function summary(){
 }
 function render(){
  $("rows").innerHTML=ps.map((p,i)=>`<tr>
-  <td><span class="contract">${p.name}</span><span class="small">${p.code}</span></td><td>多</td><td>${p.lots} 手</td><td>${p.avg}</td>
+  <td><span class="contract">${p.name}</span><span class="small">${p.code}</span></td>
+  <td class="market-change" id="change${i}">—</td><td class="pnl" id="pnl${i}">—</td>
+  <td>多</td><td>${p.lots} 手</td><td>${p.avg}</td>
   <td id="settlement${i}">—</td><td id="open${i}">—</td><td id="dayRange${i}">—</td>
   <td><input class="price" type="number" step="0.1" value="${p.price}" data-i="${i}" aria-label="${p.name} 最新价"><span class="small" id="source${i}">等待行情</span><span class="small" id="manualSource${i}" hidden></span></td>
-  <td class="market-change" id="change${i}">—</td><td class="pnl" id="pnl${i}">—</td>
  </tr>`).join("");
  document.querySelectorAll(".price").forEach(input=>{
   input.addEventListener("input",()=>{
@@ -353,7 +370,8 @@ async function loadFundamentals(){
  }
 }
 
-let newsLoading=false,newsData=null,newsTimer=null;
+const newsPageSize=5;
+let newsLoading=false,newsData=null,newsTimer=null,newsPage=1;
 function newsEscape(value){
  return String(value==null?"":value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
 }
@@ -383,11 +401,18 @@ function renderNewsList(data){
  const filter=$("newsFilter").value||"all";
  const all=Array.isArray(data.items)?data.items:[];
  const list=filter==="all"?all:all.filter(function(x){return x.tag===filter;});
+ const pageCount=Math.max(1,Math.ceil(list.length/newsPageSize));
+ newsPage=Math.max(1,Math.min(newsPage,pageCount));
+ const offset=(newsPage-1)*newsPageSize;
  $("newsCount").textContent=list.length+" 条";
+ $("newsPagination").hidden=pageCount===1;
+ $("newsPageStatus").textContent="第 "+newsPage+" / "+pageCount+" 页";
+ $("newsPrevious").disabled=newsPage===1;
+ $("newsNext").disabled=newsPage===pageCount;
  if(!list.length){
   $("newsList").innerHTML='<div class="news-empty">'+(all.length?"当前分类暂无匹配资讯。":"本轮没有可展示的新消息；请查看数据源状态或稍后重试。")+'</div>';
  }else{
-  $("newsList").innerHTML=list.map(function(item){
+  $("newsList").innerHTML=list.slice(offset,offset+newsPageSize).map(function(item){
    const url=newsSafeUrl(item.url);
    const title=newsEscape(item.title||"未命名资讯");
    const source=newsEscape(item.source||"来源未注明");
@@ -395,6 +420,13 @@ function renderNewsList(data){
    return '<article class="news-item"><a class="news-title" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a><div class="news-meta"><span>'+source+'</span><span>'+newsDate(item.published_at)+'</span><span class="news-tag">'+newsTagName(item.tag)+'</span><a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#d66a2c;text-decoration:none">查看原文 ↗</a></div>'+(snippet?'<p class="news-snippet">'+snippet+'</p>':"")+'</article>';
   }).join("");
  }
+}
+function changeNewsPage(step){
+ newsPage+=step;
+ renderNewsList(newsData);
+ const heading=$("newsListTitle");
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:"start"});
 }
 function renderOfficialLinks(links){
  const arr=Array.isArray(links)?links:[];
@@ -539,6 +571,10 @@ $("priceSeries").innerHTML=ps.map(p=>'<option value="'+p.code+'">'+p.name+'</opt
 $("comparisonLegend").innerHTML=ps.map((p,i)=>'<li style="--series-color:'+contractColors[i]+'">'+p.name+'</li>').join("");
 $("priceSeries").onchange=drawPrices;$("priceRange").onchange=drawPrices;
 $("comparisonRange").onchange=drawComparison;window.addEventListener("resize",drawCharts);
-$("newsRefreshBtn").onclick=loadNews;$("newsFilter").onchange=function(){if(newsData)renderNewsList(newsData);};$("fundRefreshBtn").onclick=loadFundamentals;
+$("newsRefreshBtn").onclick=loadNews;
+$("newsFilter").onchange=()=>{newsPage=1;if(newsData)renderNewsList(newsData);};
+$("newsPrevious").onclick=()=>changeNewsPage(-1);
+$("newsNext").onclick=()=>changeNewsPage(1);
+$("fundRefreshBtn").onclick=loadFundamentals;
 render();drawCharts();refresh();schedule();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
 </script></body></html>
