@@ -37,6 +37,29 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 .news-sources a:hover{color:var(--orange);text-decoration:underline}
 @media(max-width:760px){.news-grid{grid-template-columns:1fr}.news-toolbar{width:100%}.news-toolbar select{flex:1}}
 
+
+.fund-summary{padding:12px 18px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:12px;line-height:1.7;color:#596879}
+.fund-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 16px}
+.fund-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-width:0}
+.fund-card h3{font-size:14px;margin:0 0 5px}
+.fund-sub{font-size:10px;color:#84909d;line-height:1.6;margin-bottom:10px}
+.fund-bias{display:inline-block;border-radius:99px;background:#f1f4f6;padding:5px 9px;font-size:11px;font-weight:800;margin-bottom:9px}
+.fund-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fund-metric{border:1px solid #eef1f4;border-radius:9px;padding:9px;min-width:0}
+.fund-metric b{display:block;font-size:11px;color:#6b7785;font-weight:600;margin-bottom:5px}
+.fund-metric strong{display:block;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fund-metric small{display:block;font-size:10px;color:#7d8996;margin-top:4px;line-height:1.5}
+.fund-detail{font-size:11px;line-height:1.7;color:#5f6d7c;margin:10px 0 0}
+.fund-link{display:inline-block;margin-top:9px;font-size:11px;color:#d66a2c;text-decoration:none}
+.fund-link:hover{text-decoration:underline}
+.fund-reports{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 16px 14px}
+.fund-report{border:1px solid var(--line);border-radius:10px;padding:10px}
+.fund-report b{display:block;font-size:11px;margin-bottom:5px}
+.fund-report span{display:block;font-size:10px;color:#7d8996;line-height:1.5}
+.fund-report a{display:inline-block;font-size:10px;color:#d66a2c;margin-top:6px;text-decoration:none}
+.fund-foot{padding:11px 18px;border-top:1px solid var(--line);font-size:10px;color:#8994a0;line-height:1.7}
+@media(max-width:760px){.fund-grid{grid-template-columns:1fr}.fund-reports{grid-template-columns:1fr}.fund-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body><main class="wrap">
 <header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
 <div class="grid">
@@ -52,9 +75,26 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 <div class="scroll"><table><thead><tr><th>合约</th><th>方向</th><th>持仓</th><th>开仓均价</th><th>最新价</th><th>浮动盈亏</th></tr></thead><tbody id="rows"></tbody><tfoot><tr class="total"><td>合计</td><td>多单</td><td>48 手</td><td>—</td><td>—</td><td id="sum">-55,796 元</td></tr></tfoot></table></div>
 <div class="note">计算公式：(最新价 − 开仓均价) × 手数 × 10 吨。未计手续费、滑点、已实现盈亏及资金变动。公开行情可能延迟或中断；接口失败时保留最后一次有效报价，不把旧价格冒充实时价。本页面不连接交易账户，不会下单。</div></section>
 
+
+<section class="section" id="fundamentalsSection">
+ <div class="head">
+  <div><h2>核心基本面数据</h2><div class="desc">以 USDA WASDE、MPOB 官方报告为主；显示原始数值、环比和可获得的同比。</div></div>
+  <div class="news-toolbar"><button id="fundRefreshBtn" class="primary">刷新基本面</button></div>
+ </div>
+ <div class="meta"><span>数据更新时间：<b id="fundUpdated">等待首次更新</b></span><span>官方数据状态：<b id="fundSourceStatus">等待连接</b></span><span>市场一致预期：<b>暂未接入可追溯数据</b></span></div>
+ <div class="fund-summary" id="fundSummary">正在读取官方供需数据……</div>
+ <div class="fund-grid" id="fundCards"><div class="news-empty">正在读取基本面数据……</div></div>
+ <div class="head" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px">
+  <div><h2 style="font-size:14px">官方报告跟踪</h2><div class="desc">报告发布时间与原始文件入口；数据暂不可解析时仍保留官方链接。</div></div>
+ </div>
+ <div class="fund-reports" id="fundReports"></div>
+ <div class="news-sources" id="fundOfficialLinks"></div>
+ <div class="fund-foot" id="fundMethod">计算方法：等待数据。环比使用同一报告内前期估值；同比仅在同口径数据可匹配时显示。方向判断是供需线索，不是价格预测。</div>
+</section>
+
 <section class="section" id="newsSection">
  <div class="head">
-  <div><h2>农业期货资讯与市场研判</h2><div class="desc">聚合棕榈油、豆油、豆粕及 USDA、能源宏观资讯；标题可点击查看原文。</div></div>
+  <div><h2>最新资讯与新闻线索</h2><div class="desc">聚合棕榈油、豆油、豆粕及 USDA、能源宏观资讯；新闻关键词只作线索，供需判断以官方数据区为准。</div></div>
   <div class="news-toolbar">
    <select id="newsFilter" aria-label="资讯分类">
     <option value="all">全部资讯</option><option value="palm">棕榈油</option><option value="soy_oil">豆油</option><option value="soy_meal">豆粕</option><option value="usda">USDA报告</option><option value="macro">宏观能源</option><option value="general">其他相关</option>
@@ -108,6 +148,92 @@ async function refresh(){
  if(!count)throw Error("接口响应但未匹配到目标合约");lastOk=new Date();$("last").textContent=lastOk.toLocaleTimeString("zh-CN",{hour12:false});$("reqtime").textContent=$("last").textContent;$("quotetime").textContent=times.join(" · ")||"接口未提供";
  status(count===5?"ok":"",count===5?"行情接口已连接":"部分合约更新 "+count+"/5");if(count===5)record();summary();$("intervalHint").textContent="每 "+$("interval").value+" 秒请求";
  }catch(e){status("bad","行情接口连接失败");$("intervalHint").textContent="保留最后有效报价："+e.message;}finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="立即刷新";}
+}
+
+
+let fundamentalLoading=false,fundamentalData=null,fundamentalTimer=null;
+function fundNum(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return "—";
+ return Number(value).toLocaleString("zh-CN",{maximumFractionDigits:2});
+}
+function fundPct(value){
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return "同比/环比暂不可得";
+ const n=Number(value);
+ return (n>0?"+":"")+n.toFixed(2)+"%";
+}
+function fundStatus(status){
+ return ({available:"已取得官方数据",stale:"沿用上次有效数据",metadata_only:"已找到报告，数值解析待完善",unavailable:"官方数据暂不可用",pending:"等待采集"})[status]||"状态待确认";
+}
+function fundDate(value){
+ if(!value)return "日期未提供";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?newsEscape(value):d.toLocaleString("zh-CN",{hour12:false});
+}
+function renderFundamentals(data){
+ const cards=data.commodities||{};
+ const defs=[
+  {key:"palm",title:"马来西亚棕榈油",metrics:[["production_cpo","CPO产量"],["total_stocks","棕榈油总库存"],["exports","棕榈油出口"],["imports","棕榈油进口"]]},
+  {key:"soybeans",title:"美国大豆",metrics:[["production","产量"],["crush","压榨量"],["exports","出口量"],["ending_stocks","期末库存"]]},
+  {key:"soy_oil",title:"美国豆油",metrics:[["production","产量"],["biofuel_use","生物燃料用量"],["exports","出口量"],["ending_stocks","期末库存"]]},
+  {key:"soy_meal",title:"美国豆粕",metrics:[["production","产量"],["domestic_use","国内消费"],["exports","出口量"],["ending_stocks","期末库存"]]}
+ ];
+ $("fundCards").innerHTML=defs.map(function(def){
+  const c=cards[def.key]||{},m=c.metrics||{},bias=c.bias||{};
+  const metrics=def.metrics.map(function(pair){
+   const v=m[pair[0]];
+   if(!v||v.value===null||v.value===undefined)return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>—</strong><small>本期官方数值暂不可用</small></div>';
+   const prev=v.previous===null||v.previous===undefined?"—":fundNum(v.previous);
+   const mom=v.mom_pct===null||v.mom_pct===undefined?"—":fundPct(v.mom_pct);
+   const yoy=v.yoy_pct===null||v.yoy_pct===undefined?"—":fundPct(v.yoy_pct);
+   return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(v.unit||c.unit||"原报告口径")+'<br>上期：'+prev+' · 环比：'+mom+'<br>同比：'+yoy+'</small></div>';
+  }).join("");
+  const report=c.report_title||"最新可用官方报告";
+  const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:"");
+  const evidence=Array.isArray(bias.evidence)&&bias.evidence.length?'<p class="fund-detail">'+bias.evidence.map(newsEscape).join("；")+'</p>':"";
+  const link=c.source_url?'<a class="fund-link" href="'+newsSafeUrl(c.source_url)+'" target="_blank" rel="noopener noreferrer">查看官方报告 ↗</a>':"";
+  const status=fundStatus(c.status||"unavailable");
+  return '<article class="fund-card"><h3>'+newsEscape(c.label||def.title)+'</h3><div class="fund-sub">'+newsEscape(report)+period+'<br>发布日期：'+fundDate(c.report_date)+' · '+status+'</div><div class="fund-bias">'+newsEscape(bias.bias||"数据待更新")+'</div><div class="fund-metrics">'+metrics+'</div><p class="fund-detail">'+newsEscape(bias.detail||c.message||"等待官方数据。")+'</p>'+evidence+'<p class="fund-detail">市场一致预期：'+newsEscape(c.consensus||"未接入可追溯来源，不作预期差比较。")+'</p>'+link+'</article>';
+ }).join("");
+ const reports=data.reports||{};
+ const reportDefs=[
+  ["nass_crop_progress","USDA NASS 作物生长进度"],
+  ["nass_crop_production","USDA NASS 作物产量报告"],
+  ["usda_export_sales","USDA 每周出口销售"]
+ ];
+ $("fundReports").innerHTML=reportDefs.map(function(pair){
+  const r=reports[pair[0]]||{};
+  const url=r.url?newsSafeUrl(r.url):"#";
+  return '<div class="fund-report"><b>'+pair[1]+'</b><span>'+newsEscape(r.title||"报告元数据暂不可用")+'</span><span>发布日期：'+fundDate(r.release_date)+'</span><span>'+fundStatus(r.status||"unavailable")+'</span>'+(r.url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">打开原始报告 ↗</a>':"")+'</div>';
+ }).join("");
+ const links=Array.isArray(data.official_links)?data.official_links:[];
+ $("fundOfficialLinks").innerHTML=links.map(function(item){
+  return '<a href="'+newsSafeUrl(item.url)+'" target="_blank" rel="noopener noreferrer">'+newsEscape(item.name)+' ↗</a>';
+ }).join("");
+ const st=data.source_status||{};
+ $("fundUpdated").textContent=data.updated_at?fundDate(data.updated_at):"等待首次采集";
+ $("fundSourceStatus").textContent="WASDE："+fundStatus(st.wasde)+" · MPOB："+fundStatus(st.mpob);
+ $("fundSummary").textContent="USDA WASDE："+((reports.wasde||{}).title||"报告数据待获取")+"；MPOB："+((reports.mpob||{}).report_month||"最新月份待确认")+"。数值保留原报告单位；未接入市场一致预期时不会显示虚构的预期差。";
+ $("fundMethod").textContent="方法说明："+(data.method||"官方报告原始数值优先。")+" 方向标签只表示供需变化线索，不代表价格必然涨跌。";
+}
+async function loadFundamentals(){
+ if(fundamentalLoading)return;
+ fundamentalLoading=true;
+ $("fundRefreshBtn").disabled=true;
+ $("fundRefreshBtn").textContent="更新中…";
+ try{
+  const response=await fetch("./fundamentals.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("基本面数据 HTTP "+response.status);
+  const data=await response.json();
+  fundamentalData=data;
+  renderFundamentals(data);
+ }catch(err){
+  $("fundSourceStatus").textContent="读取失败";
+  $("fundSummary").textContent="暂时无法读取官方基本面数据："+err.message+"。请稍后重试。";
+ }finally{
+  fundamentalLoading=false;
+  $("fundRefreshBtn").disabled=false;
+  $("fundRefreshBtn").textContent="刷新基本面";
+ }
 }
 
 let newsLoading=false,newsData=null,newsTimer=null;
@@ -199,6 +325,6 @@ function draw(){
 }
 function schedule(){if(timer)clearInterval(timer);if(!paused){let s=+$("interval").value;timer=setInterval(refresh,s*1000);$("intervalHint").textContent="每 "+s+" 秒请求";}else timer=null;}
 $("refresh").onclick=refresh;$("interval").onchange=schedule;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"恢复刷新":"暂停刷新";schedule();};$("resume").onclick=()=>{ps.forEach((p,i)=>{p.manual=false;p.price=initial[i];});summary();refresh();};$("series").onchange=draw;$("range").onchange=draw;$("clear").onclick=()=>{history=[];try{localStorage.removeItem("futures-board-history");}catch(e){}draw();};window.onresize=draw;
-$("newsRefreshBtn").onclick=loadNews;$("newsFilter").onchange=function(){if(newsData)renderNewsList(newsData);};
-render();draw();refresh();schedule();loadNews();newsTimer=setInterval(loadNews,600000);
+$("newsRefreshBtn").onclick=loadNews;$("newsFilter").onchange=function(){if(newsData)renderNewsList(newsData);};$("fundRefreshBtn").onclick=loadFundamentals;
+render();draw();refresh();schedule();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
 </script></body></html>
