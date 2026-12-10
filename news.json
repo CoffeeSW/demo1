@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-10T03:48:36.149761+00:00",
-  "summary": "本轮采集到 25 条近期开源资讯；usda 5 条、macro 15 条、soy_oil 1 条、palm 4 条。优先关注下方与持仓品种直接相关的报告和供需消息。",
+  "updated_at": "2026-12-10T03:50:19.344619+00:00",
+  "summary": "本轮采集到 12 条近期开源资讯；macro 7 条、soy_meal 1 条、palm 4 条。优先关注下方与持仓品种直接相关的报告和供需消息。",
   "items": [
-    {
-      "title": "Broiler Hatchery",
-      "url": "https://usda.library.cornell.edu/concern/publications/gm80hv35d",
-      "source": "USDA NASS｜农业报告",
-      "published_at": "2026-12-09T20:00:00+00:00",
-      "summary": "Broiler Hatchery - released December 9, 2026, 3:00 PM EST.",
-      "tag": "usda"
-    },
     {
       "title": "In-state refineries supply most of the transportation fuels consumed in Alaska",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
@@ -24,7 +16,7 @@
       "source": "新浪财经_金融信息服务商",
       "published_at": "2026-12-09T01:42:21+00:00",
       "summary": "豆菜粕：盘面退升水 关注8月USDA报告 新浪财经_金融信息服务商",
-      "tag": "usda"
+      "tag": "soy_meal"
     },
     {
       "title": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
@@ -32,30 +24,6 @@
       "source": "EIA｜能源资讯",
       "published_at": "2026-12-08T14:00:00+00:00",
       "summary": "Arizona is one of the fastest-growing states in the country by population, leading to growing demand for transportation fuel. It is also the only state in PADD 5 without any operating petroleum refineries, receiving refined products via pipeline from Southern California, New Mexico, and Texas.",
-      "tag": "macro"
-    },
-    {
-      "title": "MXV-Index giảm phiên thứ ba liên tiếp, giá bạc và dầu đậu tương giảm mạnh - Vietnam.vn",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdXFvZUVDTUdaYWtRZnRoRnZDWHpCWHM2NUZYRHBoN2tkeVVCdll1T1JyTDBCRjl0UjRNdldoN2Q3a2hHNVdCWGhFZUNjYjVqN2UwWVI3YjdhR1JlV3hoMDVwdWxVdWxuQVEyYmxGWVVOOUk5VHFhRTdjUjd4aEYwdXpTTEFNeC1ST0xXMDJMUWpzMlJTSXdCbVE5R0IyOExkMXRv?oc=5",
-      "source": "Vietnam.vn",
-      "published_at": "2026-12-08T05:43:17+00:00",
-      "summary": "MXV-Index giảm phiên thứ ba liên tiếp, giá bạc và dầu đậu tương giảm mạnh Vietnam.vn",
-      "tag": "soy_oil"
-    },
-    {
-      "title": "USDA Launches NASSlabs and Debuts AgStatBot",
-      "url": "https://www-origin.nass.usda.gov/newsroom/2026/usda-launches-nasslabs-and-debuts-agstatbot",
-      "source": "USDA NASS｜新闻",
-      "published_at": "2026-12-08T05:00:00+00:00",
-      "summary": "Contact: nass-media@usda.gov USDA Launches NASSlabs and Debuts AgStatBot New public beta page invites users to try experimental tools for finding and using agricultural statistics (Washington D.C., December 8, 2026) – The U.S. Department of Agriculture’s National Agricultural Statistics Service (NASS) today launched NASSLabs, a public beta page created so users can try new tools and share feedback while the tools are still in development. The page debuts with AgStatBot, an experimental tool that uses super intellig",
-      "tag": "usda"
-    },
-    {
-      "title": "Pacific Northwest refineries supply transportation fuel across the West Coast",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68584",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-07T14:00:00+00:00",
-      "summary": "The Pacific Northwest (PNW) is home to one of the West Coast's most important refining centers, supplying Washington and Oregon as well as other West Coast states with transportation fuels such as gasoline, distillate fuel oil, and jet fuel. The PNW's five refineries are all located along Washington's Puget Sound. Combined, their atmospheric distillation capacity totals around 650,000 barrels per calendar day (a measure of capacity under normal operating conditions), about 27% of total refining capacity on the West",
       "tag": "macro"
     },
     {
@@ -91,14 +59,6 @@
       "tag": "palm"
     },
     {
-      "title": "Natural gas generation set summer record as renewables gained market share",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68564",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-03T14:00:00+00:00",
-      "summary": "U.S. electric power sector generation reached a record high this summer (June–September), in part because record-high temperatures led to increased space cooling demand. Increases in generation from natural gas and renewables met the elevated demand.",
-      "tag": "macro"
-    },
-    {
       "title": "Nevada relies on neighboring states for its transport fuels",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68546",
       "source": "EIA｜能源资讯",
@@ -115,35 +75,11 @@
       "tag": "macro"
     },
     {
-      "title": "USDA Requests Producer Input on Organic Agriculture Practices & Production",
-      "url": "https://www-origin.nass.usda.gov/newsroom/2026/usda-requests-producer-input-organic-agriculture-practices-production",
-      "source": "USDA NASS｜新闻",
-      "published_at": "2026-12-01T05:00:00+00:00",
-      "summary": "Contact: NASS-Media@usda.gov USDA Requests Producer Input on Organic Agriculture Practices & Production WASHINGTON, D.C., December 1, 2026 – The U.S. Department of Agriculture’s (USDA) National Agricultural Statistics Service (NASS) will conduct the 2026 Organic Price Survey to gather data on organic production and sales in the United States. This effort is critical to help determine the economic impact of organic agricultural production on the nation. The results will be available in late 2027. In early December, ",
-      "tag": "usda"
-    },
-    {
       "title": "California is a large and changing fuel market",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68544",
       "source": "EIA｜能源资讯",
       "published_at": "2026-11-30T14:00:00+00:00",
       "summary": "California is the anchor of the transportation fuels market for the West Coast of the United States—also known as Petroleum Administration for Defense District 5 (PADD 5). Our recently released study on West Coast Transportation Fuel Markets examines the market transformations ongoing in PADD 5 and California's large role within the market.",
-      "tag": "macro"
-    },
-    {
-      "title": "Global electricity generation more than doubled from 2000 to 2025",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68525",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-27T14:00:00+00:00",
-      "summary": "The world generated 31.8 trillion kilowatthours (kWh) of electricity in 2025, more than double the 15.1 trillion kWh generated in 2000, according to our recently updated International Energy Statistics data. This growth in global electricity generation is driven by increasing electricity demand from global population and economic growth, and an increase in global median household income.",
-      "tag": "macro"
-    },
-    {
-      "title": "Almost 60% of primary energy used for electricity is lost to conversion and transmission",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68504",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-25T14:00:00+00:00",
-      "summary": "In 2025, the United States consumed 34 quadrillion British thermal units (quads) of primary energy to deliver 14 quads of electricity sales to end users, with nearly 60% lost. About 95% of the losses came from converting primary energy into electricity, mostly due to lost heat from burning coal and natural gas. The remaining 5% was lost in the course of delivering electricity across grid infrastructure to homes and businesses.",
       "tag": "macro"
     },
     {
@@ -155,58 +91,18 @@
       "tag": "macro"
     },
     {
-      "title": "Oil flows through Middle East chokepoints increased in the third quarter",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-19T14:00:00+00:00",
-      "summary": "Collective oil shipments through key chokepoints around the Middle East increased by 19% in the third quarter of 2026 (3Q26), according to our recently published Global Energy Security Data.",
-      "tag": "macro"
-    },
-    {
-      "title": "U.S. natural gas inventories end injection season above normal levels",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68484",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-18T14:00:00+00:00",
-      "summary": "Working natural gas in storage in the Lower 48 states ended the natural gas injection season at 3,810 billion cubic feet (Bcf), exceeding the five-year average by almost 2%, according to estimates based on data from our Weekly Natural Gas Storage Report released on November 12. Injection season runs April 1–October 31, the months of typically lower natural gas demand.",
-      "tag": "macro"
-    },
-    {
-      "title": "How does EIA account for small differences between energy supply and demand data?",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68464",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-17T14:00:00+00:00",
-      "summary": "EIA uses over 60 surveys to collect data on the U.S. energy sector's supply and demand. In theory, supply and demand should balance. In practice, we often have small differences between our total supply and total demand figures.",
-      "tag": "macro"
-    },
-    {
-      "title": "Hydropower generation in the Southwest fell to record lows this summer",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68445",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-13T14:00:00+00:00",
-      "summary": "Prolonged drought conditions affecting the Colorado River Basin led to record low hydropower generation this summer in the Southwestern electricity supply region, which includes Arizona, New Mexico, and small parts of Nevada and California. Hydropower generation from April through August 2026 was 19% lower than during the same period last year and 28% lower than the 10-year average, according to the latest data from our Form EIA-923 survey",
-      "tag": "macro"
-    },
-    {
       "title": "EIA forecasts Alaskan crude oil production to grow 13% in 2027",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68444",
       "source": "EIA｜能源资讯",
       "published_at": "2026-11-12T14:00:00+00:00",
       "summary": "After decades of decline, crude oil production in Alaska is growing, driven by two projects on Alaska's North Slope. In our latest Short-Term Energy Outlook, we expect a 23,000 barrels per day (b/d) (6%) increase in 2026, followed by a 60,000 b/d (13%) rise in 2027. At a forecast 505,000 b/d in 2027, output would be the most since 2014.",
       "tag": "macro"
-    },
-    {
-      "title": "USDA NASS pilots text and email invitations for secure online survey reporting",
-      "url": "https://www-origin.nass.usda.gov/newsroom/2026/usda-nass-pilots-text-and-email-invitations-secure-online-survey-reporting",
-      "source": "USDA NASS｜新闻",
-      "published_at": "2026-11-09T05:00:00+00:00",
-      "summary": "Contact: nass-media@usda.gov USDA NASS pilots text and email invitations for secure online survey reporting New approach will test easier access while keeping producer choice at the center (Washington, D.C., November 9, 2026) –The U.S. Department of Agriculture’s National Agricultural Statistics Service (NASS) today announced a program that gives selected agricultural producers a new way to access and complete their surveys online. Participants will receive a survey invitation by text message or email and use multi",
-      "tag": "usda"
     }
   ],
   "analysis": {
     "palm": {
-      "bias": "偏多线索",
-      "detail": "本轮标题/摘要中出现库存下降、出口改善、减产或需求增强等偏多关键词。",
+      "bias": "多空交织",
+      "detail": "本轮资讯同时出现偏多和偏空关键词，暂不据此给出单边方向。",
       "evidence": [
         "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 - e南洋"
       ],
@@ -217,14 +113,14 @@
       "bias": "中性观察",
       "detail": "本轮没有足够明确的供需方向关键词，暂不作方向判断。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "这是基于公开新闻标题/摘要的关键词初筛，不等同于报告数据核验或交易信号；需结合实际数值、市场预期和盘面反应判断。"
     },
     "soy_meal": {
       "bias": "中性观察",
       "detail": "本轮没有足够明确的供需方向关键词，暂不作方向判断。",
       "evidence": [],
-      "count": 0,
+      "count": 1,
       "caveat": "这是基于公开新闻标题/摘要的关键词初筛，不等同于报告数据核验或交易信号；需结合实际数值、市场预期和盘面反应判断。"
     }
   },
