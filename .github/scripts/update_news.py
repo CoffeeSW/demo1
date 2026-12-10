@@ -27,6 +27,7 @@ OFFICIAL_FEEDS = [
     ("USDA NASS｜农业报告", "https://www.nass.usda.gov/rss/reports.xml", "usda"),
     ("USDA NASS｜新闻", "https://www.nass.usda.gov/rss/news.xml", "usda"),
     ("EIA｜能源资讯", "https://www.eia.gov/rss/todayinenergy.xml", "macro"),
+    ("EIA｜能源公告", "https://www.eia.gov/rss/press_rss.xml", "macro"),
 ]
 
 def clean_text(value: str) -> str:
@@ -124,7 +125,7 @@ def is_relevant(item: dict) -> bool:
         "soy_oil": ["soybean oil", "soy oil", "soyoil", "biodiesel", "biofuel", "豆油", "生物柴油", "大豆油"],
         "soy_meal": ["soybean meal", "soy meal", "soybean", "豆粕", "豆菜粕", "菜粕", "大豆", "压榨"],
         "usda": ["soybean", "oilseed", "wasde", "export sales", "crop production", "grain", "大豆", "油籽", "豆油", "豆粕", "棕榈油", "玉米", "小麦", "作物", "农产品"],
-        "macro": ["crude oil", "petroleum", "diesel", "biodiesel", "biofuel", "oil prices", "fuel prices", "原油", "油价", "生物柴油", "燃料价格"],
+        "macro": ["crude oil", "crude prices", "oil prices", "petroleum stocks", "petroleum production", "petroleum exports", "diesel prices", "biodiesel", "biofuel", "renewable diesel", "原油", "油价", "柴油价格", "生物柴油", "可再生柴油"],
         "general": ["棕榈油", "豆油", "豆粕", "大豆", "油籽", "压榨", "库存", "出口", "生物柴油", "原油"],
     }
     return any(term in text for term in terms.get(tag, terms["general"]))
