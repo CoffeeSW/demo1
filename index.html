@@ -165,7 +165,7 @@ function fundStatus(status){
  return ({available:"已取得官方数据",stale:"沿用上次有效数据",metadata_only:"已找到报告，数值解析待完善",link_only:"官方入口已接入，数值接口待接入",unavailable:"官方数据暂不可用",pending:"等待采集"})[status]||"状态待确认";
 }
 function fundUnit(unit){
- return ({"million bushels":"百万蒲式耳","million pounds":"百万磅","thousand short tons":"千短吨","tonnes":"吨","RM / 1% OER equivalent":"林吉特/1% OER","$/bushel":"美元/蒲式耳","cents/lb":"美分/磅","$/short ton":"美元/短吨"})[unit]||unit||"原报告口径";
+ return ({"million bushels":"百万蒲式耳","million pounds":"百万磅","thousand short tons":"千短吨","tonnes":"吨","RM / 1% OER equivalent":"林吉特/1% OER","$/bushel":"美元/蒲式耳","cents/lb":"美分/磅","$/short ton":"美元/短吨","thousand barrels per day":"千桶/日","thousand barrels":"千桶"})[unit]||unit||"原报告口径";
 }
 function fundDate(value){
  if(!value)return "日期未提供";
@@ -178,7 +178,8 @@ function renderFundamentals(data){
   {key:"palm",title:"马来西亚棕榈油",metrics:[["production_cpo","CPO产量"],["total_stocks","棕榈油总库存"],["exports","棕榈油出口"],["imports","棕榈油进口"]]},
   {key:"soybeans",title:"美国大豆",metrics:[["production","产量"],["crush","压榨量"],["exports","出口量"],["ending_stocks","期末库存"]]},
   {key:"soy_oil",title:"美国豆油",metrics:[["production","产量"],["biofuel_use","生物燃料用量"],["exports","出口量"],["ending_stocks","期末库存"]]},
-  {key:"soy_meal",title:"美国豆粕",metrics:[["production","产量"],["domestic_use","国内消费"],["exports","出口量"],["ending_stocks","期末库存"]]}
+  {key:"soy_meal",title:"美国豆粕",metrics:[["production","产量"],["domestic_use","国内消费"],["exports","出口量"],["ending_stocks","期末库存"]]},
+  {key:"energy",title:"能源与生物柴油",metrics:[["biodiesel_production","美国生物柴油产量"],["commercial_crude_stocks","美国商业原油库存"]]}
  ];
  $("fundCards").innerHTML=defs.map(function(def){
   const c=cards[def.key]||{},m=c.metrics||{},bias=c.bias||{};
@@ -201,7 +202,8 @@ function renderFundamentals(data){
  const reportDefs=[
   ["nass_crop_progress","USDA NASS 作物生长进度"],
   ["nass_crop_production","USDA NASS 作物产量报告"],
-  ["usda_export_sales","USDA 每周出口销售"]
+  ["usda_export_sales","USDA 每周出口销售"],
+  ["eia","EIA 能源与生物柴油数据"]
  ];
  $("fundReports").innerHTML=reportDefs.map(function(pair){
   const r=reports[pair[0]]||{};
@@ -215,7 +217,7 @@ function renderFundamentals(data){
  const st=data.source_status||{};
  $("fundUpdated").textContent=data.updated_at?fundDate(data.updated_at):"等待首次采集";
  $("fundSourceStatus").textContent="WASDE："+fundStatus(st.wasde)+" · MPOB："+fundStatus(st.mpob);
- $("fundSummary").textContent="USDA WASDE："+((reports.wasde||{}).title||"报告数据待获取")+"；MPOB："+((reports.mpob||{}).report_month||"最新月份待确认")+"。数值保留原报告单位；未接入市场一致预期时不会显示虚构的预期差。";
+ $("fundSummary").textContent="USDA WASDE："+((reports.wasde||{}).title||"报告数据待获取")+"；MPOB："+((reports.mpob||{}).report_month||"最新月份待确认")+"；EIA："+fundStatus(st.eia||"unavailable")+"。数值保留原报告单位；未接入市场一致预期时不会显示虚构的预期差。";
  $("fundMethod").textContent="方法说明："+(data.method||"官方报告原始数值优先。")+" 方向标签只表示供需变化线索，不代表价格必然涨跌。";
 }
 async function loadFundamentals(){
