@@ -791,8 +791,6 @@ def fetch_eia_crude_stocks() -> dict:
         for row in parser.rows:
             if not row:
                 continue
-            if row[0].strip() == f"{NOW.year}-Dec":
-                print("DEBUG EIA CRUDE DEC ROW:", row)
             match = re.match(r"\s*(20\d{2})-([A-Za-z]{3})\s*$", row[0])
             if not match:
                 continue
@@ -802,11 +800,13 @@ def fetch_eia_crude_stocks() -> dict:
                 continue
             # EIA weekly series rows contain alternating date and value cells after the YYYY-Mmm label.
             for i in range(1, len(row) - 1, 2):
-                day_match = re.match(r"\s*(\d{1,2})/\d{1,2}\s*$", row[i])
+                day_match = re.match(r"\s*(\d{1,2})/(\d{1,2})\s*$", row[i])
                 value = parse_number(row[i + 1])
                 if day_match and value is not None:
                     try:
-                        day = int(day_match.group(1))
+                        date_month, day = int(day_match.group(1)), int(day_match.group(2))
+                        if date_month != month:
+                            continue
                         values.append((dt.date(year, month, day), value))
                     except ValueError:
                         pass
