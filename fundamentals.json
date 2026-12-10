@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-10T05:49:22.046356+00:00",
+  "updated_at": "2026-12-10T18:58:06.951823+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
       "status": "available",
       "report_title": "World Agricultural Supply and Demand Estimates",
-      "report_date": "2026-11-10T12:00:00+0000",
+      "report_date": "2026-12-10T12:00:00+0000",
       "market_year": "2026/27",
       "unit": "million bushels",
       "metrics": {
@@ -21,10 +21,10 @@
         },
         "production": {
           "value": 4574.0,
-          "previous": 4562.0,
+          "previous": 4574.0,
           "prior_year": 4261.0,
           "unit": "million bushels",
-          "mom_pct": 0.26,
+          "mom_pct": 0.0,
           "yoy_pct": 7.35,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
@@ -40,41 +40,41 @@
           "change_label": "较上月报告"
         },
         "crush": {
-          "value": 2780.0,
+          "value": 2760.0,
           "previous": 2780.0,
           "prior_year": 2646.0,
           "unit": "million bushels",
-          "mom_pct": 0.0,
-          "yoy_pct": 5.06,
+          "mom_pct": -0.72,
+          "yoy_pct": 4.31,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "exports": {
-          "value": 1720.0,
-          "previous": 1695.0,
+          "value": 1740.0,
+          "previous": 1720.0,
           "prior_year": 1515.0,
           "unit": "million bushels",
-          "mom_pct": 1.47,
-          "yoy_pct": 13.53,
+          "mom_pct": 1.16,
+          "yoy_pct": 14.85,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "ending_stocks": {
           "value": 300.0,
-          "previous": 315.0,
+          "previous": 300.0,
           "prior_year": 315.0,
           "unit": "million bushels",
-          "mom_pct": -4.76,
+          "mom_pct": 0.0,
           "yoy_pct": -4.76,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "average_price": {
           "value": 12.1,
-          "previous": 12.0,
+          "previous": 12.1,
           "prior_year": 10.5,
           "unit": "$/bushel",
-          "mom_pct": 0.83,
+          "mom_pct": 0.0,
           "yoy_pct": 15.24,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
@@ -82,16 +82,15 @@
       },
       "bias": {
         "bias": "多空分化",
-        "detail": "指标变化方向不一致，暂不形成单边判断；production环比0.26%（增加偏空）；ending_stocks环比4.76%（减少偏多）；exports环比1.47%（增加偏多）。",
-        "score": 1,
+        "detail": "指标变化方向不一致，暂不形成单边判断；exports环比1.16%（增加偏多）；crush环比0.72%（减少偏空）。",
+        "score": 0,
         "evidence": [
-          "production环比0.26%（增加偏空）",
-          "ending_stocks环比4.76%（减少偏多）",
-          "exports环比1.47%（增加偏多）"
+          "exports环比1.16%（增加偏多）",
+          "crush环比0.72%（减少偏空）"
         ],
         "method": "仅比较同一官方报告中本期与上期估值；库存/产量/进口增加偏空，出口/压榨/消费/生物燃料用量增加偏多。"
       },
-      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf",
       "source_name": "USDA WASDE / ESMIS",
       "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
@@ -100,27 +99,27 @@
       "label": "美国豆油",
       "status": "available",
       "report_title": "World Agricultural Supply and Demand Estimates",
-      "report_date": "2026-11-10T12:00:00+0000",
+      "report_date": "2026-12-10T12:00:00+0000",
       "market_year": "2026/27",
       "unit": "million pounds",
       "metrics": {
         "beginning_stocks": {
           "value": 1458.0,
-          "previous": 1657.0,
+          "previous": 1458.0,
           "prior_year": 1747.0,
           "unit": "million pounds",
-          "mom_pct": -12.01,
+          "mom_pct": 0.0,
           "yoy_pct": -16.54,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "production": {
-          "value": 32945.0,
+          "value": 32885.0,
           "previous": 32945.0,
           "prior_year": 30576.0,
           "unit": "million pounds",
-          "mom_pct": 0.0,
-          "yoy_pct": 7.75,
+          "mom_pct": -0.18,
+          "yoy_pct": 7.55,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
@@ -135,22 +134,22 @@
           "change_label": "较上月报告"
         },
         "domestic_use": {
-          "value": 33005.0,
-          "previous": 33105.0,
+          "value": 32955.0,
+          "previous": 33005.0,
           "prior_year": 30411.0,
           "unit": "million pounds",
-          "mom_pct": -0.3,
-          "yoy_pct": 8.53,
+          "mom_pct": -0.15,
+          "yoy_pct": 8.37,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "biofuel_use": {
           "value": 17800.0,
           "previous": 17800.0,
-          "prior_year": 14900.0,
+          "prior_year": 14828.0,
           "unit": "million pounds",
           "mom_pct": 0.0,
-          "yoy_pct": 19.46,
+          "yoy_pct": 20.04,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
@@ -165,21 +164,21 @@
           "change_label": "较上月报告"
         },
         "ending_stocks": {
-          "value": 1698.0,
-          "previous": 1797.0,
+          "value": 1688.0,
+          "previous": 1698.0,
           "prior_year": 1458.0,
           "unit": "million pounds",
-          "mom_pct": -5.51,
-          "yoy_pct": 16.46,
+          "mom_pct": -0.59,
+          "yoy_pct": 15.78,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "average_price": {
           "value": 68.0,
-          "previous": 70.0,
+          "previous": 68.0,
           "prior_year": 64.08,
           "unit": "cents/lb",
-          "mom_pct": -2.86,
+          "mom_pct": 0.0,
           "yoy_pct": 6.12,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
@@ -187,15 +186,16 @@
       },
       "bias": {
         "bias": "多空分化",
-        "detail": "指标变化方向不一致，暂不形成单边判断；ending_stocks环比5.51%（减少偏多）；domestic_use环比0.30%（减少偏空）。",
-        "score": 0,
+        "detail": "指标变化方向不一致，暂不形成单边判断；production环比0.18%（减少偏多）；ending_stocks环比0.59%（减少偏多）；domestic_use环比0.15%（减少偏空）。",
+        "score": 1,
         "evidence": [
-          "ending_stocks环比5.51%（减少偏多）",
-          "domestic_use环比0.30%（减少偏空）"
+          "production环比0.18%（减少偏多）",
+          "ending_stocks环比0.59%（减少偏多）",
+          "domestic_use环比0.15%（减少偏空）"
         ],
         "method": "仅比较同一官方报告中本期与上期估值；库存/产量/进口增加偏空，出口/压榨/消费/生物燃料用量增加偏多。"
       },
-      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf",
       "source_name": "USDA WASDE / ESMIS",
       "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
@@ -204,27 +204,27 @@
       "label": "美国豆粕",
       "status": "available",
       "report_title": "World Agricultural Supply and Demand Estimates",
-      "report_date": "2026-11-10T12:00:00+0000",
+      "report_date": "2026-12-10T12:00:00+0000",
       "market_year": "2026/27",
       "unit": "thousand short tons",
       "metrics": {
         "beginning_stocks": {
-          "value": 333.0,
-          "previous": 450.0,
+          "value": 340.0,
+          "previous": 333.0,
           "prior_year": 398.0,
           "unit": "thousand short tons",
-          "mom_pct": -26.0,
-          "yoy_pct": -16.33,
+          "mom_pct": 2.1,
+          "yoy_pct": -14.57,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
         "production": {
-          "value": 65800.0,
+          "value": 65543.0,
           "previous": 65800.0,
-          "prior_year": 62608.0,
+          "prior_year": 62590.0,
           "unit": "thousand short tons",
-          "mom_pct": 0.0,
-          "yoy_pct": 5.1,
+          "mom_pct": -0.39,
+          "yoy_pct": 4.72,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
@@ -239,12 +239,12 @@
           "change_label": "较上月报告"
         },
         "domestic_use": {
-          "value": 44033.0,
-          "previous": 44100.0,
-          "prior_year": 43374.0,
+          "value": 43783.0,
+          "previous": 44033.0,
+          "prior_year": 43349.0,
           "unit": "thousand short tons",
-          "mom_pct": -0.15,
-          "yoy_pct": 1.52,
+          "mom_pct": -0.57,
+          "yoy_pct": 1.0,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
@@ -260,11 +260,11 @@
         },
         "ending_stocks": {
           "value": 400.0,
-          "previous": 450.0,
-          "prior_year": 333.0,
+          "previous": 400.0,
+          "prior_year": 340.0,
           "unit": "thousand short tons",
-          "mom_pct": -11.11,
-          "yoy_pct": 20.12,
+          "mom_pct": 0.0,
+          "yoy_pct": 17.65,
           "previous_label": "上月报告估值",
           "change_label": "较上月报告"
         },
@@ -281,15 +281,15 @@
       },
       "bias": {
         "bias": "多空分化",
-        "detail": "指标变化方向不一致，暂不形成单边判断；ending_stocks环比11.11%（减少偏多）；domestic_use环比0.15%（减少偏空）。",
+        "detail": "指标变化方向不一致，暂不形成单边判断；production环比0.39%（减少偏多）；domestic_use环比0.57%（减少偏空）。",
         "score": 0,
         "evidence": [
-          "ending_stocks环比11.11%（减少偏多）",
-          "domestic_use环比0.15%（减少偏空）"
+          "production环比0.39%（减少偏多）",
+          "domestic_use环比0.57%（减少偏空）"
         ],
         "method": "仅比较同一官方报告中本期与上期估值；库存/产量/进口增加偏空，出口/压榨/消费/生物燃料用量增加偏多。"
       },
-      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+      "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf",
       "source_name": "USDA WASDE / ESMIS",
       "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
@@ -561,8 +561,8 @@
     "wasde": {
       "status": "available",
       "title": "World Agricultural Supply and Demand Estimates",
-      "release_date": "2026-11-10T12:00:00+0000",
-      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+      "release_date": "2026-12-10T12:00:00+0000",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796182/wasde1226.pdf",
       "parser": "WASDE XLS",
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
@@ -594,9 +594,12 @@
     "nass_crop_production": {
       "status": "available",
       "title": "Crop Production",
-      "release_date": "2026-11-10T00:00:00+00:00",
-      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
+      "release_date": "2026-12-10T00:00:00+00:00",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.pdf",
       "files": [
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.zip",
         "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
         "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
         "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.zip",
@@ -624,12 +627,9 @@
         "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.pdf",
         "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.txt",
         "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.zip",
-        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.pdf",
-        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.txt",
-        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.zip",
-        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
-        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
-        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.zip"
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796184/crop1226_0.zip"
       ],
       "page_url": "https://esmis.nal.usda.gov/publication/crop-production",
       "message": "来自USDA ESMIS官方报告目录。"

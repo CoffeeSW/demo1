@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-10T07:27:18.120952+00:00",
-  "summary": "本轮采集到 9 条近期开源资讯；palm 5 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
+  "updated_at": "2026-12-10T18:58:06.951823+00:00",
+  "summary": "本轮采集到 9 条近期开源资讯；usda 1 条、soy_oil 1 条、soy_meal 1 条、palm 4 条、macro 2 条。",
   "items": [
     {
-      "title": "马来西亚11月毛棕榈油产量188万吨 环比下降12.73% - 观点网",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9UREVzbUlkSUF5OHE5czExZVdTdDdKemxwNXVqMTRxbE5sN0ZuRjZoTU9DT0ktSzRJX212ckh3cHFGWGl1SlVoMzF1UU1Wb1dMOU9Lc19nNjI4bTJoLXNEZWN3?oc=5",
-      "source": "观点网",
-      "published_at": "2026-12-10T05:02:54+00:00",
-      "summary": "马来西亚11月毛棕榈油产量188万吨 环比下降12.73% 观点网",
-      "tag": "palm"
+      "title": "Crop Production",
+      "url": "https://usda.library.cornell.edu/concern/publications/tm70mv177",
+      "source": "USDA NASS｜农业报告",
+      "published_at": "2026-12-10T17:00:00+00:00",
+      "summary": "Crop Production - released December 10, 2026, 12:00 PM EST.",
+      "tag": "usda"
     },
     {
       "title": "菜油价一枝独秀，豆油偏弱震荡 - 导油网",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV0NROUFJYkV2ZG1QcGw4OVg2QW52ODFNNklhWnVsdGRNaC10UVlQNmRjQ1FseGF1cXpZLUxUQ1ZhMDFfdUtKR2hzZmtlQXVNNEZHOVBrekFWcUk1X2VwOExFQ2JPeEhzekU5NC15VWJHbWV3X1pPdjFoRVBEbWpSb2xrNA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zRkxpU0FqYl9SVXRfakZBZ3FCN0p6cmh5c2x6VTBrWDZYaXdrVTUzY1VvbUJjU21lZDRtQUpFc1RhWkY0RmZSWndxVzJZcXJNbFRhUzVfLWtiRW96YjJoWg?oc=5",
       "source": "导油网",
       "published_at": "2026-12-10T03:56:20+00:00",
       "summary": "菜油价一枝独秀，豆油偏弱震荡 导油网",
@@ -25,6 +25,14 @@
       "published_at": "2026-12-09T01:42:21+00:00",
       "summary": "豆菜粕：盘面退升水 关注8月USDA报告 新浪财经_金融信息服务商",
       "tag": "soy_meal"
+    },
+    {
+      "title": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBoWlZEcTVOaUh3OVVTV1NwdTVDZUlZY2hWOEZVWGFOeWo4NlFBYVBXelE0aUluSTlJZHk3Wi01YkltUmVfejVVZWRoamJoX2JEeFNLbVNGUGRZelJCTEE3UmNXNA?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-08T08:50:58+00:00",
+      "summary": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 e南洋",
+      "tag": "palm"
     },
     {
       "title": "【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？ - 金十数据",
@@ -40,14 +48,6 @@
       "source": "凤凰网",
       "published_at": "2026-12-07T12:09:09+00:00",
       "summary": "马来西亚棕榈油局月报公布 棕榈油库存预计升至367万吨 凤凰网",
-      "tag": "palm"
-    },
-    {
-      "title": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YLXNNOWx6ZTUtNGpHUk1icmRYYXFOci1BeWJxYzkxcUZhMlVmaGNpNGhnV0JZX294cHcxY0NROHJCNUZkTmM3WGhGcUw2RDBYeGtnaFREajl2RFZ6eUZfaFhYRQ?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-04T14:45:10+00:00",
-      "summary": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 e南洋",
       "tag": "palm"
     },
     {
@@ -82,7 +82,7 @@
       "evidence": [
         "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 - e南洋"
       ],
-      "count": 5,
+      "count": 4,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
