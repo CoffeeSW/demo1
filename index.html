@@ -13,6 +13,30 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 .charttools{display:flex;gap:7px;flex-wrap:wrap}.chartbox{height:300px;padding:8px 14px 14px;position:relative}canvas{width:100%;height:100%;display:block}.chartmeta{padding:10px 18px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
 .bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px}.info{padding:16px}.info h3{font-size:14px;margin:0 0 10px}.info p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:86px 1fr 88px;gap:9px;align-items:center;font-size:11px}.bar{height:8px;background:#eef1f4;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px}.footer{text-align:center;color:#98a2ad;font-size:11px;padding-top:18px}
 @media(max-width:760px){.wrap{padding:16px 10px 28px}header{display:block}.status{display:inline-flex;margin-top:10px}.grid{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:13px}.head{align-items:flex-start;flex-direction:column}.bottom{grid-template-columns:1fr}.chartbox{height:250px}}
+
+.news-summary{padding:14px 18px;background:#fffaf5;border-bottom:1px solid #f4e6db;font-size:13px;line-height:1.75;color:#475569}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px}
+.news-market{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.news-market h3{font-size:13px;margin:0 0 8px}
+.news-bias{display:inline-block;border-radius:99px;background:#f1f4f6;padding:4px 9px;font-size:11px;font-weight:800;margin-bottom:8px}
+.news-market p{font-size:12px;line-height:1.7;color:#586779;margin:0}
+.news-evidence{padding-left:17px;margin:8px 0 0;color:#718096;font-size:11px;line-height:1.6}
+.news-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.news-list{display:grid;gap:0}
+.news-item{padding:13px 18px;border-top:1px solid #eef1f4}
+.news-item:first-child{border-top:0}
+.news-title{font-size:13px;font-weight:750;line-height:1.6;color:#243547;text-decoration:none}
+.news-title:hover{color:var(--orange);text-decoration:underline}
+.news-meta{display:flex;gap:8px 12px;flex-wrap:wrap;margin-top:5px;color:#8591a0;font-size:10px}
+.news-tag{border-radius:5px;background:#f2f5f7;padding:2px 6px;color:#637284}
+.news-snippet{font-size:12px;line-height:1.65;color:#687789;margin:6px 0 0}
+.news-empty{padding:26px 18px;text-align:center;color:#84909d;font-size:12px}
+.news-foot{padding:11px 18px;border-top:1px solid var(--line);font-size:10px;color:#8994a0;line-height:1.7}
+.news-sources{display:flex;gap:8px 14px;flex-wrap:wrap;padding:0 18px 14px;font-size:11px}
+.news-sources a{color:#64788a;text-decoration:none}
+.news-sources a:hover{color:var(--orange);text-decoration:underline}
+@media(max-width:760px){.news-grid{grid-template-columns:1fr}.news-toolbar{width:100%}.news-toolbar select{flex:1}}
+
 </style></head><body><main class="wrap">
 <header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
 <div class="grid">
@@ -27,6 +51,29 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 <div class="meta"><span>数据源：<b>东方财富公开期货行情</b></span><span>交易所：<b>大连商品交易所</b></span><span>请求时间：<b id="reqtime">—</b></span><span>行情时间：<b id="quotetime">等待数据</b></span></div>
 <div class="scroll"><table><thead><tr><th>合约</th><th>方向</th><th>持仓</th><th>开仓均价</th><th>最新价</th><th>浮动盈亏</th></tr></thead><tbody id="rows"></tbody><tfoot><tr class="total"><td>合计</td><td>多单</td><td>48 手</td><td>—</td><td>—</td><td id="sum">-55,796 元</td></tr></tfoot></table></div>
 <div class="note">计算公式：(最新价 − 开仓均价) × 手数 × 10 吨。未计手续费、滑点、已实现盈亏及资金变动。公开行情可能延迟或中断；接口失败时保留最后一次有效报价，不把旧价格冒充实时价。本页面不连接交易账户，不会下单。</div></section>
+
+<section class="section" id="newsSection">
+ <div class="head">
+  <div><h2>农业期货资讯与市场研判</h2><div class="desc">聚合棕榈油、豆油、豆粕及 USDA、能源宏观资讯；标题可点击查看原文。</div></div>
+  <div class="news-toolbar">
+   <select id="newsFilter" aria-label="资讯分类">
+    <option value="all">全部资讯</option><option value="palm">棕榈油</option><option value="soy_oil">豆油</option><option value="soy_meal">豆粕</option><option value="usda">USDA报告</option><option value="macro">宏观能源</option><option value="general">其他相关</option>
+   </select>
+   <button id="newsRefreshBtn" class="primary">立即更新</button>
+  </div>
+ </div>
+ <div class="meta"><span>资讯更新时间：<b id="newsUpdated">等待首次更新</b></span><span>数据源状态：<b id="newsSourceStatus">等待连接</b></span><span>页面自动刷新：<b>每10分钟</b></span></div>
+ <div class="news-summary" id="newsSummary">正在读取最新农业期货资讯……</div>
+ <div class="news-grid" id="newsAnalysis"></div>
+ <div class="head" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px">
+  <div><h2 style="font-size:14px">最新资讯</h2><div class="desc">按发布时间排序；没有新消息时保留来源时间，不重复编造新闻。</div></div>
+  <span class="desc" id="newsCount">0 条</span>
+ </div>
+ <div class="news-list" id="newsList"><div class="news-empty">正在加载资讯……</div></div>
+ <div class="news-sources" id="newsOfficialLinks"></div>
+ <div class="news-foot" id="newsMethod">研判说明：等待数据。资讯聚合与关键词研判仅作信息参考，不构成交易建议。</div>
+</section>
+
 <section class="section"><div class="head"><div><h2>盈亏趋势</h2><div class="desc">每次完整获取五个合约行情后记录一个采样点，曲线保存在当前浏览器本地。</div></div><div class="charttools"><select id="series"><option value="total">总浮动盈亏</option><option value="palm">棕榈油合计</option><option value="soy">豆油合计</option><option value="meal">豆粕</option><option value="p2709">棕榈油2709</option><option value="p2705">棕榈油2705</option><option value="y2709">豆油2709</option><option value="y2705">豆油2705</option><option value="m2705">豆粕2705</option></select><select id="range"><option value="5">近 5 分钟</option><option value="15" selected>近 15 分钟</option><option value="60">近 1 小时</option><option value="all">全部</option></select><button id="clear">清空趋势</button></div></div>
 <div class="chartmeta"><span id="chartlatest">等待有效行情采样</span><span id="samples">0 个采样点</span></div><div class="chartbox"><canvas id="chart"></canvas></div></section>
 <div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。</p></div></div>
@@ -62,6 +109,84 @@ async function refresh(){
  status(count===5?"ok":"",count===5?"行情接口已连接":"部分合约更新 "+count+"/5");if(count===5)record();summary();$("intervalHint").textContent="每 "+$("interval").value+" 秒请求";
  }catch(e){status("bad","行情接口连接失败");$("intervalHint").textContent="保留最后有效报价："+e.message;}finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="立即刷新";}
 }
+
+let newsLoading=false,newsData=null,newsTimer=null;
+function newsEscape(value){
+ return String(value==null?"":value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});
+}
+function newsSafeUrl(value){
+ try{let u=new URL(value);return (u.protocol==="https:"||u.protocol==="http:")?u.href:"#";}catch(e){return "#";}
+}
+function newsDate(value){
+ if(!value)return "发布时间未提供";
+ let d=new Date(value);if(Number.isNaN(d.getTime()))return "发布时间未提供";
+ return d.toLocaleString("zh-CN",{hour12:false});
+}
+function newsTagName(tag){
+ return ({palm:"棕榈油",soy_oil:"豆油",soy_meal:"豆粕",usda:"USDA报告",macro:"宏观能源",general:"综合资讯"})[tag]||"市场资讯";
+}
+function renderNewsAnalysis(analysis){
+ const a=analysis||{};
+ const defs=[
+  ["棕榈油","palm"],["豆油","soy_oil"],["豆粕","soy_meal"]
+ ];
+ $("newsAnalysis").innerHTML=defs.map(function(pair){
+  const item=a[pair[1]]||{};
+  const evidence=(item.evidence||[]).slice(0,2).map(function(t){return "<li>"+newsEscape(t)+"</li>";}).join("");
+  return '<div class="news-market"><h3>'+pair[0]+'</h3><div class="news-bias">'+newsEscape(item.bias||"中性观察")+'</div><p>'+newsEscape(item.detail||"暂无足够资讯，暂不作方向判断。")+'</p>'+(evidence?'<ul class="news-evidence">'+evidence+'</ul>':"")+'</div>';
+ }).join("");
+}
+function renderNewsList(data){
+ const filter=$("newsFilter").value||"all";
+ const all=Array.isArray(data.items)?data.items:[];
+ const list=filter==="all"?all:all.filter(function(x){return x.tag===filter;});
+ $("newsCount").textContent=list.length+" 条";
+ if(!list.length){
+  $("newsList").innerHTML='<div class="news-empty">'+(all.length?"当前分类暂无匹配资讯。":"本轮没有可展示的新消息；请查看数据源状态或稍后重试。")+'</div>';
+ }else{
+  $("newsList").innerHTML=list.map(function(item){
+   const url=newsSafeUrl(item.url);
+   const title=newsEscape(item.title||"未命名资讯");
+   const source=newsEscape(item.source||"来源未注明");
+   const snippet=newsEscape(item.summary||"暂无摘要，请点击标题查看原文。");
+   return '<article class="news-item"><a class="news-title" href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+'</a><div class="news-meta"><span>'+source+'</span><span>'+newsDate(item.published_at)+'</span><span class="news-tag">'+newsTagName(item.tag)+'</span><a href="'+url+'" target="_blank" rel="noopener noreferrer" style="color:#d66a2c;text-decoration:none">查看原文 ↗</a></div>'+(snippet?'<p class="news-snippet">'+snippet+'</p>':"")+'</article>';
+  }).join("");
+ }
+}
+function renderOfficialLinks(links){
+ const arr=Array.isArray(links)?links:[];
+ $("newsOfficialLinks").innerHTML=arr.map(function(item){
+  return '<a href="'+newsSafeUrl(item.url)+'" target="_blank" rel="noopener noreferrer">'+newsEscape(item.name)+' ↗</a>';
+ }).join("");
+}
+async function loadNews(){
+ if(newsLoading)return;
+ newsLoading=true;
+ $("newsRefreshBtn").disabled=true;
+ $("newsRefreshBtn").textContent="更新中…";
+ try{
+  const response=await fetch("./news.json?ts="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("资讯数据 HTTP "+response.status);
+  const data=await response.json();
+  newsData=data;
+  $("newsUpdated").textContent=data.updated_at?newsDate(data.updated_at):"等待首次采集";
+  const st=data.source_status||{};
+  $("newsSourceStatus").textContent=(st.successful_feeds==null?"—":st.successful_feeds+"/"+(st.total_feeds||"?")+" 个数据源成功");
+  $("newsSummary").textContent=data.summary||"暂无资讯摘要。";
+  renderNewsAnalysis(data.analysis);
+  renderNewsList(data);
+  renderOfficialLinks(data.official_links);
+  $("newsMethod").textContent="研判方法："+(data.method||"RSS资讯整理")+(st.errors&&st.errors.length?"；部分数据源暂不可用，已保留成功来源。":"")+"。关键词研判不等同于人工研报，需结合报告数值、市场预期和盘面验证。";
+ }catch(err){
+  $("newsSourceStatus").textContent="读取失败";
+  $("newsSummary").textContent="暂时无法读取最新资讯："+err.message+"。保留上次成功显示的数据，请稍后重试。";
+ }finally{
+  newsLoading=false;
+  $("newsRefreshBtn").disabled=false;
+  $("newsRefreshBtn").textContent="立即更新";
+ }
+}
+
 function draw(){
  let c=$("chart"),ctx=c.getContext("2d"),rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1,w=Math.max(300,rect.width),h=Math.max(200,rect.height);c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
  let key=$("series").value,range=$("range").value,cut=range==="all"?0:Date.now()-Number(range)*60000,pts=history.filter(x=>x.t>=cut&&Number.isFinite(x.v[key]));$("samples").textContent=pts.length+" 个采样点（本浏览器）";if(!pts.length){$("chartlatest").textContent="等待行情";return;}
@@ -74,5 +199,6 @@ function draw(){
 }
 function schedule(){if(timer)clearInterval(timer);if(!paused){let s=+$("interval").value;timer=setInterval(refresh,s*1000);$("intervalHint").textContent="每 "+s+" 秒请求";}else timer=null;}
 $("refresh").onclick=refresh;$("interval").onchange=schedule;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"恢复刷新":"暂停刷新";schedule();};$("resume").onclick=()=>{ps.forEach((p,i)=>{p.manual=false;p.price=initial[i];});summary();refresh();};$("series").onchange=draw;$("range").onchange=draw;$("clear").onclick=()=>{history=[];try{localStorage.removeItem("futures-board-history");}catch(e){}draw();};window.onresize=draw;
-render();draw();refresh();schedule();
+$("newsRefreshBtn").onclick=loadNews;$("newsFilter").onchange=function(){if(newsData)renderNewsList(newsData);};
+render();draw();refresh();schedule();loadNews();newsTimer=setInterval(loadNews,600000);
 </script></body></html>
