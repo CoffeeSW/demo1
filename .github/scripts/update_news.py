@@ -781,49 +781,47 @@ def parse_eia_date(value: str):
         return None
 
 def fetch_eia_crude_stocks() -> dict:
-    url = "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm"
+    url = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"
     try:
         raw_html = http_text(url)
         parser = TableParser()
         parser.feed(raw_html)
-        header = None
-        dates = None
-        for row in parser.rows:
-            parsed = [parse_eia_date(x) for x in row]
-            if sum(x is not None for x in parsed) >= 3:
-                header, dates = row, parsed
-                break
-        if not dates:
-            raise ValueError("EIA crude stock table date columns not found")
-        target = None
-        for row in parser.rows:
-            joined = " ".join(row).lower()
-            if "commercial crude oil (excl. lease stock)" in joined:
-                target = row
-                break
-        if not target:
-            raise ValueError("EIA commercial crude oil stocks row not found")
         values = []
-        for i, date_value in enumerate(dates):
-            if date_value is None:
+        month_lookup = {name[:3].lower(): number for name, number in MONTHS.items()}
+        for row in parser.rows:
+            if not row:
                 continue
-            value = parse_number(target[i]) if i < len(target) else None
-            if value is not None:
-                values.append((date_value, value))
+            match = re.match(r"\s*(20\d{2})-([A-Za-z]{3})\s*$", row[0])
+            if not match:
+                continue
+            year = int(match.group(1))
+            month = month_lookup.get(match.group(2).lower())
+            if not month:
+                continue
+            # EIA weekly series rows contain alternating date and value cells after the YYYY-Mmm label.
+            for i in range(1, len(row) - 1, 2):
+                day_match = re.match(r"\s*(\d{1,2})/\d{1,2}\s*$", row[i])
+                value = parse_number(row[i + 1])
+                if day_match and value is not None:
+                    try:
+                        day = int(day_match.group(1))
+                        values.append((dt.date(year, month, day), value))
+                    except ValueError:
+                        pass
         values.sort(key=lambda x: x[0])
         if len(values) < 2:
-            raise ValueError("EIA crude stock row has insufficient dated values")
+            raise ValueError("EIA weekly crude stock history has insufficient dated values")
         current_date, current = values[-1]
         previous = values[-2][1]
         return {
-            "status": "available", "title": "U.S. Commercial Crude Oil Stocks (Excluding SPR)",
+            "status": "available", "title": "U.S. Ending Stocks excluding SPR of Crude Oil",
             "data_week": current_date.isoformat(), "release_date": current_date.isoformat(),
             "url": url, "metric": {
                 "value": current, "previous": previous, "prior_year": None,
                 "unit": "thousand barrels",
                 "mom_pct": pct_change(current, previous), "yoy_pct": None,
             },
-            "message": "EIA周度商业原油库存（不含战略石油储备）；与前一周比较。",
+            "message": "EIA官方周度原油库存序列（不含战略石油储备）；与前一周比较。",
         }
     except Exception as exc:
         print("WARN EIA crude stocks:", type(exc).__name__, str(exc))
