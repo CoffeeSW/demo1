@@ -17,11 +17,11 @@ OUT = ROOT / "news.json"
 NOW = dt.datetime.now(dt.timezone.utc)
 
 GOOGLE_QUERIES = [
-    ("Google News｜棕榈油", '"palm oil" Malaysia MPOB exports stocks production when:7d', "palm"),
-    ("Google News｜豆油", '"soybean oil" biodiesel crush exports stocks when:7d', "soy_oil"),
-    ("Google News｜豆粕", '"soybean meal" Brazil Argentina crop weather exports demand when:7d', "soy_meal"),
-    ("Google News｜USDA大豆与油籽", 'USDA WASDE soybean oilseeds export sales crop report when:7d', "usda"),
-    ("Google News｜中国油脂油料", '棕榈油 豆油 豆粕 大豆 进口 压榨 库存 when:7d', "general"),
+    ("Google News｜棕榈油", '棕榈油 马来西亚 MPOB 出口 库存 产量 when:7d', "palm"),
+    ("Google News｜豆油", '豆油 生物柴油 大豆压榨 库存 出口 when:7d', "soy_oil"),
+    ("Google News｜豆粕", '豆粕 巴西 阿根廷 天气 大豆 供需 when:7d', "soy_meal"),
+    ("Google News｜USDA大豆与油籽", 'USDA WASDE 大豆 油籽 出口销售 农业报告 when:7d', "usda"),
+    ("Google News｜原油与宏观", '原油 美元 汇率 生物柴油 油脂 农产品 市场 when:7d', "macro"),
 ]
 OFFICIAL_FEEDS = [
     ("USDA NASS｜农业报告", "https://www.nass.usda.gov/rss/reports.xml", "usda"),
@@ -152,7 +152,15 @@ def build_analysis(items: list[dict]) -> dict:
     palm = [x for x in items if x["tag"] == "palm"]
     soy_oil = [x for x in items if x["tag"] == "soy_oil"]
     soy_meal = [x for x in items if x["tag"] == "soy_meal"]
-    shared = [x for x in items if x["tag"] in ("usda", "macro", "general")]
+    for item in items:
+        if item["tag"] == "usda":
+            text = (item["title"] + " " + item.get("summary", "")).lower()
+            if any(k in text for k in ["palm", "棕榈油", "棕油"]):
+                palm.append(item)
+            if any(k in text for k in ["soybean", "soy oil", "soybean oil", "豆油", "大豆", "油籽"]):
+                soy_oil.append(item)
+            if any(k in text for k in ["soybean", "soy meal", "soybean meal", "豆粕", "大豆", "油籽"]):
+                soy_meal.append(item)
     return {
         "palm": signal(
             palm + shared,
