@@ -163,17 +163,17 @@ def build_analysis(items: list[dict]) -> dict:
                 soy_meal.append(item)
     return {
         "palm": signal(
-            palm + shared,
+            palm,
             ["inventory fall", "stocks fall", "exports rise", "export growth", "production fall", "output fall", "drought", "short supply", "库存下降", "出口增加", "减产", "干旱", "供应收紧"],
             ["inventory rise", "stocks rise", "exports fall", "export decline", "production rise", "output increase", "record production", "库存增加", "出口下降", "增产", "丰产", "供应增加"],
         ),
         "soy_oil": signal(
-            soy_oil + shared,
+            soy_oil,
             ["biodiesel demand", "biofuel demand", "mandate increase", "stocks fall", "exports rise", "production fall", "库存下降", "出口增加", "生物柴油需求增加", "需求增强"],
             ["stocks rise", "inventory build", "exports fall", "production rise", "weak demand", "库存增加", "出口下降", "需求疲弱", "供应增加"],
         ),
         "soy_meal": signal(
-            soy_meal + shared,
+            soy_meal,
             ["drought", "crop damage", "production fall", "exports rise", "strong demand", "short supply", "干旱", "减产", "出口增加", "需求增强", "供应收紧"],
             ["record crop", "favorable weather", "harvest pressure", "production rise", "exports fall", "weak demand", "丰产", "天气有利", "收割压力", "增产", "出口下降", "需求疲弱"],
         ),
