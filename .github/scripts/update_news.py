@@ -1009,6 +1009,16 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
 
 # ---------------- tests and main ----------------
 
+def preserve_updated_at(new_data: dict, old_data: dict | None):
+    if not isinstance(old_data, dict) or not old_data:
+        return
+    new_compare = dict(new_data)
+    old_compare = dict(old_data)
+    new_compare.pop("updated_at", None)
+    old_compare.pop("updated_at", None)
+    if new_compare == old_compare and old_data.get("updated_at"):
+        new_data["updated_at"] = old_data["updated_at"]
+
 def self_test():
     assert parse_number("(3,469)") == -3469
     assert parse_number("1,234.5") == 1234.5
@@ -1029,8 +1039,13 @@ def main():
         self_test()
         return
     old_fund = {}
+    old_news = {}
     try:
         old_fund = json.loads(FUND_OUT.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    try:
+        old_news = json.loads(NEWS_OUT.read_text(encoding="utf-8"))
     except Exception:
         pass
 
@@ -1062,6 +1077,8 @@ def main():
     news_data = build_news(dedup[:45], errors)
 
     fundamentals = build_fundamentals(old_fund)
+    preserve_updated_at(news_data, old_news)
+    preserve_updated_at(fundamentals, old_fund)
     NEWS_OUT.write_text(json.dumps(news_data, ensure_ascii=False, indent=2), encoding="utf-8")
     FUND_OUT.write_text(json.dumps(fundamentals, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote news.json: {len(dedup[:45])} items; {len(errors)} feed errors")
