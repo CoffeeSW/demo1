@@ -189,7 +189,9 @@ function renderFundamentals(data){
    const prev=v.previous===null||v.previous===undefined?"—":fundNum(v.previous);
    const mom=v.mom_pct===null||v.mom_pct===undefined?"—":fundPct(v.mom_pct);
    const yoy=v.yoy_pct===null||v.yoy_pct===undefined?"—":fundPct(v.yoy_pct);
-   return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(fundUnit(v.unit||c.unit))+'<br>上期：'+prev+' · 环比：'+mom+'<br>'+newsEscape(c.yoy_label||"同比")+'：'+yoy+'</small></div>';
+   const previousLabel=v.previous_label||c.previous_label||"上期";
+   const changeLabel=v.change_label||c.change_label||"环比";
+   return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(fundUnit(v.unit||c.unit))+'<br>'+newsEscape(previousLabel)+'：'+prev+' · '+newsEscape(changeLabel)+'：'+mom+'<br>'+newsEscape(c.yoy_label||"同比")+'：'+yoy+'</small></div>';
   }).join("");
   const report=c.report_title||"最新可用官方报告";
   const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:(c.period_label?" · "+c.period_label:""));
