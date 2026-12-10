@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: news-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   refresh-and-deploy:
@@ -46,8 +46,15 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Refresh agricultural news and fundamentals"
-            git pull --rebase origin master
-            git push
+            if ! git push; then
+              echo "Remote data changed during this run; refresh against latest master and retry once."
+              git fetch origin master
+              git reset --hard origin/master
+              python .github/scripts/update_news.py
+              git add news.json fundamentals.json
+              git commit -m "Refresh agricultural news and fundamentals (retry)"
+              git push
+            fi
           fi
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
