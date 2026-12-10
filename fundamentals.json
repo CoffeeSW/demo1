@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:35:35.421092+00:00",
+  "updated_at": "2026-12-10T05:49:22.046356+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -334,86 +334,86 @@
       "yoy_label": "同比"
     },
     "palm": {
-      "status": "stale",
-      "report_month": "2026-10",
-      "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
+      "status": "available",
+      "report_month": "2026-11",
+      "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
       "release_date": "2026-12-10T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
-      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
-      "article_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1255-october-2026",
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
+      "article_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1256-november-2026",
       "metrics": {
         "production_cpo": {
-          "value": 2153701.0,
-          "previous": 2116950.0,
+          "value": 1879567.0,
+          "previous": 2153701.0,
           "prior_year": null,
           "unit": "tonnes",
-          "mom_pct": 1.74,
+          "mom_pct": -12.73,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         },
         "total_stocks": {
-          "value": 3622690.0,
-          "previous": 3510554.0,
+          "value": 3701181.0,
+          "previous": 3622690.0,
           "prior_year": null,
           "unit": "tonnes",
-          "mom_pct": 3.19,
+          "mom_pct": 2.17,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         },
         "exports": {
-          "value": 1712053.0,
-          "previous": 1097074.0,
+          "value": 1431132.0,
+          "previous": 1712053.0,
           "prior_year": null,
           "unit": "tonnes",
-          "mom_pct": 56.06,
+          "mom_pct": -16.41,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         },
         "biodiesel_exports": {
-          "value": 5406.0,
-          "previous": 2930.0,
+          "value": 18026.0,
+          "previous": 5406.0,
           "prior_year": null,
           "unit": "tonnes",
-          "mom_pct": 84.51,
+          "mom_pct": 233.44,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         },
         "imports": {
-          "value": 26227.0,
-          "previous": 58064.0,
+          "value": 16890.0,
+          "previous": 26227.0,
           "prior_year": null,
           "unit": "tonnes",
-          "mom_pct": -54.83,
+          "mom_pct": -35.6,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         },
         "ffb_price": {
-          "value": 47.11,
-          "previous": 50.44,
+          "value": 44.1,
+          "previous": 47.11,
           "prior_year": null,
           "unit": "RM / 1% OER equivalent",
-          "mom_pct": -6.6,
+          "mom_pct": -6.39,
           "yoy_pct": null,
           "previous_label": "上月实际",
           "change_label": "环比"
         }
       },
-      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。",
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
       "label": "马来西亚棕榈油",
       "bias": {
         "bias": "多空分化",
-        "detail": "指标变化方向不一致，暂不形成单边判断；production_cpo环比1.74%（增加偏空）；total_stocks环比3.19%（增加偏空）；imports环比54.83%（减少偏多）。",
+        "detail": "指标变化方向不一致，暂不形成单边判断；production_cpo环比12.73%（减少偏多）；total_stocks环比2.17%（增加偏空）；imports环比35.60%（减少偏多）。",
         "score": 0,
         "evidence": [
-          "production_cpo环比1.74%（增加偏空）",
-          "total_stocks环比3.19%（增加偏空）",
-          "imports环比54.83%（减少偏多）",
-          "exports环比56.06%（增加偏多）"
+          "production_cpo环比12.73%（减少偏多）",
+          "total_stocks环比2.17%（增加偏空）",
+          "imports环比35.60%（减少偏多）",
+          "exports环比16.41%（减少偏空）"
         ],
         "method": "仅比较同一官方报告中本期与上期估值；库存/产量/进口增加偏空，出口/压榨/消费/生物燃料用量增加偏多。"
       },
@@ -488,6 +488,73 @@
       },
       "report_date": "2026-12-10T00:00:00+00:00",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10"
+    },
+    {
+      "report_month": "2026-11",
+      "metrics": {
+        "production_cpo": {
+          "value": 1879567.0,
+          "previous": 2153701.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": -12.73,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        },
+        "total_stocks": {
+          "value": 3701181.0,
+          "previous": 3622690.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 2.17,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        },
+        "exports": {
+          "value": 1431132.0,
+          "previous": 1712053.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": -16.41,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        },
+        "biodiesel_exports": {
+          "value": 18026.0,
+          "previous": 5406.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": 233.44,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        },
+        "imports": {
+          "value": 16890.0,
+          "previous": 26227.0,
+          "prior_year": null,
+          "unit": "tonnes",
+          "mom_pct": -35.6,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        },
+        "ffb_price": {
+          "value": 44.1,
+          "previous": 47.11,
+          "prior_year": null,
+          "unit": "RM / 1% OER equivalent",
+          "mom_pct": -6.39,
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
+        }
+      },
+      "report_date": "2026-12-10T00:00:00+00:00",
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11"
     }
   ],
   "reports": {
@@ -500,13 +567,13 @@
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
     "mpob": {
-      "status": "stale",
-      "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
-      "report_month": "2026-10",
+      "status": "available",
+      "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
+      "report_month": "2026-11",
       "release_date": "2026-12-10T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
-      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
-      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。"
+      "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
     },
     "nass_crop_progress": {
       "status": "available",
@@ -624,7 +691,7 @@
   },
   "source_status": {
     "wasde": "available",
-    "mpob": "stale",
+    "mpob": "available",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
     "export_sales": "link_only",
