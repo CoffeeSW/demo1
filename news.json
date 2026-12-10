@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-10T03:51:45.439273+00:00",
-  "summary": "本轮采集到 7 条近期开源资讯；soy_meal 1 条、palm 4 条、macro 2 条。优先关注下方与持仓品种直接相关的报告和供需消息。",
+  "updated_at": "2026-12-10T04:10:01.014917+00:00",
+  "summary": "本轮采集到 8 条近期开源资讯；soy_oil 1 条、soy_meal 1 条、palm 4 条、macro 2 条。",
   "items": [
+    {
+      "title": "菜油价一枝独秀，豆油偏弱震荡 - 导油网",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOV0NROUFJYkV2ZG1QcGw4OVg2QW52ODFNNklhWnVsdGRNaC10UVlQNmRjQ1FseGF1cXpZLUxUQ1ZhMDFfdUtKR2hzZmtlQXVNNEZHOVBrekFWcUk1X2VwOExFQ2JPeEhzekU5NC15VWJHbWV3X1pPdjFoRVBEbWpSb2xrNA?oc=5",
+      "source": "导油网",
+      "published_at": "2026-12-10T03:56:20+00:00",
+      "summary": "菜油价一枝独秀，豆油偏弱震荡 导油网",
+      "tag": "soy_oil"
+    },
     {
       "title": "豆菜粕：盘面退升水 关注8月USDA报告 - 新浪财经_金融信息服务商",
       "url": "https://news.google.com/rss/articles/CBMirANBVV95cUxOMmF5VWowN2xNQ0pja21jdWdVT1N0VGpDcWVmQTUyV0UzblVneDZrLXplc1d0YndHbTNCeEhFcUh6ZkFIUEdtMG56a3NfR1A2UmdlRGx0SHU1Vi1CYWZyX2ZVeGNMb3UtTkY1RldVdlJ6ZmNJOGdpd1pkd05BeE0zN1JSRmY2M3A2aUxkRFFrM29sMkFQamVBamlrQURUNWtLX1Z0VEZ6dm50ODNpRktjLUx4QW5nZ3RGOWIwZ2d5U25nWmk2dWp6MEJ0aEdOZ2E0Vk5nUTNPMEVYOF8xLUtxZXdqeEtacE1kWEhScllSSnJoU3NSdlY5RjE5UjctbUxXZ21XbWkwVHR6Z3RVRjJ6NHJhMVBsaGdNNjgyVUJSdHpOM3Q2Qkh2T1BxWUM4d3djNVlDVGNTMTRfcGo4S1dQR1pkYTBKRXFUSktHXzZBU1ZwdS1xT1NfSzJ0a01ncTZfcEpzcVU5bjhvYXVOT1NOb2VHZUNxYjFoenJrTXA5cHR6YWhwd1cxbmR0ZWVMd2ZPWk1zWVB2N3pZbFNsRG45bHliZms2a2k2NWFfRw?oc=5",
@@ -62,26 +70,26 @@
   "analysis": {
     "palm": {
       "bias": "多空交织",
-      "detail": "本轮资讯同时出现偏多和偏空关键词，暂不据此给出单边方向。",
+      "detail": "本轮资讯同时出现多空关键词，不据此形成单边判断。",
       "evidence": [
         "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 - e南洋"
       ],
       "count": 4,
-      "caveat": "这是基于公开新闻标题/摘要的关键词初筛，不等同于报告数据核验或交易信号；需结合实际数值、市场预期和盘面反应判断。"
+      "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
       "bias": "中性观察",
-      "detail": "本轮没有足够明确的供需方向关键词，暂不作方向判断。",
+      "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 0,
-      "caveat": "这是基于公开新闻标题/摘要的关键词初筛，不等同于报告数据核验或交易信号；需结合实际数值、市场预期和盘面反应判断。"
+      "count": 1,
+      "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_meal": {
       "bias": "中性观察",
-      "detail": "本轮没有足够明确的供需方向关键词，暂不作方向判断。",
+      "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
       "count": 1,
-      "caveat": "这是基于公开新闻标题/摘要的关键词初筛，不等同于报告数据核验或交易信号；需结合实际数值、市场预期和盘面反应判断。"
+      "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     }
   },
   "source_status": {
@@ -89,23 +97,31 @@
     "total_feeds": 9,
     "errors": []
   },
-  "method": "RSS采集 + 标题/摘要关键词初筛；非人工研报，也未调用生成式AI。",
+  "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
     {
-      "name": "MPOB棕榈油行业月度数据",
-      "url": "https://bepi.mpob.gov.my/"
+      "name": "MPOB马来西亚棕榈油月度报告",
+      "url": "https://bepi.mpob.gov.my/index.php/monthly-release"
     },
     {
       "name": "USDA WASDE供需报告",
       "url": "https://usda.azureedge.us/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report"
     },
     {
-      "name": "USDA NASS报告入口",
-      "url": "https://www.nass.usda.gov/Publications/"
+      "name": "USDA ESMIS公开报告数据库",
+      "url": "https://esmis.nal.usda.gov/"
     },
     {
-      "name": "EIA能源资讯与数据",
-      "url": "https://www.eia.gov/"
+      "name": "USDA出口销售报告",
+      "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program"
+    },
+    {
+      "name": "USDA NASS Quick Stats",
+      "url": "https://www.nass.usda.gov/Quick_Stats/"
+    },
+    {
+      "name": "EIA能源数据",
+      "url": "https://www.eia.gov/opendata/"
     }
   ]
 }
