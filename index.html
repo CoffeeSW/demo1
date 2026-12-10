@@ -192,7 +192,7 @@ function renderFundamentals(data){
    return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(fundUnit(v.unit||c.unit))+'<br>上期：'+prev+' · 环比：'+mom+'<br>'+newsEscape(c.yoy_label||"同比")+'：'+yoy+'</small></div>';
   }).join("");
   const report=c.report_title||"最新可用官方报告";
-  const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:"");
+  const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:(c.period_label?" · "+c.period_label:""));
   const evidence=Array.isArray(bias.evidence)&&bias.evidence.length?'<p class="fund-detail">'+bias.evidence.map(newsEscape).join("；")+'</p>':"";
   const link=c.source_url?'<a class="fund-link" href="'+newsSafeUrl(c.source_url)+'" target="_blank" rel="noopener noreferrer">查看官方报告 ↗</a>':"";
   const status=fundStatus(c.status||"unavailable");
