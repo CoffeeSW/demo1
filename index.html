@@ -4,7 +4,7 @@
 :root{--bg:#f3f5f7;--panel:#fff;--ink:#202b38;--muted:#748091;--line:#e6ebf0;--orange:#ef6b24;--green:#169b62;--red:#d94336}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Microsoft YaHei",sans-serif}.wrap{max-width:1320px;margin:auto;padding:22px 18px 40px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--orange);font-weight:800}h1{font-size:clamp(24px,4vw,34px);margin:7px 0}.sub{font-size:13px;color:var(--muted);line-height:1.7}
-.status{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#c58b2c}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+.status{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 13px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:#c58b2c}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}.dot.closed{background:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.section,.info{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 7px 24px #18273a0b}.card{padding:16px}.label{font-size:12px;color:var(--muted);margin-bottom:8px}.value{font-size:clamp(20px,3vw,28px);font-weight:850;font-variant-numeric:tabular-nums}.loss{color:var(--green)}.profit{color:var(--red)}.hint{font-size:11px;color:var(--muted);margin-top:6px}
 .section{overflow:hidden;margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}h2{font-size:16px;margin:0}.desc{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:7px;flex-wrap:wrap}
 button,select{border:1px solid var(--line);background:white;color:#475569;border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700}button{cursor:pointer}.primary{background:var(--orange);color:#fff;border-color:var(--orange)}
@@ -75,14 +75,14 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 @media(max-width:760px){.fund-grid{grid-template-columns:1fr}.fund-reports{grid-template-columns:1fr}.fund-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style></head><body><main class="wrap">
-<header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
+<header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status" role="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
 <div class="grid">
 <div class="card"><div class="label">合计浮动盈亏</div><div class="value loss" id="total">-55,796 元</div><div class="hint">绿色亏损 / 红色盈利</div></div>
 <div class="card"><div class="label">总持仓</div><div class="value" id="lots">48 手</div><div class="hint">5 个合约，全部为多单</div></div>
 <div class="card"><div class="label">持仓权益（估算）</div><div class="value" id="positionEquity">—</div><div class="hint">按浮盈亏变动估算，未计后续手续费及出入金</div></div>
 <div class="card"><div class="label">最近刷新</div><div class="value" id="last" style="font-size:21px">等待报价</div><div class="hint" id="intervalHint">默认每 5 秒</div></div>
 </div>
-<section class="section positions" id="positionsSection"><div class="head"><div><h2>持仓明细</h2><div class="desc">报价自动更新；手动修改某个价格后，该合约暂时切换为手动报价。</div></div><div class="actions">
+<section class="section positions" id="positionsSection"><div class="head"><div><h2>持仓明细</h2><div class="desc">交易时段自动更新行情；手动修改某个价格后，该合约暂时切换为手动报价。</div></div><div class="actions">
 <select id="interval"><option value="1">1 秒</option><option value="3">3 秒</option><option value="5" selected>5 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="30">30 秒</option></select>
 <button class="primary" id="refresh">立即刷新</button><button id="pause">暂停刷新</button><button id="resume">恢复自动报价</button></div></div>
 <div class="meta"><span>数据源：<b>东方财富公开期货行情</b></span><span>交易所：<b>大连商品交易所</b></span><span>请求时间：<b id="reqtime">—</b></span><span>最近行情（北京时间）：<b id="quotetime">等待数据</b></span></div>
@@ -118,7 +118,7 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
  <div class="chartbox"><canvas id="comparisonChart" role="img" aria-label="五个合约的相对涨跌幅对比"></canvas><p class="chart-empty" id="comparisonChartEmpty">至少需要两个有效报价采样</p></div>
  <ul class="chart-legend" id="comparisonLegend"></ul>
 </section>
-<div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。</p></div></div>
+<div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。交易时段默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。收盘后自动停止请求行情。</p></div></div>
 
 <section class="section" id="fundamentalsSection">
  <div class="head">
@@ -178,10 +178,22 @@ const initial=ps.map(x=>x.price),$=id=>document.getElementById(id),fmt=n=>Math.r
 const equityReference={equity:387259,pnl:-55796}; // 2026-12-10 10:16 的权益估算和对应浮动盈亏
 const marketClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
 const marketPercent=new Intl.NumberFormat("zh-CN",{style:"percent",signDisplay:"exceptZero",minimumFractionDigits:2,maximumFractionDigits:2});
+const beijingOffset=8*60*60*1000,dayLength=24*60*60*1000,minuteLength=60*1000;
+const daySessions=[[9*60,10*60+15],[10*60+30,11*60+30],[13*60+30,15*60]];
+const nightSession=[21*60,23*60];
+const marketHolidays=[
+ // 大连商品交易所 2026 年休市安排（大商所发〔2025〕437 号）。
+ ["2026-01-01","2026-01-03"],["2026-02-15","2026-02-23"],["2026-04-04","2026-04-06"],
+ ["2026-05-01","2026-05-05"],["2026-06-19","2026-06-21"],["2026-09-25","2026-09-27"],["2026-10-01","2026-10-07"],
+ // 2027 年按国务院放假安排预置，交易时间以交易所公告为准。
+ ["2027-01-01","2027-01-03"],["2027-02-05","2027-02-13"],["2027-04-03","2027-04-05"],
+ ["2027-05-01","2027-05-05"],["2027-06-09","2027-06-09"],["2027-09-15","2027-09-15"],["2027-10-01","2027-10-07"]
+];
 const pnlHistoryKey="futures-board-history",priceHistoryKey="futures-board-price-history";
 const history=readSamples(pnlHistoryKey),priceHistory=readSamples(priceHistoryKey);
 const contractColors=["#d65516","#a82e48","#2563b4","#007b78","#7252a2"];
-let busy=false,paused=false,timer=null,lastOk=null;
+let busy=false,paused=false,timer=null,sessionTimer=null,marketSession=null;
+let quoteMessage={kind:"",text:"等待行情连接",error:""};
 function readSamples(key){
  try{const samples=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(samples)?samples:[];}catch(e){return [];}
 }
@@ -216,7 +228,36 @@ function render(){
  });
  summary();
 }
-function status(kind,msg){$("dot").className="dot "+kind;$("status").textContent=msg;}
+function status(kind,msg){$("dot").className="dot "+kind;if($("status").textContent!==msg)$("status").textContent=msg;}
+function isMarketHoliday(day){
+ const date=new Date(day).toISOString().slice(0,10);
+ return marketHolidays.some(([first,last])=>date>=first&&date<=last);
+}
+function tradingSession(now=Date.now()){
+ // 把北京时间的自然日映射到 UTC 日历，避免受访客设备时区影响。
+ const today=Math.floor((now+beijingOffset)/dayLength)*dayLength;
+ for(let day=today;;day+=dayLength){
+  const weekday=new Date(day).getUTCDay();
+  if(weekday===0||weekday===6||isMarketHoliday(day))continue;
+  const nextWeekday=day+(weekday===5?3:1)*dayLength;
+  const sessions=isMarketHoliday(nextWeekday)?daySessions:[...daySessions,nightSession];
+  for(const [startMinute,endMinute] of sessions){
+   const start=day-beijingOffset+startMinute*minuteLength;
+   const end=day-beijingOffset+endMinute*minuteLength;
+   if(now<start)return {open:false,next:start};
+   if(now<end)return {open:true,next:end};
+  }
+ }
+}
+function showQuoteStatus(){
+ if(!marketSession.open){
+  status("closed","已收盘");
+  $("intervalHint").textContent=(quoteMessage.error?"读取失败 · ":"自动刷新已暂停 · ")+"下次开盘 "+marketClock.format(marketSession.next).slice(5,16);
+ }else{
+  status(quoteMessage.kind,quoteMessage.text);
+  $("intervalHint").textContent=quoteMessage.error?"保留最后有效报价："+quoteMessage.error:paused?"已手动暂停自动刷新":"每 "+$("interval").value+" 秒请求";
+ }
+}
 function timefmt(value){
  const text=String(value??"").trim();
  if(/^\d{10}$/.test(text))return marketClock.format(Number(text)*1000);
@@ -269,11 +310,12 @@ async function refresh(){
   p.quote={price:v,time};
   renderDailyQuote(q,v,i);
  });
- if(!count)throw Error("接口响应但未匹配到目标合约");lastOk=new Date();$("last").textContent=lastOk.toLocaleTimeString("zh-CN",{hour12:false});$("reqtime").textContent=$("last").textContent;$("quotetime").textContent=times.sort().at(-1)||"接口未提供";
- status(count===5?"ok":"",count===5?"行情接口已连接":"部分合约更新 "+count+"/5");
- if(count===ps.length){record();appendSample(priceHistory,priceHistoryKey,prices);drawPrices();drawComparison();}
- summary();$("intervalHint").textContent="每 "+$("interval").value+" 秒请求";
- }catch(e){status("bad","行情接口连接失败");$("intervalHint").textContent="保留最后有效报价："+e.message;}finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="立即刷新";}
+ if(!count)throw Error("接口响应但未匹配到目标合约");$("last").textContent=new Date().toLocaleTimeString("zh-CN",{hour12:false});$("reqtime").textContent=$("last").textContent;$("quotetime").textContent=times.sort().at(-1)||"接口未提供";
+ const complete=count===ps.length;
+ quoteMessage={kind:complete?"ok":"",text:complete?"行情接口已连接":"部分合约更新 "+count+"/"+ps.length,error:""};
+ if(complete&&tradingSession().open){record();appendSample(priceHistory,priceHistoryKey,prices);drawPrices();drawComparison();}
+ summary();
+ }catch(e){quoteMessage={kind:"bad",text:"行情接口连接失败",error:e.message};}finally{busy=false;$("refresh").disabled=false;$("refresh").textContent="立即刷新";showQuoteStatus();}
 }
 
 
@@ -563,8 +605,26 @@ function drawComparison(){
 }
 
 function drawCharts(){drawPrices();drawPnl();drawComparison();}
-function schedule(){if(timer)clearInterval(timer);if(!paused){let s=+$("interval").value;timer=setInterval(refresh,s*1000);$("intervalHint").textContent="每 "+s+" 秒请求";}else timer=null;}
+function refreshDuringSession(){
+ if(Date.now()>=marketSession.next){schedule();return;}
+ if(marketSession.open&&!paused)refresh();
+}
+function schedule(){
+ const nextSession=tradingSession();
+ const opening=marketSession!==null&&nextSession.open&&marketSession.next!==nextSession.next;
+ marketSession=nextSession;
+ clearInterval(timer);
+ clearTimeout(sessionTimer);
+ if(opening)quoteMessage={kind:"",text:"等待行情连接",error:""};
+ showQuoteStatus();
+ if(marketSession.open&&!paused){
+  timer=setInterval(refreshDuringSession,Number($("interval").value)*1000);
+  if(opening)refreshDuringSession();
+ }
+ sessionTimer=setTimeout(schedule,Math.max(0,marketSession.next-Date.now()));
+}
 $("refresh").onclick=refresh;$("interval").onchange=schedule;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"恢复刷新":"暂停刷新";schedule();};$("resume").onclick=()=>{ps.forEach((p,i)=>{p.manual=false;p.price=p.quote?.price??initial[i];});summary();refresh();};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();});
 $("series").onchange=drawPnl;$("range").onchange=drawPnl;
 $("clear").onclick=()=>{history.length=0;try{localStorage.removeItem(pnlHistoryKey);}catch(e){}drawPnl();};
 $("priceSeries").innerHTML=ps.map(p=>'<option value="'+p.code+'">'+p.name+'</option>').join("");
@@ -576,5 +636,5 @@ $("newsFilter").onchange=()=>{newsPage=1;if(newsData)renderNewsList(newsData);};
 $("newsPrevious").onclick=()=>changeNewsPage(-1);
 $("newsNext").onclick=()=>changeNewsPage(1);
 $("fundRefreshBtn").onclick=loadFundamentals;
-render();drawCharts();refresh();schedule();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
+render();drawCharts();schedule();refresh();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
 </script></body></html>
