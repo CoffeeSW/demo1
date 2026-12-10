@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:28:14.650122+00:00",
+  "updated_at": "2026-12-10T04:33:45.330918+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -15,7 +15,9 @@
           "prior_year": 325.0,
           "unit": "million bushels",
           "mom_pct": 0.0,
-          "yoy_pct": -3.08
+          "yoy_pct": -3.08,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "production": {
           "value": 4574.0,
@@ -23,7 +25,9 @@
           "prior_year": 4261.0,
           "unit": "million bushels",
           "mom_pct": 0.26,
-          "yoy_pct": 7.35
+          "yoy_pct": 7.35,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "imports": {
           "value": 25.0,
@@ -31,7 +35,9 @@
           "prior_year": 22.0,
           "unit": "million bushels",
           "mom_pct": 0.0,
-          "yoy_pct": 13.64
+          "yoy_pct": 13.64,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "crush": {
           "value": 2780.0,
@@ -39,7 +45,9 @@
           "prior_year": 2646.0,
           "unit": "million bushels",
           "mom_pct": 0.0,
-          "yoy_pct": 5.06
+          "yoy_pct": 5.06,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "exports": {
           "value": 1720.0,
@@ -47,7 +55,9 @@
           "prior_year": 1515.0,
           "unit": "million bushels",
           "mom_pct": 1.47,
-          "yoy_pct": 13.53
+          "yoy_pct": 13.53,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "ending_stocks": {
           "value": 300.0,
@@ -55,7 +65,9 @@
           "prior_year": 315.0,
           "unit": "million bushels",
           "mom_pct": -4.76,
-          "yoy_pct": -4.76
+          "yoy_pct": -4.76,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "average_price": {
           "value": 12.1,
@@ -63,7 +75,9 @@
           "prior_year": 10.5,
           "unit": "$/bushel",
           "mom_pct": 0.83,
-          "yoy_pct": 15.24
+          "yoy_pct": 15.24,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         }
       },
       "bias": {
@@ -96,7 +110,9 @@
           "prior_year": 1747.0,
           "unit": "million pounds",
           "mom_pct": -12.01,
-          "yoy_pct": -16.54
+          "yoy_pct": -16.54,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "production": {
           "value": 32945.0,
@@ -104,7 +120,9 @@
           "prior_year": 30576.0,
           "unit": "million pounds",
           "mom_pct": 0.0,
-          "yoy_pct": 7.75
+          "yoy_pct": 7.75,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "imports": {
           "value": 700.0,
@@ -112,7 +130,9 @@
           "prior_year": 528.0,
           "unit": "million pounds",
           "mom_pct": 0.0,
-          "yoy_pct": 32.58
+          "yoy_pct": 32.58,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "domestic_use": {
           "value": 33005.0,
@@ -120,7 +140,9 @@
           "prior_year": 30411.0,
           "unit": "million pounds",
           "mom_pct": -0.3,
-          "yoy_pct": 8.53
+          "yoy_pct": 8.53,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "biofuel_use": {
           "value": 17800.0,
@@ -128,7 +150,9 @@
           "prior_year": 14900.0,
           "unit": "million pounds",
           "mom_pct": 0.0,
-          "yoy_pct": 19.46
+          "yoy_pct": 19.46,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "exports": {
           "value": 400.0,
@@ -136,7 +160,9 @@
           "prior_year": 982.0,
           "unit": "million pounds",
           "mom_pct": 0.0,
-          "yoy_pct": -59.27
+          "yoy_pct": -59.27,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "ending_stocks": {
           "value": 1698.0,
@@ -144,7 +170,9 @@
           "prior_year": 1458.0,
           "unit": "million pounds",
           "mom_pct": -5.51,
-          "yoy_pct": 16.46
+          "yoy_pct": 16.46,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "average_price": {
           "value": 68.0,
@@ -152,7 +180,9 @@
           "prior_year": 64.08,
           "unit": "cents/lb",
           "mom_pct": -2.86,
-          "yoy_pct": 6.12
+          "yoy_pct": 6.12,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         }
       },
       "bias": {
@@ -184,7 +214,9 @@
           "prior_year": 398.0,
           "unit": "thousand short tons",
           "mom_pct": -26.0,
-          "yoy_pct": -16.33
+          "yoy_pct": -16.33,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "production": {
           "value": 65800.0,
@@ -192,7 +224,9 @@
           "prior_year": 62608.0,
           "unit": "thousand short tons",
           "mom_pct": 0.0,
-          "yoy_pct": 5.1
+          "yoy_pct": 5.1,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "imports": {
           "value": 1000.0,
@@ -200,7 +234,9 @@
           "prior_year": 1003.0,
           "unit": "thousand short tons",
           "mom_pct": 0.0,
-          "yoy_pct": -0.3
+          "yoy_pct": -0.3,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "domestic_use": {
           "value": 44033.0,
@@ -208,7 +244,9 @@
           "prior_year": 43374.0,
           "unit": "thousand short tons",
           "mom_pct": -0.15,
-          "yoy_pct": 1.52
+          "yoy_pct": 1.52,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "exports": {
           "value": 22700.0,
@@ -216,7 +254,9 @@
           "prior_year": 20302.0,
           "unit": "thousand short tons",
           "mom_pct": 0.0,
-          "yoy_pct": 11.81
+          "yoy_pct": 11.81,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "ending_stocks": {
           "value": 400.0,
@@ -224,7 +264,9 @@
           "prior_year": 333.0,
           "unit": "thousand short tons",
           "mom_pct": -11.11,
-          "yoy_pct": 20.12
+          "yoy_pct": 20.12,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         },
         "average_price": {
           "value": 340.0,
@@ -232,7 +274,9 @@
           "prior_year": 325.32,
           "unit": "$/short ton",
           "mom_pct": 0.0,
-          "yoy_pct": 4.51
+          "yoy_pct": 4.51,
+          "previous_label": "上月报告估值",
+          "change_label": "较上月报告"
         }
       },
       "bias": {
@@ -263,7 +307,9 @@
           "prior_year": 82.0,
           "unit": "thousand barrels per day",
           "mom_pct": 3.85,
-          "yoy_pct": 31.71
+          "yoy_pct": 31.71,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "commercial_crude_stocks": {
           "value": 424555.0,
@@ -271,7 +317,9 @@
           "prior_year": null,
           "unit": "thousand barrels",
           "mom_pct": 0.56,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上周实际",
+          "change_label": "周环比"
         }
       },
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
@@ -300,7 +348,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 1.74,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "total_stocks": {
           "value": 3622690.0,
@@ -308,7 +358,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 3.19,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "exports": {
           "value": 1712053.0,
@@ -316,7 +368,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 56.06,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "biodiesel_exports": {
           "value": 5406.0,
@@ -324,7 +378,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 84.51,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "imports": {
           "value": 26227.0,
@@ -332,7 +388,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": -54.83,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "ffb_price": {
           "value": 47.11,
@@ -340,7 +398,9 @@
           "prior_year": null,
           "unit": "RM / 1% OER equivalent",
           "mom_pct": -6.6,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         }
       },
       "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
@@ -371,7 +431,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 1.74,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "total_stocks": {
           "value": 3622690.0,
@@ -379,7 +441,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 3.19,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "exports": {
           "value": 1712053.0,
@@ -387,7 +451,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 56.06,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "biodiesel_exports": {
           "value": 5406.0,
@@ -395,7 +461,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": 84.51,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "imports": {
           "value": 26227.0,
@@ -403,7 +471,9 @@
           "prior_year": null,
           "unit": "tonnes",
           "mom_pct": -54.83,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "ffb_price": {
           "value": 47.11,
@@ -411,7 +481,9 @@
           "prior_year": null,
           "unit": "RM / 1% OER equivalent",
           "mom_pct": -6.6,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         }
       },
       "report_date": "2026-12-10T00:00:00+00:00",
@@ -516,7 +588,9 @@
           "prior_year": 82.0,
           "unit": "thousand barrels per day",
           "mom_pct": 3.85,
-          "yoy_pct": 31.71
+          "yoy_pct": 31.71,
+          "previous_label": "上月实际",
+          "change_label": "环比"
         },
         "message": "EIA公开历史序列；最新非空月份作为当前数据月。"
       },
@@ -532,7 +606,9 @@
           "prior_year": null,
           "unit": "thousand barrels",
           "mom_pct": 0.56,
-          "yoy_pct": null
+          "yoy_pct": null,
+          "previous_label": "上周实际",
+          "change_label": "周环比"
         },
         "message": "EIA官方周度原油库存序列（不含战略石油储备）；与前一周比较。"
       },

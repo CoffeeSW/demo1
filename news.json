@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:31:25.092113+00:00",
+  "updated_at": "2026-12-10T04:33:45.330918+00:00",
   "summary": "本轮采集到 8 条近期开源资讯；soy_oil 1 条、soy_meal 1 条、palm 4 条、macro 2 条。",
   "items": [
     {
@@ -93,11 +93,9 @@
     }
   },
   "source_status": {
-    "successful_feeds": 8,
+    "successful_feeds": 9,
     "total_feeds": 9,
-    "errors": [
-      "Google News｜原油与宏观: HTTPError: HTTP Error 429: Too Many Requests"
-    ]
+    "errors": []
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
