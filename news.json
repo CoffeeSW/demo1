@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-10T03:50:19.344619+00:00",
-  "summary": "本轮采集到 12 条近期开源资讯；macro 7 条、soy_meal 1 条、palm 4 条。优先关注下方与持仓品种直接相关的报告和供需消息。",
+  "updated_at": "2026-12-10T03:51:45.439273+00:00",
+  "summary": "本轮采集到 7 条近期开源资讯；soy_meal 1 条、palm 4 条、macro 2 条。优先关注下方与持仓品种直接相关的报告和供需消息。",
   "items": [
-    {
-      "title": "In-state refineries supply most of the transportation fuels consumed in Alaska",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68605",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-09T14:00:00+00:00",
-      "summary": "Alaska's transportation fuel market is heavily influenced by its vast geography, subarctic climate, and rugged terrain. Jet fuel demand is particularly strong in Alaska because air travel is necessary to connect remote communities. Distillate fuel demand, which includes diesel fuel demand, in Alaska is boosted by oil production and resource extraction, as well as marine transport, which plays a critical role in moving both people and goods throughout the state.",
-      "tag": "macro"
-    },
     {
       "title": "豆菜粕：盘面退升水 关注8月USDA报告 - 新浪财经_金融信息服务商",
       "url": "https://news.google.com/rss/articles/CBMirANBVV95cUxOMmF5VWowN2xNQ0pja21jdWdVT1N0VGpDcWVmQTUyV0UzblVneDZrLXplc1d0YndHbTNCeEhFcUh6ZkFIUEdtMG56a3NfR1A2UmdlRGx0SHU1Vi1CYWZyX2ZVeGNMb3UtTkY1RldVdlJ6ZmNJOGdpd1pkd05BeE0zN1JSRmY2M3A2aUxkRFFrM29sMkFQamVBamlrQURUNWtLX1Z0VEZ6dm50ODNpRktjLUx4QW5nZ3RGOWIwZ2d5U25nWmk2dWp6MEJ0aEdOZ2E0Vk5nUTNPMEVYOF8xLUtxZXdqeEtacE1kWEhScllSSnJoU3NSdlY5RjE5UjctbUxXZ21XbWkwVHR6Z3RVRjJ6NHJhMVBsaGdNNjgyVUJSdHpOM3Q2Qkh2T1BxWUM4d3djNVlDVGNTMTRfcGo4S1dQR1pkYTBKRXFUSktHXzZBU1ZwdS1xT1NfSzJ0a01ncTZfcEpzcVU5bjhvYXVOT1NOb2VHZUNxYjFoenJrTXA5cHR6YWhwd1cxbmR0ZWVMd2ZPWk1zWVB2N3pZbFNsRG45bHliZms2a2k2NWFfRw?oc=5",
@@ -17,14 +9,6 @@
       "published_at": "2026-12-09T01:42:21+00:00",
       "summary": "豆菜粕：盘面退升水 关注8月USDA报告 新浪财经_金融信息服务商",
       "tag": "soy_meal"
-    },
-    {
-      "title": "Without any operating refineries, Arizona's fuel market depends on interstate deliveries",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68604",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-08T14:00:00+00:00",
-      "summary": "Arizona is one of the fastest-growing states in the country by population, leading to growing demand for transportation fuel. It is also the only state in PADD 5 without any operating petroleum refineries, receiving refined products via pipeline from Southern California, New Mexico, and Texas.",
-      "tag": "macro"
     },
     {
       "title": "【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？ - 金十数据",
@@ -59,35 +43,11 @@
       "tag": "palm"
     },
     {
-      "title": "Nevada relies on neighboring states for its transport fuels",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68546",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-02T14:00:00+00:00",
-      "summary": "Nevada relies on neighboring states to supply its markets with transportation fuels such as gasoline and distillate fuel oil, which is primarily diesel. With only one relatively small refinery, the state's major metropolitan areas are primarily supplied with pipeline fuel shipments from California and Utah.",
-      "tag": "macro"
-    },
-    {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "source": "EIA｜能源资讯",
       "published_at": "2026-12-01T14:00:00+00:00",
       "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation fuels between islands.",
-      "tag": "macro"
-    },
-    {
-      "title": "California is a large and changing fuel market",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68544",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-30T14:00:00+00:00",
-      "summary": "California is the anchor of the transportation fuels market for the West Coast of the United States—also known as Petroleum Administration for Defense District 5 (PADD 5). Our recently released study on West Coast Transportation Fuel Markets examines the market transformations ongoing in PADD 5 and California's large role within the market.",
-      "tag": "macro"
-    },
-    {
-      "title": "How does EIA compare different types of energy?",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68504",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-24T14:00:00+00:00",
-      "summary": "To compare production and consumption across different resources, we convert to a common energy metric, British thermal units (Btu), which typically measures the heat content of the fuels such as petroleum, natural gas, and coal that are burned for energy. For energy sources such as hydropower, wind, solar, and geothermal that aren't combusted to create energy, we apply a constant conversion factor based on the heat content of electricity.",
       "tag": "macro"
     },
     {
@@ -125,8 +85,8 @@
     }
   },
   "source_status": {
-    "successful_feeds": 8,
-    "total_feeds": 8,
+    "successful_feeds": 9,
+    "total_feeds": 9,
     "errors": []
   },
   "method": "RSS采集 + 标题/摘要关键词初筛；非人工研报，也未调用生成式AI。",
