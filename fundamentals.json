@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:33:45.330918+00:00",
+  "updated_at": "2026-12-10T04:35:35.421092+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -334,7 +334,7 @@
       "yoy_label": "同比"
     },
     "palm": {
-      "status": "available",
+      "status": "stale",
       "report_month": "2026-10",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
       "release_date": "2026-12-10T00:00:00+00:00",
@@ -403,7 +403,7 @@
           "change_label": "环比"
         }
       },
-      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
+      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。",
       "label": "马来西亚棕榈油",
       "bias": {
         "bias": "多空分化",
@@ -500,13 +500,13 @@
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
     "mpob": {
-      "status": "available",
+      "status": "stale",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
       "report_month": "2026-10",
       "release_date": "2026-12-10T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
-      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
+      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。"
     },
     "nass_crop_progress": {
       "status": "available",
@@ -624,7 +624,7 @@
   },
   "source_status": {
     "wasde": "available",
-    "mpob": "available",
+    "mpob": "stale",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
     "export_sales": "link_only",
