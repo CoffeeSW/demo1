@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:15:18.709091+00:00",
+  "updated_at": "2026-12-10T04:17:23.892766+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -247,6 +247,31 @@
       "source_name": "USDA WASDE / ESMIS",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
     },
+    "energy": {
+      "label": "能源与生物柴油",
+      "status": "available",
+      "report_title": "EIA生物柴油产量与商业原油库存",
+      "report_date": "2026-11-30T00:00:00+00:00",
+      "metrics": {
+        "biodiesel_production": {
+          "value": 108.0,
+          "previous": 104.0,
+          "prior_year": 82.0,
+          "unit": "thousand barrels per day",
+          "mom_pct": 3.85,
+          "yoy_pct": 31.71
+        }
+      },
+      "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
+      "source_name": "U.S. Energy Information Administration（EIA）",
+      "bias": {
+        "bias": "能源背景",
+        "detail": "生物柴油产量可辅助观察豆油需求端；商业原油库存反映能源供需背景，不能直接等同于植物油需求变化。",
+        "evidence": []
+      },
+      "consensus": "EIA为官方统计，不是市场一致预期。",
+      "yoy_label": "同比"
+    },
     "palm": {
       "status": "available",
       "report_month": "2026-10",
@@ -463,8 +488,33 @@
       "message": "USDA FAS官方每周出口销售报告入口；当前看板未接入其需授权的数据查询接口，因此不显示未经核验的周度数量。"
     },
     "eia": {
-      "status": "link_only",
-      "message": "已保留EIA官方数据入口及能源资讯；本版未接入需API密钥的数据序列。"
+      "status": "available",
+      "biodiesel": {
+        "status": "available",
+        "title": "U.S. Biofuels Plant Net Production of Biodiesel",
+        "data_month": "2026-09",
+        "release_date": "2026-11-30T00:00:00+00:00",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
+        "metric": {
+          "value": 108.0,
+          "previous": 104.0,
+          "prior_year": 82.0,
+          "unit": "thousand barrels per day",
+          "mom_pct": 3.85,
+          "yoy_pct": 31.71
+        },
+        "message": "EIA公开历史序列；最新非空月份作为当前数据月。"
+      },
+      "crude_stocks": {
+        "status": "unavailable",
+        "title": "EIA Commercial Crude Oil Stocks",
+        "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm",
+        "message": "EIA原油库存读取失败：ValueError: EIA crude stock table date columns not found"
+      },
+      "title": "EIA生物柴油产量与商业原油库存",
+      "release_date": "2026-11-30T00:00:00+00:00",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
+      "message": "EIA官方公开历史序列；生物柴油为月度、商业原油库存为周度，频率不同，不直接相加或混作同一供需指标。"
     }
   },
   "market_expectations": {
@@ -476,7 +526,8 @@
     "mpob": "available",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
-    "export_sales": "link_only"
+    "export_sales": "link_only",
+    "eia": "available"
   },
   "method": "官方报告原始数值优先。环比为同一报告当前估值与上期估值比较；同比仅在可匹配上一年度同口径数据时计算。方向判断是规则化供需线索，不是价格预测。所有指标保留原报告单位。",
   "official_links": [
