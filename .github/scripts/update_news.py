@@ -984,7 +984,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
         }
     source_reports = {
         "wasde": {k: wasde.get(k) for k in ["status", "title", "release_date", "url", "parser", "message"]},
-        "mpob": {k: mpob.get(k) for k in ["status", "title", "report_month", "release_date", "url", "message"]},
+        "mpob": {k: mpob.get(k) for k in ["status", "title", "report_month", "release_date", "date_label", "url", "message"]},
         "nass_crop_progress": crop_progress,
         "nass_crop_production": crop_production,
         "usda_export_sales": export_sales,
