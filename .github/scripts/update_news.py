@@ -722,6 +722,127 @@ def fetch_mpob() -> dict:
         print("WARN MPOB:", type(exc).__name__, str(exc))
         return {"status": "unavailable", "message": f"MPOB官方数据读取失败：{type(exc).__name__}: {exc}", "url": archive_url}
 
+# ---------------- EIA public historical data pages ----------------
+
+def fetch_eia_biodiesel() -> dict:
+    url = "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD"
+    try:
+        raw_html = http_text(url)
+        parser = TableParser()
+        parser.feed(raw_html)
+        year_now = NOW.year
+        current_row = next((r for r in parser.rows if r and r[0].strip() == str(year_now)), None)
+        prior_row = next((r for r in parser.rows if r and r[0].strip() == str(year_now - 1)), None)
+        if not current_row:
+            raise ValueError("EIA biodiesel table has no current-year row")
+        month_values = [parse_number(x) for x in current_row[1:13]]
+        populated = [i for i, value in enumerate(month_values) if value is not None]
+        if not populated:
+            raise ValueError("EIA biodiesel table has no published monthly values")
+        idx = max(populated)
+        current = month_values[idx]
+        previous = month_values[idx - 1] if idx > 0 else None
+        prior_values = [parse_number(x) for x in prior_row[1:13]] if prior_row else []
+        prior_year = prior_values[idx] if idx < len(prior_values) else None
+        plain = clean_text(raw_html)
+        release_match = re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})", plain, re.I)
+        release_date = None
+        if release_match:
+            try:
+                release_date = dt.datetime.strptime(release_match.group(1), "%m/%d/%Y").replace(tzinfo=dt.timezone.utc).isoformat()
+            except Exception:
+                pass
+        month = idx + 1
+        return {
+            "status": "available", "title": "U.S. Biofuels Plant Net Production of Biodiesel",
+            "data_month": f"{year_now}-{month:02d}", "release_date": release_date,
+            "url": url, "metric": {
+                "value": current, "previous": previous, "prior_year": prior_year,
+                "unit": "thousand barrels per day",
+                "mom_pct": pct_change(current, previous), "yoy_pct": pct_change(current, prior_year),
+            },
+            "message": "EIA公开历史序列；最新非空月份作为当前数据月。",
+        }
+    except Exception as exc:
+        print("WARN EIA biodiesel:", type(exc).__name__, str(exc))
+        return {"status": "unavailable", "title": "EIA Biodiesel Production", "url": url,
+                "message": f"EIA生物柴油数据读取失败：{type(exc).__name__}: {exc}"}
+
+def parse_eia_date(value: str):
+    m = re.fullmatch(r"\s*(\d{1,2})/(\d{1,2})/(\d{2,4})\s*", value or "")
+    if not m:
+        return None
+    month, day, year = map(int, m.groups())
+    if year < 100:
+        year += 2000 if year < 70 else 1900
+    try:
+        return dt.date(year, month, day)
+    except ValueError:
+        return None
+
+def fetch_eia_crude_stocks() -> dict:
+    url = "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm"
+    try:
+        raw_html = http_text(url)
+        parser = TableParser()
+        parser.feed(raw_html)
+        header = None
+        dates = None
+        for row in parser.rows:
+            parsed = [parse_eia_date(x) for x in row]
+            if sum(x is not None for x in parsed) >= 3:
+                header, dates = row, parsed
+                break
+        if not dates:
+            raise ValueError("EIA crude stock table date columns not found")
+        target = None
+        for row in parser.rows:
+            joined = " ".join(row).lower()
+            if "commercial crude oil (excl. lease stock)" in joined:
+                target = row
+                break
+        if not target:
+            raise ValueError("EIA commercial crude oil stocks row not found")
+        values = []
+        for i, date_value in enumerate(dates):
+            if date_value is None:
+                continue
+            value = parse_number(target[i]) if i < len(target) else None
+            if value is not None:
+                values.append((date_value, value))
+        values.sort(key=lambda x: x[0])
+        if len(values) < 2:
+            raise ValueError("EIA crude stock row has insufficient dated values")
+        current_date, current = values[-1]
+        previous = values[-2][1]
+        return {
+            "status": "available", "title": "U.S. Commercial Crude Oil Stocks (Excluding SPR)",
+            "data_week": current_date.isoformat(), "release_date": current_date.isoformat(),
+            "url": url, "metric": {
+                "value": current, "previous": previous, "prior_year": None,
+                "unit": "thousand barrels",
+                "mom_pct": pct_change(current, previous), "yoy_pct": None,
+            },
+            "message": "EIA周度商业原油库存（不含战略石油储备）；与前一周比较。",
+        }
+    except Exception as exc:
+        print("WARN EIA crude stocks:", type(exc).__name__, str(exc))
+        return {"status": "unavailable", "title": "EIA Commercial Crude Oil Stocks", "url": url,
+                "message": f"EIA原油库存读取失败：{type(exc).__name__}: {exc}"}
+
+def fetch_eia() -> dict:
+    biodiesel = fetch_eia_biodiesel()
+    crude = fetch_eia_crude_stocks()
+    available = [x for x in [biodiesel, crude] if x.get("status") == "available"]
+    return {
+        "status": "available" if available else "unavailable",
+        "biodiesel": biodiesel, "crude_stocks": crude,
+        "title": "EIA生物柴油产量与商业原油库存",
+        "release_date": max((x.get("release_date") for x in available if x.get("release_date")), default=None),
+        "url": biodiesel.get("url"),
+        "message": "EIA官方公开历史序列；生物柴油为月度、商业原油库存为周度，频率不同，不直接相加或混作同一供需指标。",
+    }
+
 # ---------------- Fundamental interpretation ----------------
 
 def make_metric(value=None, previous=None, prior_year=None, unit=None):
@@ -768,6 +889,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
         "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program",
         "message": "USDA FAS官方每周出口销售报告入口；当前看板未接入其需授权的数据查询接口，因此不显示未经核验的周度数量。",
     }
+    eia = fetch_eia()
     commodities = {}
     wasde_map = wasde.get("commodities") or {}
     mapping = [
@@ -786,6 +908,20 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
             "source_url": wasde.get("url"), "source_name": "USDA WASDE / ESMIS",
             "consensus": "未接入可追溯市场一致预期，不作预期差比较。",
         }
+    energy_metrics = {}
+    if (eia.get("biodiesel") or {}).get("metric"):
+        energy_metrics["biodiesel_production"] = eia["biodiesel"]["metric"]
+    if (eia.get("crude_stocks") or {}).get("metric"):
+        energy_metrics["commercial_crude_stocks"] = eia["crude_stocks"]["metric"]
+    commodities["energy"] = {
+        "label": "能源与生物柴油", "status": eia.get("status", "unavailable"),
+        "report_title": eia.get("title"), "report_date": eia.get("release_date"),
+        "metrics": energy_metrics, "source_url": eia.get("url"),
+        "source_name": "U.S. Energy Information Administration（EIA）",
+        "bias": {"bias": "能源背景", "detail": "生物柴油产量可辅助观察豆油需求端；商业原油库存反映能源供需背景，不能直接等同于植物油需求变化。", "evidence": []},
+        "consensus": "EIA为官方统计，不是市场一致预期。",
+        "yoy_label": "同比",
+    }
     old_history = (previous_fund or {}).get("mpob_history") or []
     old_mpob = (previous_fund or {}).get("commodities", {}).get("palm", {})
     if mpob.get("status") != "available" and old_mpob.get("metrics"):
@@ -832,7 +968,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
         "nass_crop_progress": crop_progress,
         "nass_crop_production": crop_production,
         "usda_export_sales": export_sales,
-        "eia": {"status": "link_only", "message": "已保留EIA官方数据入口及能源资讯；本版未接入需API密钥的数据序列。"},
+        "eia": eia,
     }
     return {
         "updated_at": NOW.isoformat(),
@@ -845,6 +981,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
             "nass_crop_progress": crop_progress.get("status"),
             "nass_crop_production": crop_production.get("status"),
             "export_sales": export_sales.get("status"),
+            "eia": eia.get("status"),
         },
         "method": "官方报告原始数值优先。环比为同一报告当前估值与上期估值比较；同比仅在可匹配上一年度同口径数据时计算。方向判断是规则化供需线索，不是价格预测。所有指标保留原报告单位。",
         "official_links": OFFICIAL_LINKS,
@@ -908,6 +1045,7 @@ def main():
     FUND_OUT.write_text(json.dumps(fundamentals, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote news.json: {len(dedup[:45])} items; {len(errors)} feed errors")
     print("Fundamental source status:", json.dumps(fundamentals.get("source_status"), ensure_ascii=False))
+    print("EIA details:", json.dumps(fundamentals.get("reports", {}).get("eia"), ensure_ascii=False)[:3000])
     for key, card in fundamentals.get("commodities", {}).items():
         print("FUNDAMENTAL", key, card.get("status"), card.get("bias", {}).get("bias"), list((card.get("metrics") or {}).keys()))
     print("Wrote fundamentals.json")
