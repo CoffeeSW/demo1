@@ -598,6 +598,61 @@ def month_from_text(value: str):
             return int(m.group(1)), number
     return None
 
+def parse_mpob_metrics(report_html: str) -> dict:
+    parser = TableParser()
+    parser.feed(report_html)
+    section = None
+    subsection = None
+    metrics = {}
+    for cells in parser.rows:
+        joined = " ".join(cells).strip()
+        upper = joined.upper()
+        label = next((x.strip() for x in cells if x and parse_number(x) is None), "")
+        label_u = label.upper().strip()
+        if "PRODUCTION (TONNES)" in upper:
+            section, subsection = "production", None
+            continue
+        if "STOCK (TONNES)" in upper:
+            section, subsection = "stocks", None
+            continue
+        if "EXPORT (TONNES)" in upper:
+            section, subsection = "exports", None
+            continue
+        if "IMPORT (TONNES)" in upper:
+            section, subsection = "imports", None
+            continue
+        if "PRICE (1% OER" in upper:
+            section, subsection = "price", None
+            continue
+        if label_u in {"CRUDE PALM OIL", "PROCESSED PALM OIL", "TOTAL PALM OIL"}:
+            subsection = label_u
+            continue
+        nums = [parse_number(x) for x in cells if parse_number(x) is not None]
+        if len(nums) < 2:
+            continue
+        previous, current = nums[0], nums[1]
+        metric_key = None
+        unit = "tonnes"
+        if section == "production" and subsection == "CRUDE PALM OIL" and label_u == "TOTAL":
+            metric_key = "production_cpo"
+        elif section == "stocks" and subsection == "TOTAL PALM OIL" and label_u == "TOTAL":
+            metric_key = "total_stocks"
+        elif section == "exports" and label_u == "PALM OIL":
+            metric_key = "exports"
+        elif section == "imports" and label_u == "PALM OIL":
+            metric_key = "imports"
+        elif section == "exports" and "BIODIESEL" in label_u:
+            metric_key = "biodiesel_exports"
+        elif section == "price" and label_u.startswith("FFB"):
+            metric_key = "ffb_price"
+            unit = "RM / 1% OER equivalent"
+        if metric_key:
+            metrics[metric_key] = {
+                "value": current, "previous": previous, "prior_year": None, "unit": unit,
+                "mom_pct": pct_change(current, previous), "yoy_pct": None,
+            }
+    return metrics
+
 def fetch_mpob() -> dict:
     base = "https://bepi.mpob.gov.my"
     archive_url = base + "/index.php/monthly-release"
@@ -649,61 +704,24 @@ def fetch_mpob() -> dict:
                     "title": article_title or f"MPOB {period[0]}-{period[1]:02d}",
                     "url": article_url, "message": "已找到MPOB月报目录，但官方统计表链接尚未出现。"}
         report_html = http_text(report_link)
-        parser = TableParser()
-        parser.feed(report_html)
-        rows = parser.rows
-        section = None
-        subsection = None
-        metrics = {}
-        for cells in rows:
-            joined = " ".join(cells).strip()
-            upper = joined.upper()
-            label = next((x.strip() for x in cells if x and parse_number(x) is None), "")
-            label_u = label.upper().strip()
-            if "PRODUCTION (TONNES)" in upper:
-                section, subsection = "production", None
-                continue
-            if "STOCK (TONNES)" in upper:
-                section, subsection = "stocks", None
-                continue
-            if "EXPORT (TONNES)" in upper:
-                section, subsection = "exports", None
-                continue
-            if "IMPORT (TONNES)" in upper:
-                section, subsection = "imports", None
-                continue
-            if "PRICE (1% OER" in upper:
-                section, subsection = "price", None
-                continue
-            if label_u in {"CRUDE PALM OIL", "PROCESSED PALM OIL", "TOTAL PALM OIL"}:
-                subsection = label_u
-                continue
-            nums = [parse_number(x) for x in cells if parse_number(x) is not None]
-            if len(nums) < 2:
-                continue
-            previous, current = nums[0], nums[1]
-            metric_key = None
-            unit = "tonnes"
-            if section == "production" and subsection == "CRUDE PALM OIL" and label_u == "TOTAL":
-                metric_key = "production_cpo"
-            elif section == "stocks" and subsection == "TOTAL PALM OIL" and label_u == "TOTAL":
-                metric_key = "total_stocks"
-            elif section == "exports" and label_u == "PALM OIL":
-                metric_key = "exports"
-            elif section == "imports" and label_u == "PALM OIL":
-                metric_key = "imports"
-            elif section == "exports" and "BIODIESEL" in label_u:
-                metric_key = "biodiesel_exports"
-            elif section == "price" and label_u.startswith("FFB"):
-                metric_key = "ffb_price"
-                unit = "RM / 1% OER equivalent"
-            if metric_key:
-                metrics[metric_key] = {
-                    "value": current, "previous": previous, "prior_year": None, "unit": unit,
-                    "mom_pct": pct_change(current, previous), "yoy_pct": None,
-                }
+        metrics = parse_mpob_metrics(report_html)
         if not metrics:
             raise ValueError("MPOB统计表已获取，但未能识别关键指标行")
+        # Compare with the same month in the previous year when the official archive endpoint is available.
+        prior_year = period[0] - 1
+        prior_url = f"{base}/stat/web_report1.php?val={prior_year}75&val1={period[1]:02d}"
+        try:
+            prior_html = http_text(prior_url)
+            prior_text = clean_text(prior_html).upper()
+            month_name = list(MONTHS.keys())[period[1]-1].upper()
+            if "PERFORMANCE OF THE MALAYSIAN PALM OIL INDUSTRY" in prior_text and month_name in prior_text and str(prior_year) in prior_text:
+                prior_metrics = parse_mpob_metrics(prior_html)
+                for key, metric in metrics.items():
+                    prior_value = (prior_metrics.get(key) or {}).get("value")
+                    metric["prior_year"] = prior_value
+                    metric["yoy_pct"] = pct_change(metric.get("value"), prior_value)
+        except Exception as prior_exc:
+            print("INFO MPOB prior-year comparison unavailable:", type(prior_exc).__name__, str(prior_exc))
         report_text = clean_text(report_html)
         printed = re.search(r"Printed on\s+([A-Za-z]+\s+\d{1,2},\s+20\d{2})", report_text, re.I)
         release_date = None
@@ -809,7 +827,10 @@ def fetch_eia_crude_stocks() -> dict:
                         date_month, day = int(day_match.group(1)), int(day_match.group(2))
                         if date_month != month:
                             continue
-                        values.append((dt.date(year, month, day), value))
+                        parsed_date = dt.date(year, month, day)
+                        if parsed_date > NOW.date():
+                            continue
+                        values.append((parsed_date, value))
                     except ValueError:
                         pass
         values.sort(key=lambda x: x[0])
@@ -1007,6 +1028,7 @@ def self_test():
     assert pct_change(110, 100) == 10.0
     assert pct_change(90, 100) == -10.0
     assert pct_change(1, 0) is None
+    assert parse_eia_date("12/04/26") == dt.date(2026, 12, 4)
     sample = {
         "ending_stocks": {"value": 90, "previous": 100, "mom_pct": -10},
         "exports": {"value": 120, "previous": 100, "mom_pct": 20},
