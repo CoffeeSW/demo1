@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:12:26.946656+00:00",
+  "updated_at": "2026-12-10T04:14:44.051528+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -414,17 +414,46 @@
     },
     "nass_crop_production": {
       "status": "available",
-      "title": "South Carolina Crop Production Report",
-      "release_date": "2024-03-21T12:00:00+0000",
-      "url": "https://esmis.nal.usda.gov/sites/default/release-files/5712m658s/cn69nr26h/vd66xn096/CO_GR210.TXT",
+      "title": "Crop Production",
+      "release_date": "2026-11-10T00:00:00+00:00",
+      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
       "files": [
-        "https://esmis.nal.usda.gov/sites/default/release-files/5712m658s/cn69nr26h/vd66xn096/CO_GR210.TXT"
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796123/crop1026.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796123/crop1026.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796123/crop1026.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796056/crop0926_0.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796056/crop0926_0.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796056/crop0926_0.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796015/crop0826.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796015/crop0826.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796015/crop0826.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795973/crop0726.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795973/crop0726.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795973/crop0726.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795936/crop0626.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795936/crop0626.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795936/crop0626.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795900/crop0526.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795900/crop0526.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795900/crop0526.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795856/crop0426.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795856/crop0426.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795856/crop0426.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795811/crop0326.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/795766/crop0226.zip",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.pdf",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
+        "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.zip"
       ],
-      "publication_id": "924",
-      "publication_identifier": [
-        "CO_GR210"
-      ],
-      "message": "来自 USDA ESMIS 公开发布记录。"
+      "page_url": "https://esmis.nal.usda.gov/publication/crop-production",
+      "message": "来自USDA ESMIS官方报告目录。"
     },
     "usda_export_sales": {
       "status": "link_only",
