@@ -3,6 +3,9 @@ name: Deploy static site to GitHub Pages
 on:
   push:
     branches: [master]
+    paths:
+      - "index.html"
+      - "news.json"
   workflow_dispatch:
 
 permissions:
