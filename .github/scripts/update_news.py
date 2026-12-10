@@ -707,21 +707,6 @@ def fetch_mpob() -> dict:
         metrics = parse_mpob_metrics(report_html)
         if not metrics:
             raise ValueError("MPOB统计表已获取，但未能识别关键指标行")
-        # Compare with the same month in the previous year when the official archive endpoint is available.
-        prior_year = period[0] - 1
-        prior_url = f"{base}/stat/web_report1.php?val={prior_year}75&val1={period[1]:02d}"
-        try:
-            prior_html = http_text(prior_url)
-            prior_text = clean_text(prior_html).upper()
-            month_name = list(MONTHS.keys())[period[1]-1].upper()
-            if "PERFORMANCE OF THE MALAYSIAN PALM OIL INDUSTRY" in prior_text and month_name in prior_text and str(prior_year) in prior_text:
-                prior_metrics = parse_mpob_metrics(prior_html)
-                for key, metric in metrics.items():
-                    prior_value = (prior_metrics.get(key) or {}).get("value")
-                    metric["prior_year"] = prior_value
-                    metric["yoy_pct"] = pct_change(metric.get("value"), prior_value)
-        except Exception as prior_exc:
-            print("INFO MPOB prior-year comparison unavailable:", type(prior_exc).__name__, str(prior_exc))
         report_text = clean_text(report_html)
         printed = re.search(r"Printed on\s+([A-Za-z]+\s+\d{1,2},\s+20\d{2})", report_text, re.I)
         release_date = None
@@ -735,6 +720,7 @@ def fetch_mpob() -> dict:
             "status": "available", "report_month": report_month,
             "title": f"Performance of the Malaysian Palm Oil Industry, {report_month}",
             "release_date": release_date or NOW.isoformat(),
+            "date_label": "官方统计表打印日期",
             "url": report_link, "article_url": article_url,
             "metrics": metrics, "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
         }
@@ -948,6 +934,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
     commodities["energy"] = {
         "label": "能源与生物柴油", "status": eia.get("status", "unavailable"),
         "report_title": eia.get("title"), "report_date": eia.get("release_date"),
+        "date_label": "最新数据发布日期",
         "metrics": energy_metrics, "source_url": eia.get("url"),
         "period_label": "生物柴油数据月 " + str((eia.get("biodiesel") or {}).get("data_month") or "待更新") + "；原油库存周截至 " + str((eia.get("crude_stocks") or {}).get("data_week") or "待更新"),
         "source_name": "U.S. Energy Information Administration（EIA）",
