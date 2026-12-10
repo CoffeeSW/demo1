@@ -67,7 +67,7 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 <div class="grid">
 <div class="card"><div class="label">合计浮动盈亏</div><div class="value loss" id="total">-55,796 元</div><div class="hint">绿色亏损 / 红色盈利</div></div>
 <div class="card"><div class="label">总持仓</div><div class="value" id="lots">48 手</div><div class="hint">5 个合约，全部为多单</div></div>
-<div class="card"><div class="label">距离整体回本</div><div class="value" id="breakeven">55,796 元</div><div class="hint">按当前价格测算</div></div>
+<div class="card"><div class="label">持仓权益（估算）</div><div class="value" id="positionEquity">—</div><div class="hint">按浮盈亏变动估算，未计后续手续费及出入金</div></div>
 <div class="card"><div class="label">最近刷新</div><div class="value" id="last" style="font-size:21px">等待报价</div><div class="hint" id="intervalHint">默认每 5 秒</div></div>
 </div>
 <section class="section positions" id="positionsSection"><div class="head"><div><h2>持仓明细</h2><div class="desc">报价自动更新；手动修改某个价格后，该合约暂时切换为手动报价。</div></div><div class="actions">
@@ -152,6 +152,7 @@ const ps=[
 {name:"豆油2705",code:"y2705",lots:9,avg:8966.4,price:8362},
 {name:"豆粕2705",code:"m2705",lots:10,avg:3010.8,price:2935}];
 const initial=ps.map(x=>x.price),$=id=>document.getElementById(id),fmt=n=>Math.round(n).toLocaleString("zh-CN"),money=n=>(n>0?"+":"")+fmt(n)+" 元",pnl=p=>(p.price-p.avg)*p.lots*10;
+const equityReference={equity:387259,pnl:-55796}; // 2026-12-10 10:16 的权益估算和对应浮动盈亏
 const pnlHistoryKey="futures-board-history",priceHistoryKey="futures-board-price-history";
 const history=readSamples(pnlHistoryKey),priceHistory=readSamples(priceHistoryKey);
 const contractColors=["#d65516","#a82e48","#2563b4","#007b78","#7252a2"];
@@ -167,7 +168,8 @@ function appendSample(samples,key,values){
 function snap(){let o={};ps.forEach(p=>o[p.code]=pnl(p));o.total=ps.reduce((a,p)=>a+pnl(p),0);o.palm=o.p2709+o.p2705;o.soy=o.y2709+o.y2705;o.meal=o.m2705;return o;}
 function record(){appendSample(history,pnlHistoryKey,snap());drawPnl();}
 function summary(){
- let total=ps.reduce((a,p)=>a+pnl(p),0);$("total").textContent=money(total);$("total").className="value "+(total>=0?"profit":"loss");$("breakeven").textContent=fmt(Math.max(0,-total))+" 元";$("lots").textContent=ps.reduce((a,p)=>a+p.lots,0)+" 手";$("sum").textContent=money(total);$("sum").className=total>=0?"profit":"loss";
+ let total=ps.reduce((a,p)=>a+pnl(p),0);$("total").textContent=money(total);$("total").className="value "+(total>=0?"profit":"loss");$("lots").textContent=ps.reduce((a,p)=>a+p.lots,0)+" 手";$("sum").textContent=money(total);$("sum").className=total>=0?"profit":"loss";
+ $("positionEquity").textContent=fmt(equityReference.equity+(total-equityReference.pnl))+" 元";
  $("bars").innerHTML="";let max=Math.max(1,...ps.map(p=>Math.abs(pnl(p))));ps.forEach(p=>{let v=pnl(p),d=document.createElement("div");d.className="barrow";d.innerHTML="<span>"+p.name+"</span><div class='bar'><div class='fill' style='width:"+(Math.abs(v)/max*100)+"%;background:"+(v>=0?"var(--red)":"var(--green)")+"'></div></div><b class='"+(v>=0?"profit":"loss")+"'>"+fmt(v)+"</b>";$("bars").appendChild(d);});
  ps.forEach((p,i)=>{let c=$("pnl"+i);if(c){c.textContent=money(pnl(p));c.className="pnl "+(pnl(p)>=0?"profit":"loss");}let input=document.querySelector("[data-i='"+i+"']");if(input&&document.activeElement!==input)input.value=p.price;});
 }
