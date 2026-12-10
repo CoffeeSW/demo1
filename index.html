@@ -79,8 +79,6 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 
 </style></head><body><main class="wrap">
 <header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status" role="status"><i class="dot" id="dot"></i><span>内盘</span><span id="status">等待行情连接</span><span class="status-time" id="domesticSessionTime"></span></div></header>
-<div id="marketViews">
-<div id="domesticMarket">
 <div class="grid">
 <div class="card"><div class="label">合计浮动盈亏</div><div class="value loss" id="total">-55,796 元</div><div class="hint">绿色亏损 / 红色盈利</div></div>
 <div class="card"><div class="label">总持仓</div><div class="value" id="lots">48 手</div><div class="hint">5 个合约，全部为多单</div></div>
@@ -100,6 +98,8 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 </div>
 <div class="note">价格单位为元/吨，当日涨跌幅相对上一交易日结算价。手动改价用于持仓盈亏试算，当日涨跌幅按行情报价显示。浮动盈亏 = (最新价 − 开仓均价) × 手数 × 10 吨，未计手续费、滑点、已实现盈亏及资金变动。公开行情可能延迟，接口失败时保留最后一次有效行情。本页面不连接交易账户，也不会下单。</div></section>
 
+<div id="marketViews">
+<div id="domesticMarket">
 <section class="section" id="pnlSection">
  <div class="head"><div><h2>盈亏趋势</h2><div class="desc">每次完整获取五个合约行情后记录一个采样点，曲线保存在当前浏览器本地。</div></div><div class="charttools"><select id="series" aria-label="盈亏趋势合约"><option value="total">总浮动盈亏</option><option value="palm">棕榈油合计</option><option value="soy">豆油合计</option><option value="meal">豆粕</option><option value="p2709">棕榈油2709</option><option value="p2705">棕榈油2705</option><option value="y2709">豆油2709</option><option value="y2705">豆油2705</option><option value="m2705">豆粕2705</option></select><select id="range" aria-label="盈亏趋势时间范围"><option value="5">近 5 分钟</option><option value="15" selected>近 15 分钟</option><option value="60">近 1 小时</option><option value="all">全部</option></select><button id="clear">清空趋势</button></div></div>
  <div class="chartmeta"><span id="chartlatest">等待有效行情采样</span><span id="samples">0 个采样点</span></div>
@@ -123,7 +123,7 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
  <div class="chartbox"><canvas id="comparisonChart" role="img" aria-label="五个合约的相对涨跌幅对比"></canvas><p class="chart-empty" id="comparisonChartEmpty">至少需要两个有效报价采样</p></div>
  <ul class="chart-legend" id="comparisonLegend"></ul>
 </section>
-<div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。交易时段默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。收盘后自动停止请求行情。</p></div></div>
+<div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。打开页面时先查询一次内盘报价。交易时段默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。收盘后暂停定时查询。</p></div></div>
 </div>
 
 <section class="section" id="foreignMarket">
@@ -837,5 +837,14 @@ $("newsFilter").onchange=()=>{newsPage=1;if(newsData)renderNewsList(newsData);};
 $("newsPrevious").onclick=()=>changeNewsPage(-1);
 $("newsNext").onclick=()=>changeNewsPage(1);
 $("fundRefreshBtn").onclick=loadFundamentals;
-render();restoreDomesticQuotes();initForeign();schedule();drawCharts();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
+render();
+restoreDomesticQuotes();
+schedule();
+if(!marketSession.open)refresh();
+initForeign();
+drawCharts();
+loadNews();
+loadFundamentals();
+newsTimer=setInterval(loadNews,600000);
+fundamentalTimer=setInterval(loadFundamentals,600000);
 </script></body></html>
