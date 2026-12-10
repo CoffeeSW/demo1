@@ -193,10 +193,11 @@ function renderFundamentals(data){
   }).join("");
   const report=c.report_title||"最新可用官方报告";
   const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:(c.period_label?" · "+c.period_label:""));
+  const dateLabel=c.date_label||"发布日期";
   const evidence=Array.isArray(bias.evidence)&&bias.evidence.length?'<p class="fund-detail">'+bias.evidence.map(newsEscape).join("；")+'</p>':"";
   const link=c.source_url?'<a class="fund-link" href="'+newsSafeUrl(c.source_url)+'" target="_blank" rel="noopener noreferrer">查看官方报告 ↗</a>':"";
   const status=fundStatus(c.status||"unavailable");
-  return '<article class="fund-card"><h3>'+newsEscape(c.label||def.title)+'</h3><div class="fund-sub">'+newsEscape(report)+period+'<br>发布日期：'+fundDate(c.report_date)+' · '+status+'</div><div class="fund-bias">'+newsEscape(bias.bias||"数据待更新")+'</div><div class="fund-metrics">'+metrics+'</div><p class="fund-detail">'+newsEscape(bias.detail||c.message||"等待官方数据。")+'</p>'+evidence+'<p class="fund-detail">市场一致预期：'+newsEscape(c.consensus||"未接入可追溯来源，不作预期差比较。")+'</p>'+link+'</article>';
+  return '<article class="fund-card"><h3>'+newsEscape(c.label||def.title)+'</h3><div class="fund-sub">'+newsEscape(report)+period+'<br>'+newsEscape(dateLabel)+'：'+fundDate(c.report_date)+' · '+status+'</div><div class="fund-bias">'+newsEscape(bias.bias||"数据待更新")+'</div><div class="fund-metrics">'+metrics+'</div><p class="fund-detail">'+newsEscape(bias.detail||c.message||"等待官方数据。")+'</p>'+evidence+'<p class="fund-detail">市场一致预期：'+newsEscape(c.consensus||"未接入可追溯来源，不作预期差比较。")+'</p>'+link+'</article>';
  }).join("");
  const reports=data.reports||{};
  const reportDefs=[
@@ -208,7 +209,7 @@ function renderFundamentals(data){
  $("fundReports").innerHTML=reportDefs.map(function(pair){
   const r=reports[pair[0]]||{};
   const url=r.url?newsSafeUrl(r.url):"#";
-  return '<div class="fund-report"><b>'+pair[1]+'</b><span>'+newsEscape(r.title||"报告元数据暂不可用")+'</span><span>发布日期：'+fundDate(r.release_date)+'</span><span>'+fundStatus(r.status||"unavailable")+'</span>'+(r.url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">打开原始报告 ↗</a>':"")+'</div>';
+  return '<div class="fund-report"><b>'+pair[1]+'</b><span>'+newsEscape(r.title||"报告元数据暂不可用")+'</span><span>'+newsEscape(r.date_label||"发布日期")+'：'+fundDate(r.release_date)+'</span><span>'+fundStatus(r.status||"unavailable")+'</span>'+(r.url?'<a href="'+url+'" target="_blank" rel="noopener noreferrer">打开原始报告 ↗</a>':"")+'</div>';
  }).join("");
  const links=Array.isArray(data.official_links)?data.official_links:[];
  $("fundOfficialLinks").innerHTML=links.map(function(item){
