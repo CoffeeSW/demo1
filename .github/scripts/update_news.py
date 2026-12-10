@@ -817,9 +817,17 @@ def fetch_eia_crude_stocks() -> dict:
             raise ValueError("EIA weekly crude stock history has insufficient dated values")
         current_date, current = values[-1]
         previous = values[-2][1]
+        plain = clean_text(raw_html)
+        release_match = re.search(r"Release Date:\s*(\d{1,2}/\d{1,2}/\d{4})", plain, re.I)
+        release_date = current_date.isoformat()
+        if release_match:
+            try:
+                release_date = dt.datetime.strptime(release_match.group(1), "%m/%d/%Y").replace(tzinfo=dt.timezone.utc).isoformat()
+            except Exception:
+                pass
         return {
             "status": "available", "title": "U.S. Ending Stocks excluding SPR of Crude Oil",
-            "data_week": current_date.isoformat(), "release_date": current_date.isoformat(),
+            "data_week": current_date.isoformat(), "release_date": release_date,
             "url": url, "metric": {
                 "value": current, "previous": previous, "prior_year": None,
                 "unit": "thousand barrels",
@@ -920,6 +928,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
         "label": "能源与生物柴油", "status": eia.get("status", "unavailable"),
         "report_title": eia.get("title"), "report_date": eia.get("release_date"),
         "metrics": energy_metrics, "source_url": eia.get("url"),
+        "period_label": "生物柴油数据月 " + str((eia.get("biodiesel") or {}).get("data_month") or "待更新") + "；原油库存周截至 " + str((eia.get("crude_stocks") or {}).get("data_week") or "待更新"),
         "source_name": "U.S. Energy Information Administration（EIA）",
         "bias": {"bias": "能源背景", "detail": "生物柴油产量可辅助观察豆油需求端；商业原油库存反映能源供需背景，不能直接等同于植物油需求变化。", "evidence": []},
         "consensus": "EIA为官方统计，不是市场一致预期。",
