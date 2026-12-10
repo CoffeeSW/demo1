@@ -14,6 +14,9 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 .charttools{display:flex;gap:7px;flex-wrap:wrap}.chartbox{height:clamp(240px,30vw,330px);padding:2px 8px 8px;position:relative}.chartbox canvas{width:100%;height:100%;display:block}.chartmeta{padding:10px 18px 0;display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
 .chart-empty{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:12px;color:var(--muted);font-size:13px;text-align:center;pointer-events:none}.chart-empty[hidden]{display:none}
 .chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;margin:0;padding:0 18px 14px;font-size:12px}.chart-legend li{display:flex;align-items:center;gap:6px}.chart-legend li::before{content:"";width:12px;border-top:3px solid var(--series-color)}
+.foreign-table{min-width:0;font-variant-numeric:tabular-nums}.foreign-table a{color:inherit;text-decoration:none}.foreign-table a:hover{text-decoration:underline}.foreign-session{color:var(--muted)}.foreign-session.open{color:#147850;font-weight:700}.foreign-chart-tools{padding:10px 18px 0}.foreign-time{font-size:10px}
+.status-time{font-size:11px;color:#64748b;font-weight:400}
+@media(max-width:760px){.foreign-table :is(th,td){padding:8px 5px}.foreign-table .small{font-size:10px}.foreign-chart-tools{padding-inline:12px}}
 .bottom{display:grid;grid-template-columns:1.1fr .9fr;gap:12px;margin-top:14px}.info{padding:16px}.info h3{font-size:14px;margin:0 0 10px}.info p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.bars{display:grid;gap:10px}.barrow{display:grid;grid-template-columns:86px 1fr 88px;gap:9px;align-items:center;font-size:11px}.bar{height:8px;background:#eef1f4;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px}.footer{text-align:center;color:#98a2ad;font-size:11px;padding-top:18px}
 @media(max-width:760px){.wrap{padding:14px 10px 28px}header{display:block;margin-bottom:12px}.status{display:inline-flex;margin-top:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.card{padding:11px;min-width:0}.value,.hint,.meta{overflow-wrap:anywhere}.head{align-items:flex-start;flex-direction:column;gap:8px;padding:12px}.meta,.note{padding:9px 12px}.bottom{grid-template-columns:minmax(0,1fr)}.chartbox{height:235px;padding:2px 4px 5px}.chartmeta,.chart-legend{padding-inline:12px}.positions :is(th,td){padding-inline:9px}.price{width:80px}}
 @media(max-width:760px){
@@ -75,7 +78,9 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
 @media(max-width:760px){.fund-grid{grid-template-columns:1fr}.fund-reports{grid-template-columns:1fr}.fund-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style></head><body><main class="wrap">
-<header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status" role="status"><i class="dot" id="dot"></i><span id="status">等待行情连接</span></div></header>
+<header><div><div class="eyebrow">FUTURES · LIVE POSITION MONITOR</div><h1>期货持仓盈亏看板</h1><div class="sub">48 手多单 · 每手 10 吨 · 公开行情自动刷新 · 理论浮动盈亏</div></div><div class="status" role="status"><i class="dot" id="dot"></i><span>内盘</span><span id="status">等待行情连接</span><span class="status-time" id="domesticSessionTime"></span></div></header>
+<div id="marketViews">
+<div id="domesticMarket">
 <div class="grid">
 <div class="card"><div class="label">合计浮动盈亏</div><div class="value loss" id="total">-55,796 元</div><div class="hint">绿色亏损 / 红色盈利</div></div>
 <div class="card"><div class="label">总持仓</div><div class="value" id="lots">48 手</div><div class="hint">5 个合约，全部为多单</div></div>
@@ -119,6 +124,22 @@ button,select{border:1px solid var(--line);background:white;color:#475569;border
  <ul class="chart-legend" id="comparisonLegend"></ul>
 </section>
 <div class="bottom"><div class="info"><h3>各合约盈亏分布</h3><div class="bars" id="bars"></div></div><div class="info"><h3>公开分享说明</h3><p>任何获得网址的人都能查看本页面预设的持仓手数、开仓均价和实时估算盈亏。每位访问者浏览器独立获取行情，趋势历史仅保存在各自浏览器，不会汇总到服务器。交易时段默认每 5 秒请求一次，可切换 1、3、5、10、15、30 秒；高频请求可能被行情源限流，刷新间隔不代表交易所推送频率。收盘后自动停止请求行情。</p></div></div>
+</div>
+
+<section class="section" id="foreignMarket">
+ <div class="head">
+  <div><h2>外盘行情与走势</h2><div class="desc">东方财富公开报价有延迟，交易状态和报价时间均按北京时间显示。</div></div>
+  <div class="actions"><button type="button" id="foreignRefresh" disabled>刷新外盘</button></div>
+ </div>
+ <div class="scroll" tabindex="0" role="region" aria-label="外盘行情表格">
+  <table class="foreign-table"><thead><tr><th scope="col">品种</th><th scope="col">最新价</th><th scope="col">当日涨跌幅</th></tr></thead><tbody id="foreignRows"></tbody></table>
+ </div>
+ <div class="charttools foreign-chart-tools"><select id="foreignSeries" aria-label="外盘走势品种"></select><select id="foreignRange" aria-label="外盘走势时间范围"><option value="15">最近 15 分钟</option><option value="60" selected>最近 1 小时</option><option value="240">最近 4 小时</option><option value="all">全部</option></select></div>
+ <div class="chartmeta"><span id="foreignLatest">等待外盘报价</span><span id="foreignSamples">0 个采样点</span></div>
+ <div class="chartbox"><canvas id="foreignChart" role="img" aria-label="选中外盘品种的价格走势"></canvas><p class="chart-empty" id="foreignChartEmpty">该品种暂无报价采样</p></div>
+ <div class="note">开盘的外盘每 30 秒查询一次，收盘后保留最后报价。走势图按数据源时间绘制，从浏览器首次取得报价开始积累。</div>
+</section>
+</div>
 
 <section class="section" id="fundamentalsSection">
  <div class="head">
@@ -189,18 +210,51 @@ const marketHolidays=[
  ["2027-01-01","2027-01-03"],["2027-02-05","2027-02-13"],["2027-04-03","2027-04-05"],
  ["2027-05-01","2027-05-05"],["2027-06-09","2027-06-09"],["2027-09-15","2027-09-15"],["2027-10-01","2027-10-07"]
 ];
+const chicagoClock=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const bursaHolidays=new Set(["2026-12-25","2027-01-01","2027-01-22","2027-02-01","2027-02-08","2027-02-24","2027-03-10","2027-03-11","2027-05-17","2027-05-20","2027-06-07","2027-08-16","2027-08-31","2027-09-16"]);
+const cmeClosedDays=new Set(["2026-12-25","2027-01-01"]);
+// 美国交易日从前一晚开盘，负数分钟表示前一自然日。
+const foreignExchanges=[
+ {key:"MDEX",windows(day,weekday){
+  const date=marketDate(day),tomorrow=marketDate(day+dayLength);
+  if(bursaHolidays.has(date))return [];
+  const daytime=[[630,750],[870,1080]];
+  return weekday<5&&!bursaHolidays.has(tomorrow)?[...daytime,[1260,1380]]:daytime;
+ }},
+ {key:"COBOT",clock:chicagoClock,windows(day){
+  const date=marketDate(day);
+  if(cmeClosedDays.has(date))return [];
+  return [[-300,465],[510,date==="2026-12-24"?725:800]];
+ }},
+ {key:"NYMEX",clock:chicagoClock,windows(day){
+  const date=marketDate(day);
+  if(cmeClosedDays.has(date))return [];
+  return [[-420,date==="2026-12-24"?765:960]];
+ }}
+];
+const foreignSymbols=[
+ {code:"MPM00Y",name:"马棕油",unit:"林吉特/吨",exchange:"MDEX",span:5},
+ {code:"ZL00Y",name:"美豆油",unit:"美分/磅",exchange:"COBOT",span:0.05},
+ {code:"ZM00Y",name:"美豆粕",unit:"美元/短吨",exchange:"COBOT",span:0.5},
+ {code:"ZS00Y",name:"美大豆",unit:"美分/蒲式耳",exchange:"COBOT",span:2},
+ {code:"CL00Y",name:"WTI 原油",unit:"美元/桶",exchange:"NYMEX",span:0.05}
+];
 const pnlHistoryKey="futures-board-history",priceHistoryKey="futures-board-price-history";
+const domesticQuoteKey="futures-board-domestic-quotes";
 const history=readSamples(pnlHistoryKey),priceHistory=readSamples(priceHistoryKey);
+const foreignHistory=new Map(foreignSymbols.map(({code})=>[code,readSamples("futures-board-foreign-"+code).filter(point=>Number.isFinite(point?.t)&&Number.isFinite(point.price))]));
 const contractColors=["#d65516","#a82e48","#2563b4","#007b78","#7252a2"];
 let busy=false,paused=false,timer=null,sessionTimer=null,marketSession=null;
 let quoteMessage={kind:"",text:"等待行情连接",error:""};
-function readSamples(key){
- try{const samples=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(samples)?samples:[];}catch(e){return [];}
-}
+let foreignSessions=new Map(),foreignTimer=null,foreignBoundary=null,foreignBusy=false;
+const foreignErrors=new Set();
+function readStored(key){try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}}
+function storeData(key,data){try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}}
+function readSamples(key){const samples=readStored(key);return Array.isArray(samples)?samples:[];}
 function appendSample(samples,key,values){
  samples.push({t:Date.now(),v:values});
  if(samples.length>2500)samples.splice(0,samples.length-2500);
- try{localStorage.setItem(key,JSON.stringify(samples));}catch(e){}
+ storeData(key,samples);
 }
 function snap(){let o={};ps.forEach(p=>o[p.code]=pnl(p));o.total=ps.reduce((a,p)=>a+pnl(p),0);o.palm=o.p2709+o.p2705;o.soy=o.y2709+o.y2705;o.meal=o.m2705;return o;}
 function record(){appendSample(history,pnlHistoryKey,snap());drawPnl();}
@@ -229,8 +283,9 @@ function render(){
  summary();
 }
 function status(kind,msg){$("dot").className="dot "+kind;if($("status").textContent!==msg)$("status").textContent=msg;}
+function marketDate(day){return new Date(day).toISOString().slice(0,10);}
 function isMarketHoliday(day){
- const date=new Date(day).toISOString().slice(0,10);
+ const date=marketDate(day);
  return marketHolidays.some(([first,last])=>date>=first&&date<=last);
 }
 function tradingSession(now=Date.now()){
@@ -249,7 +304,36 @@ function tradingSession(now=Date.now()){
   }
  }
 }
+function exchangeWallTime(time,clock){return clock?Date.parse(clock.format(time).replace(" ","T")+"Z"):time+beijingOffset;}
+function fromExchangeWallTime(time,clock){
+ if(!clock)return time-beijingOffset;
+ const estimate=time+(time-exchangeWallTime(time,clock));
+ return estimate+time-exchangeWallTime(estimate,clock);
+}
+function foreignTradingSession(exchange,now){
+ const today=Math.floor(exchangeWallTime(now,exchange.clock)/dayLength)*dayLength;
+ for(let day=today;;day+=dayLength){
+  const weekday=new Date(day).getUTCDay();
+  if(weekday===0||weekday===6)continue;
+  for(const [startMinute,endMinute] of exchange.windows(day,weekday)){
+   const start=fromExchangeWallTime(day+startMinute*minuteLength,exchange.clock);
+   const end=fromExchangeWallTime(day+endMinute*minuteLength,exchange.clock);
+   if(now<start)return {open:false,next:start};
+   if(now<end)return {open:true,next:end};
+  }
+ }
+}
+function showMarketOrder(){
+ const first=$(marketSession.open?"domesticMarket":"foreignMarket");
+ const views=$("marketViews");
+ if(views.firstElementChild!==first){
+  if(first.contains(document.activeElement))views.append(views.firstElementChild);
+  else views.prepend(first);
+ }
+}
 function showQuoteStatus(){
+ const boundary=marketClock.format(marketSession.next).slice(5,16)+(marketSession.open?" 收盘":" 开盘");
+ if($("domesticSessionTime").textContent!==boundary)$("domesticSessionTime").textContent=boundary;
  if(!marketSession.open){
   status("closed","已收盘");
   $("intervalHint").textContent=(quoteMessage.error?"读取失败 · ":"自动刷新已暂停 · ")+"下次开盘 "+marketClock.format(marketSession.next).slice(5,16);
@@ -278,7 +362,7 @@ function quotePrice(value){
 function displayPrice(price){return price===null?"—":quoteFormat.format(price);}
 function renderQuoteSource(position,i){
  const quote=position.quote,manual=$("manualSource"+i);
- $("source"+i).textContent=quote?(quote.time??"接口未提供时间"):"等待行情";
+ $("source"+i).textContent=quote?(quote.time??"接口未提供时间"):"预设参考价";
  manual.hidden=!position.manual;
  manual.textContent=quote?"手动 · 行情 "+displayPrice(quote.price):"手动报价";
 }
@@ -295,22 +379,49 @@ function renderDailyQuote(quote,price,i){
  cell.classList.toggle("profit",change>0);
  cell.classList.toggle("loss",change<0);
 }
+function applyDomesticQuote(q,i){
+ const v=quotePrice(q?.p??q?.price??q?.trade);
+ if(v===null)return null;
+ const p=ps[i],utime=q.utime??q.time??q.updateTime;
+ if(!p.manual)p.price=v;
+ p.quote={price:v,time:timefmt(utime)};
+ p.quoteData={dm:p.code,p:v,utime,zjsj:q.zjsj,o:q.o,h:q.h,l:q.l,zdf:q.zdf};
+ renderDailyQuote(q,v,i);
+ return v;
+}
+function updateDomesticQuoteTimes(requestTime){
+ const times=ps.map(p=>p.quote?.time).filter(Boolean);
+ $("last").textContent=new Date(requestTime).toLocaleTimeString("zh-CN",{hour12:false});
+ $("reqtime").textContent=$("last").textContent;
+ $("quotetime").textContent=times.sort().at(-1)||"接口未提供";
+}
+function restoreDomesticQuotes(){
+ const cached=readStored(domesticQuoteKey);
+ if(!Array.isArray(cached?.quotes)||!Number.isFinite(cached.requestTime))return;
+ ps.forEach((p,i)=>{const q=cached.quotes[i];if(q?.dm===p.code)applyDomesticQuote(q,i);});
+ updateDomesticQuoteTimes(cached.requestTime);
+ summary();
+}
+async function requestMarketQuotes(exchange){
+ const response=await fetch(API+"/list/"+exchange+"?orderBy=dm&sort=asc&pageIndex=0&pageSize=500&_="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(20000)});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ const data=await response.json(),list=Array.isArray(data.list)?data.list:[];
+ return new Map(list.filter(q=>q?.dm).map(q=>[String(q.dm).toUpperCase(),q]));
+}
 async function refresh(){
  if(busy)return;busy=true;$("refresh").disabled=true;$("refresh").textContent="刷新中…";
- try{let r=await fetch(API+"/list/114?orderBy=dm&sort=asc&pageIndex=0&pageSize=500&_="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let data=await r.json(),list=Array.isArray(data.list)?data.list:[],map=new Map(list.map(q=>[String(q.dm||"").toLowerCase(),q])),count=0,times=[];
+ try{const map=await requestMarketQuotes("114");let count=0;
  const prices={};
  ps.forEach((p,i)=>{
-  const q=map.get(p.code),v=quotePrice(q?.p??q?.price??q?.trade);
+  const v=applyDomesticQuote(map.get(p.code.toUpperCase()),i);
   if(v===null)return;
   count++;
   prices[p.code]=v;
-  if(!p.manual)p.price=v;
-  const time=timefmt(q.utime??q.time??q.updateTime);
-  if(time)times.push(time);
-  p.quote={price:v,time};
-  renderDailyQuote(q,v,i);
  });
- if(!count)throw Error("接口响应但未匹配到目标合约");$("last").textContent=new Date().toLocaleTimeString("zh-CN",{hour12:false});$("reqtime").textContent=$("last").textContent;$("quotetime").textContent=times.sort().at(-1)||"接口未提供";
+ if(!count)throw Error("接口响应但未匹配到目标合约");
+ const requestTime=Date.now();
+ updateDomesticQuoteTimes(requestTime);
+ storeData(domesticQuoteKey,{requestTime,quotes:ps.map(p=>p.quoteData??null)});
  const complete=count===ps.length;
  quoteMessage={kind:complete?"ok":"",text:complete?"行情接口已连接":"部分合约更新 "+count+"/"+ps.length,error:""};
  if(complete&&tradingSession().open){record();appendSample(priceHistory,priceHistoryKey,prices);drawPrices();drawComparison();}
@@ -506,6 +617,8 @@ async function loadNews(){
 
 const chartClock=new Intl.DateTimeFormat("zh-CN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
 const chartDateTime=new Intl.DateTimeFormat("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const foreignChartClock=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+const foreignChartDateTime=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const quoteFormat=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:2});
 function recentSamples(samples,rangeId,keys){
  const range=$(rangeId).value;
@@ -513,7 +626,7 @@ function recentSamples(samples,rangeId,keys){
  return samples.filter(sample=>Number.isFinite(sample?.t)&&sample.t>=cutoff&&keys.every(key=>Number.isFinite(sample.v?.[key])));
 }
 
-function drawChart(id,points,series,formatValue,minimumSpan){
+function drawChart(id,points,series,formatValue,minimumSpan,beijingTime=false){
  const canvas=$(id),ctx=canvas.getContext("2d"),rect=canvas.getBoundingClientRect();
  const {width,height}=rect,dpr=window.devicePixelRatio||1;
  canvas.width=Math.round(width*dpr);
@@ -563,8 +676,9 @@ function drawChart(id,points,series,formatValue,minimumSpan){
   ctx.beginPath();ctx.arc(x(end),y(line.values[line.values.length-1]),3,0,Math.PI*2);ctx.fill();
  });
 
- const crossesDates=new Date(start).toDateString()!==new Date(end).toDateString();
- const clock=crossesDates?chartDateTime:chartClock;
+ const dayAt=time=>beijingTime?marketClock.format(time).slice(0,10):new Date(time).toDateString();
+ const crossesDates=dayAt(start)!==dayAt(end);
+ const clock=beijingTime?(crossesDates?foreignChartDateTime:foreignChartClock):(crossesDates?chartDateTime:chartClock);
  const tickSpacing=crossesDates?96:67;
  const ticks=start===end?1:Math.min(5,points.length,Math.floor((right-left)/tickSpacing)+1);
  ctx.fillStyle="#64748b";
@@ -604,18 +718,105 @@ function drawComparison(){
  drawChart("comparisonChart",series.length?points:[],series,value=>value.toFixed(2)+"%",0.2);
 }
 
-function drawCharts(){drawPrices();drawPnl();drawComparison();}
+function drawForeignChart(){
+ const symbol=foreignSymbols.find(item=>item.code===$("foreignSeries").value);
+ const samples=foreignHistory.get(symbol.code),last=samples.at(-1);
+ const range=$("foreignRange").value;
+ const points=range==="all"?samples:samples.filter(point=>point.t>=last.t-Number(range)*minuteLength);
+ $("foreignLatest").textContent=last?symbol.name+" · "+quoteFormat.format(last.price)+" "+symbol.unit:"等待"+symbol.name+"报价";
+ $("foreignSamples").textContent=points.length+" 个采样点";
+ drawChart("foreignChart",points,[{color:"#2563b4",values:points.map(point=>point.price)}],value=>quoteFormat.format(value),symbol.span,true);
+}
+function renderForeignRows(){
+ foreignSymbols.forEach(({code,exchange,unit})=>{
+  const session=foreignSessions.get(exchange),last=foreignHistory.get(code).at(-1);
+  const state=$("foreignState"+code);
+  state.textContent=session.open?(foreignErrors.has(code)?"交易中 · 读取失败":"交易中"):"已收盘";
+  state.classList.toggle("open",session.open);
+  $("foreignBoundary"+code).textContent=marketClock.format(session.next).slice(5,16)+(session.open?" 收盘":" 开盘");
+  $("foreignPrice"+code).textContent=last?quoteFormat.format(last.price)+" "+unit:"—";
+  $("foreignTime"+code).textContent=last?marketClock.format(last.t):"暂无报价";
+  const change=$("foreignChange"+code),pct=last?.pct;
+  change.textContent=Number.isFinite(pct)?marketPercent.format(pct/100):"—";
+  change.classList.toggle("profit",pct>0);
+  change.classList.toggle("loss",pct<0);
+ });
+ $("foreignRefresh").disabled=foreignBusy||!foreignExchanges.some(({key})=>foreignSessions.get(key).open);
+}
+function storeForeignQuote(code,quote){
+ const price=quoteNumber(quote?.p),timestamp=quoteNumber(quote?.utime);
+ if(price===null||timestamp===null||timestamp<=0)return false;
+ const t=timestamp<1e12?timestamp*1000:timestamp;
+ if(!Number.isFinite(new Date(t).getTime()))return false;
+ const pct=quoteNumber(quote.zdf),samples=foreignHistory.get(code),last=samples.at(-1);
+ if(last?.t>t||(last?.t===t&&last.price===price&&last.pct===pct))return true;
+ if(last?.t===t)samples.pop();
+ samples.push({t,price,pct});
+ if(samples.length>2500)samples.splice(0,samples.length-2500);
+ storeData("futures-board-foreign-"+code,samples);
+ return true;
+}
+async function refreshForeign(){
+ if(foreignBusy)return;
+ const now=Date.now();
+ if([...foreignSessions.values()].some(session=>now>=session.next)){scheduleForeign();return;}
+ const active=foreignExchanges.filter(({key})=>foreignSessions.get(key).open).map(({key})=>key);
+ if(!active.length)return;
+ const symbols=foreignSymbols.filter(symbol=>active.includes(symbol.exchange));
+ foreignBusy=true;
+ $("foreignRefresh").disabled=true;
+ try{
+  const quotes=await requestMarketQuotes(active.join(","));
+  for(const {code} of symbols){
+   if(storeForeignQuote(code,quotes.get(code)))foreignErrors.delete(code);
+   else foreignErrors.add(code);
+  }
+ }catch(e){for(const {code} of symbols)foreignErrors.add(code);}
+ finally{foreignBusy=false;renderForeignRows();drawForeignChart();}
+}
+function scheduleForeign(){
+ const now=Date.now();
+ const nextSessions=new Map(foreignExchanges.map(exchange=>[exchange.key,foreignTradingSession(exchange,now)]));
+ const opening=foreignExchanges.some(({key})=>nextSessions.get(key).open&&foreignSessions.get(key)?.next!==nextSessions.get(key).next);
+ foreignSessions=nextSessions;
+ clearInterval(foreignTimer);
+ clearTimeout(foreignBoundary);
+ const sessions=[...foreignSessions.values()];
+ renderForeignRows();
+ if(sessions.some(session=>session.open)){
+  foreignTimer=setInterval(refreshForeign,30000);
+  if(opening)refreshForeign();
+ }
+ foreignBoundary=setTimeout(scheduleForeign,Math.max(0,Math.min(...sessions.map(session=>session.next))-Date.now()));
+}
+function initForeign(){
+ $("foreignRows").innerHTML=foreignSymbols.map(({name,code})=>`<tr>
+  <td><a class="contract" href="https://quote.eastmoney.com/globalfuture/${code}.html" target="_blank" rel="noopener noreferrer">${name}</a><span class="small foreign-session" id="foreignState${code}"></span><span class="small foreign-time" id="foreignBoundary${code}"></span></td>
+  <td><span id="foreignPrice${code}">—</span><span class="small foreign-time" id="foreignTime${code}">暂无报价</span></td>
+  <td class="market-change" id="foreignChange${code}">—</td>
+ </tr>`).join("");
+ $("foreignSeries").innerHTML=foreignSymbols.map(({code,name})=>`<option value="${code}">${name}</option>`).join("");
+ $("foreignSeries").onchange=drawForeignChart;
+ $("foreignRange").onchange=drawForeignChart;
+ $("foreignRefresh").onclick=refreshForeign;
+ const now=Date.now(),active=foreignExchanges.find(exchange=>foreignTradingSession(exchange,now).open);
+ if(active)$("foreignSeries").value=foreignSymbols.find(symbol=>symbol.exchange===active.key).code;
+ scheduleForeign();
+}
+
+function drawCharts(){drawPrices();drawPnl();drawComparison();drawForeignChart();}
 function refreshDuringSession(){
  if(Date.now()>=marketSession.next){schedule();return;}
  if(marketSession.open&&!paused)refresh();
 }
 function schedule(){
  const nextSession=tradingSession();
- const opening=marketSession!==null&&nextSession.open&&marketSession.next!==nextSession.next;
+ const opening=nextSession.open&&marketSession?.next!==nextSession.next;
  marketSession=nextSession;
  clearInterval(timer);
  clearTimeout(sessionTimer);
  if(opening)quoteMessage={kind:"",text:"等待行情连接",error:""};
+ showMarketOrder();
  showQuoteStatus();
  if(marketSession.open&&!paused){
   timer=setInterval(refreshDuringSession,Number($("interval").value)*1000);
@@ -624,7 +825,7 @@ function schedule(){
  sessionTimer=setTimeout(schedule,Math.max(0,marketSession.next-Date.now()));
 }
 $("refresh").onclick=refresh;$("interval").onchange=schedule;$("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"恢复刷新":"暂停刷新";schedule();};$("resume").onclick=()=>{ps.forEach((p,i)=>{p.manual=false;p.price=p.quote?.price??initial[i];});summary();refresh();};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule();});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){schedule();scheduleForeign();}});
 $("series").onchange=drawPnl;$("range").onchange=drawPnl;
 $("clear").onclick=()=>{history.length=0;try{localStorage.removeItem(pnlHistoryKey);}catch(e){}drawPnl();};
 $("priceSeries").innerHTML=ps.map(p=>'<option value="'+p.code+'">'+p.name+'</option>').join("");
@@ -636,5 +837,5 @@ $("newsFilter").onchange=()=>{newsPage=1;if(newsData)renderNewsList(newsData);};
 $("newsPrevious").onclick=()=>changeNewsPage(-1);
 $("newsNext").onclick=()=>changeNewsPage(1);
 $("fundRefreshBtn").onclick=loadFundamentals;
-render();drawCharts();schedule();refresh();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
+render();restoreDomesticQuotes();initForeign();schedule();drawCharts();loadNews();loadFundamentals();newsTimer=setInterval(loadNews,600000);fundamentalTimer=setInterval(loadFundamentals,600000);
 </script></body></html>
