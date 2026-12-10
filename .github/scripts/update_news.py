@@ -108,13 +108,26 @@ def classify(item: dict) -> str:
         return "palm"
     if any(k in text for k in ["soybean oil", "soyoil", "soy oil", "豆油", "生物柴油", "biodiesel"]):
         return "soy_oil"
-    if any(k in text for k in ["soybean meal", "soy meal", "豆粕", "豆粕"]):
+    if any(k in text for k in ["soybean meal", "soy meal", "豆粕", "豆菜粕", "菜粕", "蛋白粕"]):
         return "soy_meal"
     if any(k in text for k in ["wasde", "usda", "export sales", "crop production", "油籽", "大豆报告"]):
         return "usda"
     if any(k in text for k in ["crude oil", "energy", "美元", "汇率", "原油", "biofuel"]):
         return "macro"
     return item.get("tag", "general")
+
+def is_relevant(item: dict) -> bool:
+    text = (item["title"] + " " + item.get("summary", "")).lower()
+    tag = item["tag"]
+    terms = {
+        "palm": ["palm", "mpob", "棕榈油", "棕油", "棕榈"],
+        "soy_oil": ["soybean oil", "soy oil", "soyoil", "biodiesel", "biofuel", "豆油", "生物柴油", "大豆油"],
+        "soy_meal": ["soybean meal", "soy meal", "soybean", "豆粕", "豆菜粕", "菜粕", "大豆", "压榨"],
+        "usda": ["soybean", "oilseed", "wasde", "export sales", "crop production", "grain", "大豆", "油籽", "豆油", "豆粕", "棕榈油", "玉米", "小麦", "作物", "农产品"],
+        "macro": ["crude oil", "petroleum", "diesel", "biodiesel", "biofuel", "oil prices", "fuel prices", "原油", "油价", "生物柴油", "燃料价格"],
+        "general": ["棕榈油", "豆油", "豆粕", "大豆", "油籽", "压榨", "库存", "出口", "生物柴油", "原油"],
+    }
+    return any(term in text for term in terms.get(tag, terms["general"]))
 
 def signal(items: list[dict], up_words: list[str], down_words: list[str]) -> dict:
     up_hits, down_hits = [], []
@@ -165,7 +178,7 @@ def build_analysis(items: list[dict]) -> dict:
         "palm": signal(
             palm,
             ["inventory fall", "stocks fall", "exports rise", "export growth", "production fall", "output fall", "drought", "short supply", "库存下降", "出口增加", "减产", "干旱", "供应收紧"],
-            ["inventory rise", "stocks rise", "exports fall", "export decline", "production rise", "output increase", "record production", "库存增加", "出口下降", "增产", "丰产", "供应增加"],
+            ["inventory rise", "stocks rise", "exports fall", "export decline", "production rise", "output increase", "record production", "weak demand", "demand weak", "库存增加", "出口下降", "增产", "丰产", "供应增加", "需求疲弱", "需求低迷", "难消化库存", "库存压力", "累库"],
         ),
         "soy_oil": signal(
             soy_oil,
@@ -200,6 +213,8 @@ def main():
     dedup, seen = [], set()
     for item in all_items:
         item["tag"] = classify(item)
+        if not is_relevant(item):
+            continue
         key = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", item["title"].lower())
         if not key or key in seen:
             continue
