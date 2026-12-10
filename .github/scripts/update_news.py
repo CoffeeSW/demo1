@@ -519,6 +519,7 @@ def parse_wasde_xls(raw: bytes) -> dict:
                 "value": current, "previous": previous, "prior_year": prior_year,
                 "unit": metric_unit, "mom_pct": pct_change(current, previous),
                 "yoy_pct": pct_change(current, prior_year),
+                "previous_label": "上月报告估值", "change_label": "较上月报告",
             }
     print("DEBUG WASDE parsed metrics:", json.dumps(result, ensure_ascii=False)[:9000])
     for key, val in result.items():
@@ -650,6 +651,7 @@ def parse_mpob_metrics(report_html: str) -> dict:
             metrics[metric_key] = {
                 "value": current, "previous": previous, "prior_year": None, "unit": unit,
                 "mom_pct": pct_change(current, previous), "yoy_pct": None,
+                "previous_label": "上月实际", "change_label": "环比",
             }
     return metrics
 
@@ -766,6 +768,7 @@ def fetch_eia_biodiesel() -> dict:
                 "value": current, "previous": previous, "prior_year": prior_year,
                 "unit": "thousand barrels per day",
                 "mom_pct": pct_change(current, previous), "yoy_pct": pct_change(current, prior_year),
+                "previous_label": "上月实际", "change_label": "环比",
             },
             "message": "EIA公开历史序列；最新非空月份作为当前数据月。",
         }
@@ -839,6 +842,7 @@ def fetch_eia_crude_stocks() -> dict:
                 "value": current, "previous": previous, "prior_year": None,
                 "unit": "thousand barrels",
                 "mom_pct": pct_change(current, previous), "yoy_pct": None,
+                "previous_label": "上周实际", "change_label": "周环比",
             },
             "message": "EIA官方周度原油库存序列（不含战略石油储备）；与前一周比较。",
         }
