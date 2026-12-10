@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:21:18.401684+00:00",
+  "updated_at": "2026-12-10T04:22:09.072056+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -79,6 +79,7 @@
       },
       "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
       "source_name": "USDA WASDE / ESMIS",
+      "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
     },
     "soy_oil": {
@@ -166,6 +167,7 @@
       },
       "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
       "source_name": "USDA WASDE / ESMIS",
+      "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
     },
     "soy_meal": {
@@ -245,6 +247,7 @@
       },
       "source_url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
       "source_name": "USDA WASDE / ESMIS",
+      "yoy_label": "较上年营销年度",
       "consensus": "未接入可追溯市场一致预期，不作预期差比较。"
     },
     "energy": {
@@ -570,7 +573,15 @@
       "url": "https://www.nass.usda.gov/Quick_Stats/"
     },
     {
-      "name": "EIA能源数据",
+      "name": "EIA生物柴油产量历史序列",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD"
+    },
+    {
+      "name": "EIA美国商业原油库存周度序列",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"
+    },
+    {
+      "name": "EIA能源数据总入口",
       "url": "https://www.eia.gov/opendata/"
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:21:18.401684+00:00",
+  "updated_at": "2026-12-10T04:22:09.072056+00:00",
   "summary": "本轮采集到 8 条近期开源资讯；soy_oil 1 条、soy_meal 1 条、palm 4 条、macro 2 条。",
   "items": [
     {
@@ -120,7 +120,15 @@
       "url": "https://www.nass.usda.gov/Quick_Stats/"
     },
     {
-      "name": "EIA能源数据",
+      "name": "EIA生物柴油产量历史序列",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD"
+    },
+    {
+      "name": "EIA美国商业原油库存周度序列",
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"
+    },
+    {
+      "name": "EIA能源数据总入口",
       "url": "https://www.eia.gov/opendata/"
     }
   ]
