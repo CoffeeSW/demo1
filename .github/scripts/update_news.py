@@ -791,6 +791,8 @@ def fetch_eia_crude_stocks() -> dict:
         for row in parser.rows:
             if not row:
                 continue
+            if row[0].strip() == f"{NOW.year}-Dec":
+                print("DEBUG EIA CRUDE DEC ROW:", row)
             match = re.match(r"\s*(20\d{2})-([A-Za-z]{3})\s*$", row[0])
             if not match:
                 continue
