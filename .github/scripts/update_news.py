@@ -41,7 +41,9 @@ OFFICIAL_LINKS = [
     {"name": "USDA ESMIS公开报告数据库", "url": "https://esmis.nal.usda.gov/"},
     {"name": "USDA出口销售报告", "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program"},
     {"name": "USDA NASS Quick Stats", "url": "https://www.nass.usda.gov/Quick_Stats/"},
-    {"name": "EIA能源数据", "url": "https://www.eia.gov/opendata/"},
+    {"name": "EIA生物柴油产量历史序列", "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD"},
+    {"name": "EIA美国商业原油库存周度序列", "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1"},
+    {"name": "EIA能源数据总入口", "url": "https://www.eia.gov/opendata/"},
 ]
 
 def http_get(url: str, timeout: int = 28, limit: int = 25_000_000) -> bytes:
@@ -906,6 +908,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
             "market_year": raw.get("market_year"), "unit": raw.get("unit"),
             "metrics": metrics, "bias": score_card(metrics, rules),
             "source_url": wasde.get("url"), "source_name": "USDA WASDE / ESMIS",
+            "yoy_label": "较上年营销年度",
             "consensus": "未接入可追溯市场一致预期，不作预期差比较。",
         }
     energy_metrics = {}
