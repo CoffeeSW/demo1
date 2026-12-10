@@ -320,6 +320,39 @@ def esmis_latest_release(query: str, identifier: str | None = None, agency: str 
     except Exception as exc:
         return {"status": "unavailable", "title": query, "message": f"ESMIS读取失败：{type(exc).__name__}: {exc}"}
 
+def esmis_page_latest_report(slug: str, title: str) -> dict:
+    page_url = f"{ESMIS}/publication/{slug}"
+    try:
+        page_html = http_text(page_url)
+        parser = LinkParser()
+        parser.feed(page_html)
+        files = []
+        for text, href in parser.links:
+            absolute = urllib.parse.urljoin(ESMIS, href)
+            if "/sites/default/release-files/" in absolute:
+                files.append((text, absolute))
+        if not files:
+            return {"status": "unavailable", "title": title, "url": page_url,
+                    "message": "ESMIS报告页面暂未提供可识别的文件链接。"}
+        pdf = next((x for x in files if x[1].lower().split("?")[0].endswith(".pdf")), None)
+        txt = next((x for x in files if x[1].lower().split("?")[0].endswith(".txt")), None)
+        chosen = pdf or txt or files[0]
+        date_match = re.search(r"\b([A-Z][a-z]{2})\s+(\d{1,2})\s+(20\d{2})\b", chosen[0])
+        release_date = None
+        if date_match:
+            try:
+                release_date = dt.datetime.strptime(" ".join(date_match.groups()), "%b %d %Y").replace(tzinfo=dt.timezone.utc).isoformat()
+            except Exception:
+                pass
+        return {
+            "status": "available", "title": title, "release_date": release_date,
+            "url": chosen[1], "files": [x[1] for x in files],
+            "page_url": page_url, "message": "来自USDA ESMIS官方报告目录。",
+        }
+    except Exception as exc:
+        return {"status": "unavailable", "title": title, "url": page_url,
+                "message": f"ESMIS报告页面读取失败：{type(exc).__name__}: {exc}"}
+
 def latest_wasde() -> dict:
     try:
         pub = esmis_find_publication("World Agricultural Supply and Demand Estimates", "WASDE")
@@ -727,7 +760,7 @@ def build_fundamentals(previous_fund: dict | None) -> dict:
     wasde = latest_wasde()
     mpob = fetch_mpob()
     crop_progress = esmis_latest_release("Crop Progress", "CropProg", "NASS")
-    crop_production = esmis_latest_release("Crop Production", None, "NASS")
+    crop_production = esmis_page_latest_report("crop-production", "Crop Production")
     export_sales = {
         "status": "link_only",
         "title": "USDA Weekly Export Sales",
