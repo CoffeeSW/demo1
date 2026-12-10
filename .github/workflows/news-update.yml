@@ -1,6 +1,11 @@
 name: Refresh agricultural futures news and publish Pages
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/scripts/update_news.py"
+      - ".github/workflows/news-update.yml"
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
