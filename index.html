@@ -162,7 +162,10 @@ function fundPct(value){
  return (n>0?"+":"")+n.toFixed(2)+"%";
 }
 function fundStatus(status){
- return ({available:"已取得官方数据",stale:"沿用上次有效数据",metadata_only:"已找到报告，数值解析待完善",unavailable:"官方数据暂不可用",pending:"等待采集"})[status]||"状态待确认";
+ return ({available:"已取得官方数据",stale:"沿用上次有效数据",metadata_only:"已找到报告，数值解析待完善",link_only:"官方入口已接入，数值接口待接入",unavailable:"官方数据暂不可用",pending:"等待采集"})[status]||"状态待确认";
+}
+function fundUnit(unit){
+ return ({"million bushels":"百万蒲式耳","million pounds":"百万磅","thousand short tons":"千短吨","tonnes":"吨","RM / 1% OER equivalent":"林吉特/1% OER","$/bushel":"美元/蒲式耳","cents/lb":"美分/磅","$/short ton":"美元/短吨"})[unit]||unit||"原报告口径";
 }
 function fundDate(value){
  if(!value)return "日期未提供";
@@ -185,7 +188,7 @@ function renderFundamentals(data){
    const prev=v.previous===null||v.previous===undefined?"—":fundNum(v.previous);
    const mom=v.mom_pct===null||v.mom_pct===undefined?"—":fundPct(v.mom_pct);
    const yoy=v.yoy_pct===null||v.yoy_pct===undefined?"—":fundPct(v.yoy_pct);
-   return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(v.unit||c.unit||"原报告口径")+'<br>上期：'+prev+' · 环比：'+mom+'<br>同比：'+yoy+'</small></div>';
+   return '<div class="fund-metric"><b>'+pair[1]+'</b><strong>'+fundNum(v.value)+'</strong><small>单位：'+newsEscape(fundUnit(v.unit||c.unit))+'<br>上期：'+prev+' · 环比：'+mom+'<br>'+newsEscape(c.yoy_label||"同比")+'：'+yoy+'</small></div>';
   }).join("");
   const report=c.report_title||"最新可用官方报告";
   const period=c.market_year?" · 市场年度 "+c.market_year:(c.report_month?" · 数据月份 "+c.report_month:"");
