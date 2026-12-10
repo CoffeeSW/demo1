@@ -35,6 +35,18 @@ jobs:
         run: pip install xlrd==2.0.1
       - name: Validate calculation helpers
         run: python .github/scripts/update_news.py --self-test
+      - name: Validate dashboard JavaScript
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script\\s*>", source, flags=re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline dashboard JavaScript found")
+          Path("/tmp/dashboard.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/dashboard.js
       - name: Fetch RSS news and official fundamentals
         run: python .github/scripts/update_news.py
       - name: Commit refreshed data
