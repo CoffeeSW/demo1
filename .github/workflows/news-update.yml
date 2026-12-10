@@ -5,7 +5,7 @@ on:
     branches: [master]
     paths:
       - ".github/scripts/update_news.py"
-      - ".github/workflows/news-update.yml"
+      - "index.html"
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -46,6 +46,7 @@ jobs:
             echo "No data changes"
           else
             git commit -m "Refresh agricultural news and fundamentals"
+            git pull --rebase origin master
             git push
           fi
       - name: Upload site artifact
