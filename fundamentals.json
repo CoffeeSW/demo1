@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T04:17:23.892766+00:00",
+  "updated_at": "2026-12-10T04:18:29.398334+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -251,7 +251,7 @@
       "label": "能源与生物柴油",
       "status": "available",
       "report_title": "EIA生物柴油产量与商业原油库存",
-      "report_date": "2026-11-30T00:00:00+00:00",
+      "report_date": "2026-12-12",
       "metrics": {
         "biodiesel_production": {
           "value": 108.0,
@@ -260,6 +260,14 @@
           "unit": "thousand barrels per day",
           "mom_pct": 3.85,
           "yoy_pct": 31.71
+        },
+        "commercial_crude_stocks": {
+          "value": 424555.0,
+          "previous": 422194.0,
+          "prior_year": null,
+          "unit": "thousand barrels",
+          "mom_pct": 0.56,
+          "yoy_pct": null
         }
       },
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
@@ -273,7 +281,7 @@
       "yoy_label": "同比"
     },
     "palm": {
-      "status": "available",
+      "status": "stale",
       "report_month": "2026-10",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
       "release_date": "2026-12-10T00:00:00+00:00",
@@ -329,7 +337,7 @@
           "yoy_pct": null
         }
       },
-      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
+      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。",
       "label": "马来西亚棕榈油",
       "bias": {
         "bias": "多空分化",
@@ -414,12 +422,12 @@
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
     "mpob": {
-      "status": "available",
+      "status": "stale",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-10",
       "report_month": "2026-10",
       "release_date": "2026-12-10T00:00:00+00:00",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=10",
-      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
+      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。"
     },
     "nass_crop_progress": {
       "status": "available",
@@ -506,13 +514,23 @@
         "message": "EIA公开历史序列；最新非空月份作为当前数据月。"
       },
       "crude_stocks": {
-        "status": "unavailable",
-        "title": "EIA Commercial Crude Oil Stocks",
-        "url": "https://www.eia.gov/dnav/pet/pet_stoc_wstk_dcu_nus_w.htm",
-        "message": "EIA原油库存读取失败：ValueError: EIA crude stock table date columns not found"
+        "status": "available",
+        "title": "U.S. Ending Stocks excluding SPR of Crude Oil",
+        "data_week": "2026-12-12",
+        "release_date": "2026-12-12",
+        "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1",
+        "metric": {
+          "value": 424555.0,
+          "previous": 422194.0,
+          "prior_year": null,
+          "unit": "thousand barrels",
+          "mom_pct": 0.56,
+          "yoy_pct": null
+        },
+        "message": "EIA官方周度原油库存序列（不含战略石油储备）；与前一周比较。"
       },
       "title": "EIA生物柴油产量与商业原油库存",
-      "release_date": "2026-11-30T00:00:00+00:00",
+      "release_date": "2026-12-12",
       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
       "message": "EIA官方公开历史序列；生物柴油为月度、商业原油库存为周度，频率不同，不直接相加或混作同一供需指标。"
     }
@@ -523,7 +541,7 @@
   },
   "source_status": {
     "wasde": "available",
-    "mpob": "available",
+    "mpob": "stale",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
     "export_sales": "link_only",
