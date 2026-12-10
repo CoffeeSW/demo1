@@ -91,6 +91,8 @@ def parse_number(value) -> float | None:
     s = str(value).strip().replace(",", "").replace("$", "").replace("%", "")
     if not s or s in {"-", "—", "–", "NA", "N/A", "(NA)", "None"}:
         return None
+    if re.search(r"[A-Za-z\u4e00-\u9fff]", s):
+        return None
     negative = s.startswith("(") and s.endswith(")")
     if negative:
         s = s[1:-1].strip()
@@ -248,7 +250,7 @@ def esmis_results(data) -> list[dict]:
             return data["result"]
     return []
 
-def esmis_find_publication(query: str, identifier: str | None = None) -> dict | None:
+def esmis_find_publication(query: str, identifier: str | None = None, agency: str | None = None) -> dict | None:
     candidates = []
     if identifier:
         url = f"{ESMIS}/api/v1/publication/findByIdentifier/{urllib.parse.quote(identifier)}"
@@ -264,14 +266,29 @@ def esmis_find_publication(query: str, identifier: str | None = None) -> dict | 
             pass
     if not candidates:
         return None
-    exact = [x for x in candidates if query.lower() in str(x.get("title", "")).lower()]
-    pool = exact or candidates
-    pool.sort(key=lambda x: (str(x.get("status", "")).lower() == "active", len(str(x.get("title", "")))), reverse=True)
-    return pool[0]
+    if agency:
+        agency_matches = []
+        for item in candidates:
+            agency_text = (str(item.get("agency", "")) + " " + str(item.get("agency_acronym", ""))).lower()
+            if agency.lower() in agency_text:
+                agency_matches.append(item)
+        if agency_matches:
+            candidates = agency_matches
+    q = query.strip().lower()
+    def score(item):
+        title = str(item.get("title", "")).strip().lower()
+        exact = 1000 if title == q else 0
+        contains = 100 if q in title else 0
+        agency_text = (str(item.get("agency", "")) + " " + str(item.get("agency_acronym", ""))).lower()
+        agency_score = 200 if agency and agency.lower() in agency_text else 0
+        active = 10 if str(item.get("status", "")).lower() == "active" else 0
+        return exact + contains + agency_score + active, -len(title)
+    candidates.sort(key=score, reverse=True)
+    return candidates[0]
 
-def esmis_latest_release(query: str, identifier: str | None = None) -> dict:
+def esmis_latest_release(query: str, identifier: str | None = None, agency: str | None = None) -> dict:
     try:
-        pub = esmis_find_publication(query, identifier)
+        pub = esmis_find_publication(query, identifier, agency)
         if not pub:
             return {"status": "unavailable", "title": query, "message": "ESMIS未返回匹配的公开报告。"}
         pub_id = pub.get("id")
@@ -447,6 +464,15 @@ def parse_wasde_xls(raw: bytes) -> dict:
             prior_year = at(header_info["prior_year_col"])
             if current is None:
                 continue
+            metric_unit = unit
+            if metric == "average_price":
+                lower_label = norm.lower()
+                if "bu" in lower_label:
+                    metric_unit = "$/bushel"
+                elif "lb" in lower_label:
+                    metric_unit = "cents/lb"
+                elif "s.t" in lower_label or "short ton" in lower_label:
+                    metric_unit = "$/short ton"
             result.setdefault(active, {
                 "market_year": header_info["market_year"],
                 "unit": unit,
@@ -456,11 +482,10 @@ def parse_wasde_xls(raw: bytes) -> dict:
                 result[active]["unit"] = unit
             result[active]["metrics"][metric] = {
                 "value": current, "previous": previous, "prior_year": prior_year,
-                "unit": unit, "mom_pct": pct_change(current, previous),
+                "unit": metric_unit, "mom_pct": pct_change(current, previous),
                 "yoy_pct": pct_change(current, prior_year),
             }
-    print("DEBUG WASDE sheets:", book.sheet_names())
-    print("DEBUG WASDE parsed:", json.dumps(result, ensure_ascii=False)[:9000])
+    print("DEBUG WASDE parsed metrics:", json.dumps(result, ensure_ascii=False)[:9000])
     for key, val in result.items():
         if len(val.get("metrics", {})) < 2:
             print("WARN WASDE sparse section:", key, list(val.get("metrics", {}).keys()))
@@ -567,7 +592,23 @@ def fetch_mpob() -> dict:
         ap = LinkParser()
         ap.feed(article_html)
         report_link = next((urllib.parse.urljoin(base, href) for text, href in ap.links if "web_report1.php" in href), None)
-        print("DEBUG MPOB article:", article_url, "links:", ap.links[:20], "report_link:", report_link)
+        if not report_link:
+            match = re.search(r"""(?:href|src)\s*=\s*["']([^"']*web_report1\.php[^"']*)["']""", article_html, re.I)
+            if match:
+                report_link = urllib.parse.urljoin(base, html.unescape(match.group(1)))
+        if not report_link:
+            # MPOB monthly report IDs follow the observed official pattern: July 2026 = val 202675, val1=07.
+            fallback_val = f"{period[0]}{period[1] + 68:02d}"
+            fallback_url = f"{base}/stat/web_report1.php?val={fallback_val}&val1={period[1]:02d}"
+            try:
+                candidate_html = http_text(fallback_url)
+                candidate_text = clean_text(candidate_html).upper()
+                month_name = list(MONTHS.keys())[period[1]-1].upper()
+                if "PERFORMANCE OF THE MALAYSIAN PALM OIL INDUSTRY" in candidate_text and month_name in candidate_text and str(period[0]) in candidate_text:
+                    report_link = fallback_url
+            except Exception:
+                pass
+        print("DEBUG MPOB article:", article_url, "anchor_count:", len(ap.links), "report_link:", report_link)
         if not report_link:
             return {"status": "metadata_only", "report_month": f"{period[0]}-{period[1]:02d}",
                     "title": article_title or f"MPOB {period[0]}-{period[1]:02d}",
@@ -685,9 +726,15 @@ def score_card(metrics: dict, rules: dict) -> dict:
 def build_fundamentals(previous_fund: dict | None) -> dict:
     wasde = latest_wasde()
     mpob = fetch_mpob()
-    crop_progress = esmis_latest_release("Crop Progress", "CropProg")
-    crop_production = esmis_latest_release("Crop Production")
-    export_sales = esmis_latest_release("Weekly Export Sales")
+    crop_progress = esmis_latest_release("Crop Progress", "CropProg", "NASS")
+    crop_production = esmis_latest_release("Crop Production", None, "NASS")
+    export_sales = {
+        "status": "link_only",
+        "title": "USDA Weekly Export Sales",
+        "release_date": None,
+        "url": "https://www.fas.usda.gov/programs/export-sales-reporting-program",
+        "message": "USDA FAS官方每周出口销售报告入口；当前看板未接入其需授权的数据查询接口，因此不显示未经核验的周度数量。",
+    }
     commodities = {}
     wasde_map = wasde.get("commodities") or {}
     mapping = [
