@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-10T18:58:06.951823+00:00",
-  "summary": "本轮采集到 9 条近期开源资讯；usda 1 条、soy_oil 1 条、soy_meal 1 条、palm 4 条、macro 2 条。",
+  "updated_at": "2026-12-11T09:34:53.698565+00:00",
+  "summary": "本轮采集到 9 条近期开源资讯；palm 5 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
   "items": [
     {
-      "title": "Crop Production",
-      "url": "https://usda.library.cornell.edu/concern/publications/tm70mv177",
-      "source": "USDA NASS｜农业报告",
-      "published_at": "2026-12-10T17:00:00+00:00",
-      "summary": "Crop Production - released December 10, 2026, 12:00 PM EST.",
-      "tag": "usda"
+      "title": "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1oVU5qY2RxYVNXUVdkZGVfT0R0aHlDTnBLajZZUUZpZElScndzX0RlZVdnZS1aa0tqcTJuSGozWkJEM3RadkZ0bTdOY3Jab2JndDhVNi11QXFWWkFaeTlub2pLNA?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-10T07:46:01+00:00",
+      "summary": "减产难抵出口下滑 棕油库存攀至370万公吨 e南洋",
+      "tag": "palm"
     },
     {
       "title": "菜油价一枝独秀，豆油偏弱震荡 - 导油网",
@@ -51,11 +51,11 @@
       "tag": "palm"
     },
     {
-      "title": "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9PSnZPWU9naUNSV1ZYOXZndlNSM3BueVNtajEyZ1A3X3dqbUlicnZjb0VKdE5oNG9jd1dUZEdVWjg4RHMxRUlWTmgyeTRMcWJpYXNnWnZJeVdxM2hNaElJX2hOaw?oc=5",
+      "title": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YLXNNOWx6ZTUtNGpHUk1icmRYYXFOci1BeWJxYzkxcUZhMlVmaGNpNGhnV0JZX294cHcxY0NROHJCNUZkTmM3WGhGcUw2RDBYeGtnaFREajl2RFZ6eUZfaFhYRQ?oc=5",
       "source": "e南洋",
-      "published_at": "2026-12-04T07:30:09+00:00",
-      "summary": "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 e南洋",
+      "published_at": "2026-12-04T14:45:10+00:00",
+      "summary": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 e南洋",
       "tag": "palm"
     },
     {
@@ -77,12 +77,12 @@
   ],
   "analysis": {
     "palm": {
-      "bias": "多空交织",
-      "detail": "本轮资讯同时出现多空关键词，不据此形成单边判断。",
+      "bias": "偏多线索",
+      "detail": "新闻标题/摘要出现偏多关键词，但尚未核验报告数值。",
       "evidence": [
-        "棕油减产逾10%仍难消化库存 大马棕油业陷需求疲弱困局 - e南洋"
+        "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
       ],
-      "count": 4,
+      "count": 5,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {

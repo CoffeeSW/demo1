@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T18:58:06.951823+00:00",
+  "updated_at": "2026-12-11T09:34:53.698565+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -337,7 +337,7 @@
       "status": "available",
       "report_month": "2026-11",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
-      "release_date": "2026-12-10T00:00:00+00:00",
+      "release_date": "2026-12-11T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
       "article_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1256-november-2026",
@@ -553,7 +553,7 @@
           "change_label": "环比"
         }
       },
-      "report_date": "2026-12-10T00:00:00+00:00",
+      "report_date": "2026-12-11T00:00:00+00:00",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11"
     }
   ],
@@ -570,7 +570,7 @@
       "status": "available",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
       "report_month": "2026-11",
-      "release_date": "2026-12-10T00:00:00+00:00",
+      "release_date": "2026-12-11T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
       "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
