@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-12T02:48:26.399506+00:00",
-  "summary": "本轮采集到 8 条近期开源资讯；palm 4 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
+  "updated_at": "2026-12-12T17:25:32.660404+00:00",
+  "summary": "本轮采集到 10 条近期开源资讯；palm 6 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
   "items": [
+    {
+      "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1neTF0MDBndG5oclR1V3pCcUdlQzVlMHkzR2M0dVBwSUc1THRNbkU1UVBPTjNOMXBPRTVVOEMyamg5dkFOcmMwNjUwM1NHdU9zTDd1cDNHVmh4YzhkYVhkR05zUQ?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-12T05:25:48+00:00",
+      "summary": "原油价格重挫逾4% 棕油价格4个月来首超柴油 e南洋",
+      "tag": "palm"
+    },
+    {
+      "title": "午后棕榈油大涨！油脂板块传来利多？ - 东方财富网",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9McHBrOTlPbnFjcm1ud2lSYXhOb3NrdFVqMDBFdDlJVy1jbTVnVlR4NkVLaGFTMUVOMzNqVHN2Z1M3c3ZzUzlJWUxsdGdCSWVDZl9KTkcyQXBETjU0V2FBazRnQkg5WUk?oc=5",
+      "source": "东方财富网",
+      "published_at": "2026-12-11T03:00:44+00:00",
+      "summary": "午后棕榈油大涨！油脂板块传来利多？ 东方财富网",
+      "tag": "palm"
+    },
     {
       "title": "库存增至370万公吨 11月棕油产量与出口同跌 - www.chinapress.com.my",
       "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOQThWbi13QlN2Z0lGZUVDZVpKOWdFN0VnMDZmS0VOcEZnZ0pZZWxPQ2pyX3VXMVNSZ1NIZkVCeVhxTlNxX2tlUlVjcF9wWEV1cVlBVEZjUXF5X1JJQUc0d21oMWFpNUxyekFzZEdNN3VUWjZCeDJ2b0RtdnVKNmlLdHg3ekJHWjI2bERSVElqdUpGYW1MTnRySWZOUFg2b21QOXItNzZKeUxLTHU1TjVfa01SMi0tU3RtUGpPRG1oeXRaT3lEQWk4YWFIUkV3TmxTYWNEN2xjd0NKTGU5a3p6d2RmUHFzcDRNWk1VeHVlSnhVSGZ0SS0xNXFLQ1VPazZwMXdoVFJCSmpmVGNRcWQ5UlJUOHU5bFRQanJ3d2ZDRTNRRkNlVWc?oc=5",
@@ -74,7 +90,7 @@
       "evidence": [
         "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
       ],
-      "count": 4,
+      "count": 6,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
