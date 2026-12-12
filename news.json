@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-11T09:34:53.698565+00:00",
-  "summary": "本轮采集到 9 条近期开源资讯；palm 5 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
+  "updated_at": "2026-12-12T02:48:26.399506+00:00",
+  "summary": "本轮采集到 8 条近期开源资讯；palm 4 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
   "items": [
+    {
+      "title": "库存增至370万公吨 11月棕油产量与出口同跌 - www.chinapress.com.my",
+      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOQThWbi13QlN2Z0lGZUVDZVpKOWdFN0VnMDZmS0VOcEZnZ0pZZWxPQ2pyX3VXMVNSZ1NIZkVCeVhxTlNxX2tlUlVjcF9wWEV1cVlBVEZjUXF5X1JJQUc0d21oMWFpNUxyekFzZEdNN3VUWjZCeDJ2b0RtdnVKNmlLdHg3ekJHWjI2bERSVElqdUpGYW1MTnRySWZOUFg2b21QOXItNzZKeUxLTHU1TjVfa01SMi0tU3RtUGpPRG1oeXRaT3lEQWk4YWFIUkV3TmxTYWNEN2xjd0NKTGU5a3p6d2RmUHFzcDRNWk1VeHVlSnhVSGZ0SS0xNXFLQ1VPazZwMXdoVFJCSmpmVGNRcWQ5UlJUOHU5bFRQanJ3d2ZDRTNRRkNlVWc?oc=5",
+      "source": "www.chinapress.com.my",
+      "published_at": "2026-12-10T11:31:21+00:00",
+      "summary": "库存增至370万公吨 11月棕油产量与出口同跌 www.chinapress.com.my",
+      "tag": "palm"
+    },
     {
       "title": "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1oVU5qY2RxYVNXUVdkZGVfT0R0aHlDTnBLajZZUUZpZElScndzX0RlZVdnZS1aa0tqcTJuSGozWkJEM3RadkZ0bTdOY3Jab2JndDhVNi11QXFWWkFaeTlub2pLNA?oc=5",
@@ -27,14 +35,6 @@
       "tag": "soy_meal"
     },
     {
-      "title": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBoWlZEcTVOaUh3OVVTV1NwdTVDZUlZY2hWOEZVWGFOeWo4NlFBYVBXelE0aUluSTlJZHk3Wi01YkltUmVfejVVZWRoamJoX2JEeFNLbVNGUGRZelJCTEE3UmNXNA?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-08T08:50:58+00:00",
-      "summary": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 e南洋",
-      "tag": "palm"
-    },
-    {
       "title": "【MPOB 8月月报前瞻】8月马棕油库存预期有望创七个月新高，为什么市场还在紧盯“厄尔尼诺”？ - 金十数据",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB1SnFXazY5S1lhRmI3dFllVHRDTS1sT0E4R0dLZXRpcnppeTBwZDBMMHlKbjRhLW9OOEV4eGc5clh2MHRTMHRBLWM1QTNZNTA?oc=5",
       "source": "金十数据",
@@ -48,14 +48,6 @@
       "source": "凤凰网",
       "published_at": "2026-12-07T12:09:09+00:00",
       "summary": "马来西亚棕榈油局月报公布 棕榈油库存预计升至367万吨 凤凰网",
-      "tag": "palm"
-    },
-    {
-      "title": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YLXNNOWx6ZTUtNGpHUk1icmRYYXFOci1BeWJxYzkxcUZhMlVmaGNpNGhnV0JZX294cHcxY0NROHJCNUZkTmM3WGhGcUw2RDBYeGtnaFREajl2RFZ6eUZfaFhYRQ?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-04T14:45:10+00:00",
-      "summary": "棕油爆仓油厂被迫停工 大马库存危机蔓延至上游 e南洋",
       "tag": "palm"
     },
     {
@@ -82,7 +74,7 @@
       "evidence": [
         "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
       ],
-      "count": 5,
+      "count": 4,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
