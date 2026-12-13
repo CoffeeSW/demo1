@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T17:25:32.660404+00:00",
-  "summary": "本轮采集到 10 条近期开源资讯；palm 6 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
+  "updated_at": "2026-12-13T06:58:50.801505+00:00",
+  "summary": "本轮采集到 11 条近期开源资讯；palm 7 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
   "items": [
     {
       "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 - e南洋",
@@ -11,11 +11,11 @@
       "tag": "palm"
     },
     {
-      "title": "午后棕榈油大涨！油脂板块传来利多？ - 东方财富网",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9McHBrOTlPbnFjcm1ud2lSYXhOb3NrdFVqMDBFdDlJVy1jbTVnVlR4NkVLaGFTMUVOMzNqVHN2Z1M3c3ZzUzlJWUxsdGdCSWVDZl9KTkcyQXBETjU0V2FBazRnQkg5WUk?oc=5",
-      "source": "东方财富网",
-      "published_at": "2026-12-11T03:00:44+00:00",
-      "summary": "午后棕榈油大涨！油脂板块传来利多？ 东方财富网",
+      "title": "2026年12月份马来西亚棕榈油MPOB报告解读 - 凤凰网",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DVmFUSi1aWldueWxOS1B5UHltdmxPRHdnLWM1dEhWTFRnRk9uanFqNzNmSGd6N3ZFQnZxQmdNcmdPLXVwT1VMRUVVZzQ?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-11T02:48:13+00:00",
+      "summary": "2026年12月份马来西亚棕榈油MPOB报告解读 凤凰网",
       "tag": "palm"
     },
     {
@@ -32,6 +32,14 @@
       "source": "e南洋",
       "published_at": "2026-12-10T07:46:01+00:00",
       "summary": "减产难抵出口下滑 棕油库存攀至370万公吨 e南洋",
+      "tag": "palm"
+    },
+    {
+      "title": "马来西亚11月毛棕榈油产量188万吨 环比下降12.73% - 观点网",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9UREVzbUlkSUF5OHE5czExZVdTdDdKemxwNXVqMTRxbE5sN0ZuRjZoTU9DT0ktSzRJX212ckh3cHFGWGl1SlVoMzF1UU1Wb1dMOU9Lc19nNjI4bTJoLXNEZWN3?oc=5",
+      "source": "观点网",
+      "published_at": "2026-12-10T05:02:54+00:00",
+      "summary": "马来西亚11月毛棕榈油产量188万吨 环比下降12.73% 观点网",
       "tag": "palm"
     },
     {
@@ -90,7 +98,7 @@
       "evidence": [
         "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
       ],
-      "count": 6,
+      "count": 7,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
