@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-13T06:58:50.801505+00:00",
-  "summary": "本轮采集到 11 条近期开源资讯；palm 7 条、soy_oil 1 条、soy_meal 1 条、macro 2 条。",
+  "updated_at": "2026-12-13T22:38:14.685532+00:00",
+  "summary": "本轮采集到 10 条近期开源资讯；palm 7 条、soy_oil 1 条、soy_meal 1 条、macro 1 条。",
   "items": [
     {
-      "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 - e南洋",
+      "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 | e南洋 - e南洋",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1neTF0MDBndG5oclR1V3pCcUdlQzVlMHkzR2M0dVBwSUc1THRNbkU1UVBPTjNOMXBPRTVVOEMyamg5dkFOcmMwNjUwM1NHdU9zTDd1cDNHVmh4YzhkYVhkR05zUQ?oc=5",
       "source": "e南洋",
       "published_at": "2026-12-12T05:25:48+00:00",
-      "summary": "原油价格重挫逾4% 棕油价格4个月来首超柴油 e南洋",
+      "summary": "原油价格重挫逾4% 棕油价格4个月来首超柴油 | e南洋 e南洋",
       "tag": "palm"
     },
     {
@@ -80,14 +80,6 @@
       "source": "EIA｜能源资讯",
       "published_at": "2026-12-01T14:00:00+00:00",
       "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation fuels between islands.",
-      "tag": "macro"
-    },
-    {
-      "title": "EIA forecasts Alaskan crude oil production to grow 13% in 2027",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68444",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-11-12T14:00:00+00:00",
-      "summary": "After decades of decline, crude oil production in Alaska is growing, driven by two projects on Alaska's North Slope. In our latest Short-Term Energy Outlook, we expect a 23,000 barrels per day (b/d) (6%) increase in 2026, followed by a 60,000 b/d (13%) rise in 2027. At a forecast 505,000 b/d in 2027, output would be the most since 2014.",
       "tag": "macro"
     }
   ],
