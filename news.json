@@ -1,39 +1,7 @@
 {
-  "updated_at": "2026-12-16T03:13:46.989510+00:00",
-  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
+  "updated_at": "2026-12-16T14:26:10.894241+00:00",
+  "summary": "本轮采集到 1 条近期开源资讯；macro 1 条。",
   "items": [
-    {
-      "title": "2026年12月份马来西亚棕榈油MPOB报告解读 - 凤凰网",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DVmFUSi1aWldueWxOS1B5UHltdmxPRHdnLWM1dEhWTFRnRk9uanFqNzNmSGd6N3ZFQnZxQmdNcmdPLXVwT1VMRUVVZzQ?oc=5",
-      "source": "凤凰网",
-      "published_at": "2026-12-11T02:48:13+00:00",
-      "summary": "2026年12月份马来西亚棕榈油MPOB报告解读 凤凰网",
-      "tag": "palm"
-    },
-    {
-      "title": "库存增至370万公吨 11月棕油产量与出口同跌 - www.chinapress.com.my",
-      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOQThWbi13QlN2Z0lGZUVDZVpKOWdFN0VnMDZmS0VOcEZnZ0pZZWxPQ2pyX3VXMVNSZ1NIZkVCeVhxTlNxX2tlUlVjcF9wWEV1cVlBVEZjUXF5X1JJQUc0d21oMWFpNUxyekFzZEdNN3VUWjZCeDJ2b0RtdnVKNmlLdHg3ekJHWjI2bERSVElqdUpGYW1MTnRySWZOUFg2b21QOXItNzZKeUxLTHU1TjVfa01SMi0tU3RtUGpPRG1oeXRaT3lEQWk4YWFIUkV3TmxTYWNEN2xjd0NKTGU5a3p6d2RmUHFzcDRNWk1VeHVlSnhVSGZ0SS0xNXFLQ1VPazZwMXdoVFJCSmpmVGNRcWQ5UlJUOHU5bFRQanJ3d2ZDRTNRRkNlVWc?oc=5",
-      "source": "www.chinapress.com.my",
-      "published_at": "2026-12-10T11:31:21+00:00",
-      "summary": "库存增至370万公吨 11月棕油产量与出口同跌 www.chinapress.com.my",
-      "tag": "palm"
-    },
-    {
-      "title": "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1oVU5qY2RxYVNXUVdkZGVfT0R0aHlDTnBLajZZUUZpZElScndzX0RlZVdnZS1aa0tqcTJuSGozWkJEM3RadkZ0bTdOY3Jab2JndDhVNi11QXFWWkFaeTlub2pLNA?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-10T07:46:01+00:00",
-      "summary": "减产难抵出口下滑 棕油库存攀至370万公吨 e南洋",
-      "tag": "palm"
-    },
-    {
-      "title": "菜油价一枝独秀，豆油偏弱震荡 - 导油网",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zRkxpU0FqYl9SVXRfakZBZ3FCN0p6cmh5c2x6VTBrWDZYaXdrVTUzY1VvbUJjU21lZDRtQUpFc1RhWkY0RmZSWndxVzJZcXJNbFRhUzVfLWtiRW96YjJoWg?oc=5",
-      "source": "导油网",
-      "published_at": "2026-12-10T03:56:20+00:00",
-      "summary": "菜油价一枝独秀，豆油偏弱震荡 导油网",
-      "tag": "soy_oil"
-    },
     {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
@@ -45,19 +13,17 @@
   ],
   "analysis": {
     "palm": {
-      "bias": "偏多线索",
-      "detail": "新闻标题/摘要出现偏多关键词，但尚未核验报告数值。",
-      "evidence": [
-        "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
-      ],
-      "count": 3,
+      "bias": "中性观察",
+      "detail": "本轮未发现足够明确的方向性新闻线索。",
+      "evidence": [],
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_meal": {
@@ -69,9 +35,11 @@
     }
   },
   "source_status": {
-    "successful_feeds": 9,
+    "successful_feeds": 8,
     "total_feeds": 9,
-    "errors": []
+    "errors": [
+      "Google News｜棕榈油: HTTPError: HTTP Error 429: Too Many Requests"
+    ]
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
