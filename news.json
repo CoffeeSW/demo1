@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-15T07:42:10.233846+00:00",
-  "summary": "本轮采集到 8 条近期开源资讯；palm 5 条、soy_oil 1 条、soy_meal 1 条、macro 1 条。",
+  "updated_at": "2026-12-16T03:13:46.989510+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
   "items": [
-    {
-      "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1neTF0MDBndG5oclR1V3pCcUdlQzVlMHkzR2M0dVBwSUc1THRNbkU1UVBPTjNOMXBPRTVVOEMyamg5dkFOcmMwNjUwM1NHdU9zTDd1cDNHVmh4YzhkYVhkR05zUQ?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-12T05:25:48+00:00",
-      "summary": "原油价格重挫逾4% 棕油价格4个月来首超柴油 e南洋",
-      "tag": "palm"
-    },
     {
       "title": "2026年12月份马来西亚棕榈油MPOB报告解读 - 凤凰网",
       "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DVmFUSi1aWldueWxOS1B5UHltdmxPRHdnLWM1dEhWTFRnRk9uanFqNzNmSGd6N3ZFQnZxQmdNcmdPLXVwT1VMRUVVZzQ?oc=5",
@@ -43,22 +35,6 @@
       "tag": "soy_oil"
     },
     {
-      "title": "豆菜粕：盘面退升水 关注8月USDA报告 - 新浪财经_金融信息服务商",
-      "url": "https://news.google.com/rss/articles/CBMirANBVV95cUxOMmF5VWowN2xNQ0pja21jdWdVT1N0VGpDcWVmQTUyV0UzblVneDZrLXplc1d0YndHbTNCeEhFcUh6ZkFIUEdtMG56a3NfR1A2UmdlRGx0SHU1Vi1CYWZyX2ZVeGNMb3UtTkY1RldVdlJ6ZmNJOGdpd1pkd05BeE0zN1JSRmY2M3A2aUxkRFFrM29sMkFQamVBamlrQURUNWtLX1Z0VEZ6dm50ODNpRktjLUx4QW5nZ3RGOWIwZ2d5U25nWmk2dWp6MEJ0aEdOZ2E0Vk5nUTNPMEVYOF8xLUtxZXdqeEtacE1kWEhScllSSnJoU3NSdlY5RjE5UjctbUxXZ21XbWkwVHR6Z3RVRjJ6NHJhMVBsaGdNNjgyVUJSdHpOM3Q2Qkh2T1BxWUM4d3djNVlDVGNTMTRfcGo4S1dQR1pkYTBKRXFUSktHXzZBU1ZwdS1xT1NfSzJ0a01ncTZfcEpzcVU5bjhvYXVOT1NOb2VHZUNxYjFoenJrTXA5cHR6YWhwd1cxbmR0ZWVMd2ZPWk1zWVB2N3pZbFNsRG45bHliZms2a2k2NWFfRw?oc=5",
-      "source": "新浪财经_金融信息服务商",
-      "published_at": "2026-12-09T01:42:21+00:00",
-      "summary": "豆菜粕：盘面退升水 关注8月USDA报告 新浪财经_金融信息服务商",
-      "tag": "soy_meal"
-    },
-    {
-      "title": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBoWlZEcTVOaUh3OVVTV1NwdTVDZUlZY2hWOEZVWGFOeWo4NlFBYVBXelE0aUluSTlJZHk3Wi01YkltUmVfejVVZWRoamJoX2JEeFNLbVNGUGRZelJCTEE3UmNXNA?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-08T08:50:58+00:00",
-      "summary": "大马棕油库存料达368万吨 中国买家却步拖累油价连跌4天 e南洋",
-      "tag": "palm"
-    },
-    {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "source": "EIA｜能源资讯",
@@ -74,7 +50,7 @@
       "evidence": [
         "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
       ],
-      "count": 5,
+      "count": 3,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
@@ -88,7 +64,7 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     }
   },
