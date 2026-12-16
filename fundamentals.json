@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T03:13:46.989510+00:00",
+  "updated_at": "2026-12-16T22:15:59.474732+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -298,7 +298,7 @@
       "label": "能源与生物柴油",
       "status": "available",
       "report_title": "EIA生物柴油产量与商业原油库存",
-      "report_date": "2026-12-09T00:00:00+00:00",
+      "report_date": "2026-12-16T00:00:00+00:00",
       "date_label": "最新数据发布日期",
       "metrics": {
         "biodiesel_production": {
@@ -312,18 +312,18 @@
           "change_label": "环比"
         },
         "commercial_crude_stocks": {
-          "value": 424555.0,
-          "previous": 422194.0,
+          "value": 422481.0,
+          "previous": 424555.0,
           "prior_year": null,
           "unit": "thousand barrels",
-          "mom_pct": 0.56,
+          "mom_pct": -0.49,
           "yoy_pct": null,
           "previous_label": "上周实际",
           "change_label": "周环比"
         }
       },
       "source_url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
-      "period_label": "生物柴油数据月 2026-09；原油库存周截至 2026-12-04",
+      "period_label": "生物柴油数据月 2026-09；原油库存周截至 2026-12-11",
       "source_name": "U.S. Energy Information Administration（EIA）",
       "bias": {
         "bias": "能源背景",
@@ -664,15 +664,15 @@
       "crude_stocks": {
         "status": "available",
         "title": "U.S. Ending Stocks excluding SPR of Crude Oil",
-        "data_week": "2026-12-04",
-        "release_date": "2026-12-09T00:00:00+00:00",
+        "data_week": "2026-12-11",
+        "release_date": "2026-12-16T00:00:00+00:00",
         "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=WCESTUS1",
         "metric": {
-          "value": 424555.0,
-          "previous": 422194.0,
+          "value": 422481.0,
+          "previous": 424555.0,
           "prior_year": null,
           "unit": "thousand barrels",
-          "mom_pct": 0.56,
+          "mom_pct": -0.49,
           "yoy_pct": null,
           "previous_label": "上周实际",
           "change_label": "周环比"
@@ -680,7 +680,7 @@
         "message": "EIA官方周度原油库存序列（不含战略石油储备）；与前一周比较。"
       },
       "title": "EIA生物柴油产量与商业原油库存",
-      "release_date": "2026-12-09T00:00:00+00:00",
+      "release_date": "2026-12-16T00:00:00+00:00",
       "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=M_EPOORDB_YNP_NUS_MBBLD",
       "message": "EIA官方公开历史序列；生物柴油为月度、商业原油库存为周度，频率不同，不直接相加或混作同一供需指标。"
     }
