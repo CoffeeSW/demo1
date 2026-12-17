@@ -1,7 +1,31 @@
 {
-  "updated_at": "2026-12-16T22:15:59.474732+00:00",
-  "summary": "本轮采集到 1 条近期开源资讯；macro 1 条。",
+  "updated_at": "2026-12-17T02:29:44.791822+00:00",
+  "summary": "本轮采集到 4 条近期开源资讯；palm 3 条、macro 1 条。",
   "items": [
+    {
+      "title": "2026年12月份马来西亚棕榈油MPOB报告解读 - 凤凰网",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DVmFUSi1aWldueWxOS1B5UHltdmxPRHdnLWM1dEhWTFRnRk9uanFqNzNmSGd6N3ZFQnZxQmdNcmdPLXVwT1VMRUVVZzQ?oc=5",
+      "source": "凤凰网",
+      "published_at": "2026-12-11T02:48:13+00:00",
+      "summary": "2026年12月份马来西亚棕榈油MPOB报告解读 凤凰网",
+      "tag": "palm"
+    },
+    {
+      "title": "库存增至370万公吨 11月棕油产量与出口同跌 - www.chinapress.com.my",
+      "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOQThWbi13QlN2Z0lGZUVDZVpKOWdFN0VnMDZmS0VOcEZnZ0pZZWxPQ2pyX3VXMVNSZ1NIZkVCeVhxTlNxX2tlUlVjcF9wWEV1cVlBVEZjUXF5X1JJQUc0d21oMWFpNUxyekFzZEdNN3VUWjZCeDJ2b0RtdnVKNmlLdHg3ekJHWjI2bERSVElqdUpGYW1MTnRySWZOUFg2b21QOXItNzZKeUxLTHU1TjVfa01SMi0tU3RtUGpPRG1oeXRaT3lEQWk4YWFIUkV3TmxTYWNEN2xjd0NKTGU5a3p6d2RmUHFzcDRNWk1VeHVlSnhVSGZ0SS0xNXFLQ1VPazZwMXdoVFJCSmpmVGNRcWQ5UlJUOHU5bFRQanJ3d2ZDRTNRRkNlVWc?oc=5",
+      "source": "www.chinapress.com.my",
+      "published_at": "2026-12-10T11:31:21+00:00",
+      "summary": "库存增至370万公吨 11月棕油产量与出口同跌 www.chinapress.com.my",
+      "tag": "palm"
+    },
+    {
+      "title": "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1oVU5qY2RxYVNXUVdkZGVfT0R0aHlDTnBLajZZUUZpZElScndzX0RlZVdnZS1aa0tqcTJuSGozWkJEM3RadkZ0bTdOY3Jab2JndDhVNi11QXFWWkFaeTlub2pLNA?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-10T07:46:01+00:00",
+      "summary": "减产难抵出口下滑 棕油库存攀至370万公吨 e南洋",
+      "tag": "palm"
+    },
     {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
@@ -13,10 +37,12 @@
   ],
   "analysis": {
     "palm": {
-      "bias": "中性观察",
-      "detail": "本轮未发现足够明确的方向性新闻线索。",
-      "evidence": [],
-      "count": 0,
+      "bias": "偏多线索",
+      "detail": "新闻标题/摘要出现偏多关键词，但尚未核验报告数值。",
+      "evidence": [
+        "减产难抵出口下滑 棕油库存攀至370万公吨 - e南洋"
+      ],
+      "count": 3,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
@@ -35,13 +61,9 @@
     }
   },
   "source_status": {
-    "successful_feeds": 6,
+    "successful_feeds": 9,
     "total_feeds": 9,
-    "errors": [
-      "Google News｜棕榈油: HTTPError: HTTP Error 429: Too Many Requests",
-      "Google News｜豆粕: HTTPError: HTTP Error 429: Too Many Requests",
-      "Google News｜原油与宏观: HTTPError: HTTP Error 429: Too Many Requests"
-    ]
+    "errors": []
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
