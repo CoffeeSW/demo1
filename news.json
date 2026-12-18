@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-18T08:33:54.525566+00:00",
-  "summary": "本轮采集到 1 条近期开源资讯；macro 1 条。",
+  "updated_at": "2026-12-18T15:16:38.976741+00:00",
+  "summary": "本轮采集到 3 条近期开源资讯；palm 2 条、macro 1 条。",
   "items": [
+    {
+      "title": "大马棕油跨界AI供应链 4年有望创造逾10亿商机 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB5R1QtWFUxV1FhY3J3T2k1VVlXZVZvbTVzMlR4dkR5RFMxM3JlS0k1RnFZdmt1dlFhSjZIb2V1MlZqQ0xnamY4LVZ1MzAxRldCY281MW1IQVFtUGp2RExra1lqMA?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-17T05:52:59+00:00",
+      "summary": "大马棕油跨界AI供应链 4年有望创造逾10亿商机 e南洋",
+      "tag": "palm"
+    },
+    {
+      "title": "原油价格重挫逾4% 棕油价格4个月来首超柴油 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1neTF0MDBndG5oclR1V3pCcUdlQzVlMHkzR2M0dVBwSUc1THRNbkU1UVBPTjNOMXBPRTVVOEMyamg5dkFOcmMwNjUwM1NHdU9zTDd1cDNHVmh4YzhkYVhkR05zUQ?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-12T05:25:48+00:00",
+      "summary": "原油价格重挫逾4% 棕油价格4个月来首超柴油 e南洋",
+      "tag": "palm"
+    },
     {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
@@ -16,7 +32,7 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 0,
+      "count": 2,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
