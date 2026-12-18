@@ -1,15 +1,7 @@
 {
-  "updated_at": "2026-12-17T15:24:22.080619+00:00",
-  "summary": "本轮采集到 2 条近期开源资讯；palm 1 条、macro 1 条。",
+  "updated_at": "2026-12-18T08:33:54.525566+00:00",
+  "summary": "本轮采集到 1 条近期开源资讯；macro 1 条。",
   "items": [
-    {
-      "title": "2026年12月份马来西亚棕榈油MPOB报告解读 - 凤凰网",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1DVmFUSi1aWldueWxOS1B5UHltdmxPRHdnLWM1dEhWTFRnRk9uanFqNzNmSGd6N3ZFQnZxQmdNcmdPLXVwT1VMRUVVZzQ?oc=5",
-      "source": "凤凰网",
-      "published_at": "2026-12-11T02:48:13+00:00",
-      "summary": "2026年12月份马来西亚棕榈油MPOB报告解读 凤凰网",
-      "tag": "palm"
-    },
     {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
@@ -24,7 +16,7 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
