@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T07:45:38.620645+00:00",
-  "summary": "本轮采集到 2 条近期开源资讯；palm 1 条、macro 1 条。",
+  "updated_at": "2026-12-19T17:51:24.189601+00:00",
+  "summary": "本轮采集到 3 条近期开源资讯；palm 2 条、macro 1 条。",
   "items": [
     {
       "title": "【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ - 金十数据",
@@ -8,6 +8,14 @@
       "source": "金十数据",
       "published_at": "2026-12-18T09:11:59+00:00",
       "summary": "【MPOB 10月月报前瞻】出口预期暴增四成仍挡不住库存创新高，马棕油何时才能走出“累库泥潭”？ 金十数据",
+      "tag": "palm"
+    },
+    {
+      "title": "棕油库存高企 印尼盾贬值 联合马六甲遭逆市降级 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBvM0Y1WUFnam94OFI4czh2MjRyNDI1Zll0WllqeUVYQ21rV2UyeWN1dW9IaDZaTS12SVpNRThXakZFUXAzUGEzeE1ybDhraGxCUW5IQm95UkxfUlp5aHFDMk5oUQ?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-17T07:58:38+00:00",
+      "summary": "棕油库存高企 印尼盾贬值 联合马六甲遭逆市降级 e南洋",
       "tag": "palm"
     },
     {
@@ -24,7 +32,7 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 2,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
