@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T19:48:22.249326+00:00",
+  "updated_at": "2026-12-19T02:01:33.636172+00:00",
   "summary": "本轮采集到 3 条近期开源资讯；palm 2 条、macro 1 条。",
   "items": [
     {
@@ -51,9 +51,11 @@
     }
   },
   "source_status": {
-    "successful_feeds": 9,
+    "successful_feeds": 8,
     "total_feeds": 9,
-    "errors": []
+    "errors": [
+      "Google News｜USDA大豆与油籽: HTTPError: HTTP Error 429: Too Many Requests"
+    ]
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
