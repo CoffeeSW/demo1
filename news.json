@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-21T16:08:44.620202+00:00",
-  "summary": "本轮采集到 4 条近期开源资讯；palm 3 条、macro 1 条。",
+  "updated_at": "2026-12-22T17:44:09.772570+00:00",
+  "summary": "本轮采集到 6 条近期开源资讯；soy_oil 1 条、soy_meal 1 条、palm 3 条、macro 1 条。",
   "items": [
+    {
+      "title": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变_外汇动态报道 - 汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uMWhRZXcyenFPVEdtMEZuRjJhQWp1U1BsZXMtcloyZHE2ZU1EdFhQZkYyU3dMRHBpZVFlMHg5YldMYzlKRWFOY25Rd2hNMWRXTHRjSnB3VVNKdw?oc=5",
+      "source": "汇通财经",
+      "published_at": "2026-12-22T16:12:24+00:00",
+      "summary": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变_外汇动态报道 汇通财经",
+      "tag": "soy_oil"
+    },
+    {
+      "title": "黄金回调，豆粕强势：申万期货早间评论-20261222 - 同花顺财经",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OTjhVSVlxSVhZNFJiQTZCZ1dnbFpqNWY3TkpzZzd0endLUnJzeTV4dTlXLWtRc1FBdEthSC1xUUFhckJQR09JS0c5aTVxSjVIdEFfeDJQVkhpRGNUa2VFbF9B?oc=5",
+      "source": "同花顺财经",
+      "published_at": "2026-12-22T04:53:08+00:00",
+      "summary": "黄金回调，豆粕强势：申万期货早间评论-20261222 同花顺财经",
+      "tag": "soy_meal"
+    },
     {
       "title": "油脂有“料”：去库预期升温，棕榈油反弹但高度受限 - 同花顺财经",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFByOF9peGMyM180dndKVnNjZldyV0xGdUQ1blhiajhhM3VhOVU4WWdvMkpJYWljaXNqQk5TRkVZSkpqWmU5R3NiYjV5ZHR5RFJiWmh3TU1oaW5CT1c3ZEluX1F3?oc=5",
@@ -47,21 +63,24 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 0,
+      "count": 1,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_meal": {
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 0,
+      "count": 1,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     }
   },
   "source_status": {
-    "successful_feeds": 9,
+    "successful_feeds": 7,
     "total_feeds": 9,
-    "errors": []
+    "errors": [
+      "USDA NASS｜农业报告: HTTPError: HTTP Error 403: Forbidden",
+      "USDA NASS｜新闻: HTTPError: HTTP Error 403: Forbidden"
+    ]
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
