@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-22T17:44:09.772570+00:00",
+  "updated_at": "2026-12-22T22:29:11.580599+00:00",
   "summary": "本轮采集到 6 条近期开源资讯；soy_oil 1 条、soy_meal 1 条、palm 3 条、macro 1 条。",
   "items": [
     {
-      "title": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变_外汇动态报道 - 汇通财经",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uMWhRZXcyenFPVEdtMEZuRjJhQWp1U1BsZXMtcloyZHE2ZU1EdFhQZkYyU3dMRHBpZVFlMHg5YldMYzlKRWFOY25Rd2hNMWRXTHRjSnB3VVNKdw?oc=5",
+      "title": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变 - 汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9paU9uYV8zZkxfdTEtTEZHeXlrS0ttS29RM0c3dk5fbWx2REZ3R014dktqU1Ewb0x6R09iYzFrU1UwdDhIZ2hoRzItZF83WENpRG1Ic3g4N3FRNkE?oc=5",
       "source": "汇通财经",
-      "published_at": "2026-12-22T16:12:24+00:00",
-      "summary": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变_外汇动态报道 汇通财经",
+      "published_at": "2026-12-22T16:12:00+00:00",
+      "summary": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变 汇通财经",
       "tag": "soy_oil"
     },
     {
@@ -75,12 +75,9 @@
     }
   },
   "source_status": {
-    "successful_feeds": 7,
+    "successful_feeds": 9,
     "total_feeds": 9,
-    "errors": [
-      "USDA NASS｜农业报告: HTTPError: HTTP Error 403: Forbidden",
-      "USDA NASS｜新闻: HTTPError: HTTP Error 403: Forbidden"
-    ]
+    "errors": []
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
