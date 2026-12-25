@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T07:54:18.500620+00:00",
-  "summary": "本轮采集到 6 条近期开源资讯；soy_oil 1 条、palm 3 条、soy_meal 1 条、macro 1 条。",
+  "updated_at": "2026-12-25T00:50:37.706564+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；soy_oil 1 条、palm 3 条、macro 1 条。",
   "items": [
     {
       "title": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变 - 汇通财经",
@@ -17,14 +17,6 @@
       "published_at": "2026-12-22T09:30:58+00:00",
       "summary": "棕榈油不够用了？印尼生物柴油战略遇考 腾讯新闻",
       "tag": "palm"
-    },
-    {
-      "title": "黄金回调，豆粕强势：申万期货早间评论-20261222 - 同花顺财经",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OTjhVSVlxSVhZNFJiQTZCZ1dnbFpqNWY3TkpzZzd0endLUnJzeTV4dTlXLWtRc1FBdEthSC1xUUFhckJQR09JS0c5aTVxSjVIdEFfeDJQVkhpRGNUa2VFbF9B?oc=5",
-      "source": "同花顺财经",
-      "published_at": "2026-12-22T04:53:08+00:00",
-      "summary": "黄金回调，豆粕强势：申万期货早间评论-20261222 同花顺财经",
-      "tag": "soy_meal"
     },
     {
       "title": "油脂有“料”：去库预期升温，棕榈油反弹但高度受限 - 同花顺财经",
@@ -70,7 +62,7 @@
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     }
   },
