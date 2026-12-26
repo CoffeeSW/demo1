@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T05:40:02.202775+00:00",
+  "updated_at": "2026-12-26T11:55:31.248863+00:00",
   "summary": "本轮采集到 6 条近期开源资讯；palm 3 条、soy_oil 1 条、soy_meal 1 条、macro 1 条。",
   "items": [
     {
@@ -27,20 +27,20 @@
       "tag": "soy_oil"
     },
     {
+      "title": "棕榈油不够用了？印尼生物柴油战略遇考 - 腾讯新闻",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1bVN6VDdWRHkwYnlUSXktSHJjN3ZKMkJyRmQxRWctM2N1ZWpxVjlERzlCUVZsX3c1akxUampJcWNIck9jVnR2d3ZpLURObENZMk54ajB3?oc=5",
+      "source": "腾讯新闻",
+      "published_at": "2026-12-22T09:30:58+00:00",
+      "summary": "棕榈油不够用了？印尼生物柴油战略遇考 腾讯新闻",
+      "tag": "palm"
+    },
+    {
       "title": "黄金回调，豆粕强势：申万期货早间评论-20261222 - 同花顺财经",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OTjhVSVlxSVhZNFJiQTZCZ1dnbFpqNWY3TkpzZzd0endLUnJzeTV4dTlXLWtRc1FBdEthSC1xUUFhckJQR09JS0c5aTVxSjVIdEFfeDJQVkhpRGNUa2VFbF9B?oc=5",
       "source": "同花顺财经",
       "published_at": "2026-12-22T04:53:08+00:00",
       "summary": "黄金回调，豆粕强势：申万期货早间评论-20261222 同花顺财经",
       "tag": "soy_meal"
-    },
-    {
-      "title": "油脂有“料”：去库预期升温，棕榈油反弹但高度受限 - 同花顺财经",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFByOF9peGMyM180dndKVnNjZldyV0xGdUQ1blhiajhhM3VhOVU4WWdvMkpJYWljaXNqQk5TRkVZSkpqWmU5R3NiYjV5ZHR5RFJiWmh3TU1oaW5CT1c3ZEluX1F3?oc=5",
-      "source": "同花顺财经",
-      "published_at": "2026-12-21T07:54:06+00:00",
-      "summary": "油脂有“料”：去库预期升温，棕榈油反弹但高度受限 同花顺财经",
-      "tag": "palm"
     },
     {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
