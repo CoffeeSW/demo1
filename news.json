@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-27T17:58:48.830481+00:00",
-  "summary": "本轮采集到 4 条近期开源资讯；palm 2 条、soy_oil 1 条、macro 1 条。",
+  "updated_at": "2026-12-28T08:53:05.696280+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
   "items": [
+    {
+      "title": "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZnI1U1pFLU9Cd3FpQWFKU0tScGN1Q0VRY01NT3lyWi1GN1dCSlF3NWFEZV9GX2J2SUFlbzZHOTNYWmdoUDNkaWxfX1ZqMVM2d1dJbXE0VFVXZ0VwYkNLZDRHdm80bWJVNVpreHh5NXI3c21TS2tkMXJ0NW50ZDd0ZW9pbGZ2R002WUV6Yw?oc=5",
+      "source": "新浪财经",
+      "published_at": "2026-12-28T06:35:09+00:00",
+      "summary": "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 新浪财经",
+      "tag": "palm"
+    },
     {
       "title": "棕榈油强势领涨，豆菜油紧随其后 - 导油网",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5aNjhSbU5mNGtEdlptMnhURFhTRHZURFByeW5zVEt1Vk8wYUtPbFE3SXNkb3J0NFFQVW9zQUwwd2RKRGNyV3pQa2o4aE9BR2lHYk5VQXREVDZwN2JxQXY5MA?oc=5",
@@ -37,10 +45,12 @@
   ],
   "analysis": {
     "palm": {
-      "bias": "中性观察",
-      "detail": "本轮未发现足够明确的方向性新闻线索。",
-      "evidence": [],
-      "count": 2,
+      "bias": "偏多线索",
+      "detail": "新闻标题/摘要出现偏多关键词，但尚未核验报告数值。",
+      "evidence": [
+        "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
+      ],
+      "count": 3,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
