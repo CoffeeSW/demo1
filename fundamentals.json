@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T00:50:37.706564+00:00",
+  "updated_at": "2026-12-28T01:48:44.211727+00:00",
   "commodities": {
     "soybeans": {
       "label": "美国大豆",
@@ -334,10 +334,10 @@
       "yoy_label": "同比"
     },
     "palm": {
-      "status": "stale",
+      "status": "available",
       "report_month": "2026-11",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
-      "release_date": "2026-12-24T00:00:00+00:00",
+      "release_date": "2026-12-28T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
       "article_url": "https://bepi.mpob.gov.my/index.php/monthly-release/341-monthly-release-2026/1256-november-2026",
@@ -403,7 +403,7 @@
           "change_label": "环比"
         }
       },
-      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。",
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。",
       "label": "马来西亚棕榈油",
       "bias": {
         "bias": "多空分化",
@@ -553,7 +553,7 @@
           "change_label": "环比"
         }
       },
-      "report_date": "2026-12-24T00:00:00+00:00",
+      "report_date": "2026-12-28T00:00:00+00:00",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11"
     }
   ],
@@ -567,13 +567,13 @@
       "message": "WASDE数据来自USDA ESMIS发布文件；数值为报告原表口径。"
     },
     "mpob": {
-      "status": "stale",
+      "status": "available",
       "title": "Performance of the Malaysian Palm Oil Industry, 2026-11",
       "report_month": "2026-11",
-      "release_date": "2026-12-24T00:00:00+00:00",
+      "release_date": "2026-12-28T00:00:00+00:00",
       "date_label": "官方统计表打印日期",
       "url": "https://bepi.mpob.gov.my/stat/web_report1.php?val=202675&val1=11",
-      "message": "本轮未取得新的MPOB统计表，暂时保留上次成功读取的数据。"
+      "message": "MPOB官方月度统计表；(p)为初步值，后续月份可能修订。"
     },
     "nass_crop_progress": {
       "status": "available",
@@ -691,7 +691,7 @@
   },
   "source_status": {
     "wasde": "available",
-    "mpob": "stale",
+    "mpob": "available",
     "nass_crop_progress": "available",
     "nass_crop_production": "available",
     "export_sales": "link_only",
