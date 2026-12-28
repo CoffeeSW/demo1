@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-28T08:53:05.696280+00:00",
-  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
+  "updated_at": "2026-12-28T19:34:53.026845+00:00",
+  "summary": "本轮采集到 6 条近期开源资讯；palm 4 条、soy_oil 1 条、macro 1 条。",
   "items": [
+    {
+      "title": "节日需求与库存回落预期共振，棕榈油三连涨背后的供需博弈 - 汇通财经",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nNE4wVVRkTFFKNXVZSV9aNGZ2RXBCS1B4RkdsWl9oSDlaVUQyM0V1eDFMblFFejNhdjdILVlQVmNZVlhBaDIyMWNFUkk1Y3UzMFBHT01SdmNDVm8?oc=5",
+      "source": "汇通财经",
+      "published_at": "2026-12-28T12:23:00+00:00",
+      "summary": "节日需求与库存回落预期共振，棕榈油三连涨背后的供需博弈 汇通财经",
+      "tag": "palm"
+    },
     {
       "title": "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经",
       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZnI1U1pFLU9Cd3FpQWFKU0tScGN1Q0VRY01NT3lyWi1GN1dCSlF3NWFEZV9GX2J2SUFlbzZHOTNYWmdoUDNkaWxfX1ZqMVM2d1dJbXE0VFVXZ0VwYkNLZDRHdm80bWJVNVpreHh5NXI3c21TS2tkMXJ0NW50ZDd0ZW9pbGZ2R002WUV6Yw?oc=5",
@@ -50,7 +58,7 @@
       "evidence": [
         "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
       ],
-      "count": 3,
+      "count": 4,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
