@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T19:34:53.026845+00:00",
-  "summary": "本轮采集到 6 条近期开源资讯；palm 4 条、soy_oil 1 条、macro 1 条。",
+  "updated_at": "2026-12-29T02:35:11.054668+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
   "items": [
     {
       "title": "节日需求与库存回落预期共振，棕榈油三连涨背后的供需博弈 - 汇通财经",
@@ -35,14 +35,6 @@
       "tag": "soy_oil"
     },
     {
-      "title": "棕榈油不够用了？印尼生物柴油战略遇考 - 腾讯新闻",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1bVN6VDdWRHkwYnlUSXktSHJjN3ZKMkJyRmQxRWctM2N1ZWpxVjlERzlCUVZsX3c1akxUampJcWNIck9jVnR2d3ZpLURObENZMk54ajB3?oc=5",
-      "source": "腾讯新闻",
-      "published_at": "2026-12-22T09:30:58+00:00",
-      "summary": "棕榈油不够用了？印尼生物柴油战略遇考 腾讯新闻",
-      "tag": "palm"
-    },
-    {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "source": "EIA｜能源资讯",
@@ -58,7 +50,7 @@
       "evidence": [
         "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
       ],
-      "count": 4,
+      "count": 3,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
