@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-29T02:35:11.054668+00:00",
-  "summary": "本轮采集到 5 条近期开源资讯；palm 3 条、soy_oil 1 条、macro 1 条。",
+  "updated_at": "2026-12-29T17:40:26.064780+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；palm 4 条、macro 1 条。",
   "items": [
+    {
+      "title": "棕油安全新规元旦上路 大马须拼品质抢攻高端 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TVVQ1dG5nam1MTlRKQU9KWFVSX0pBWVZvd1J3enIyQmpxT3d6bG5IQk1zV0cyeWt0NS1Ba0ZrdFlyRmVHamoxQlRjSFJVSkxCZkxmOXZGNF9PeXZyX0lKTWln?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-29T07:38:06+00:00",
+      "summary": "棕油安全新规元旦上路 大马须拼品质抢攻高端 e南洋",
+      "tag": "palm"
+    },
     {
       "title": "节日需求与库存回落预期共振，棕榈油三连涨背后的供需博弈 - 汇通财经",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9nNE4wVVRkTFFKNXVZSV9aNGZ2RXBCS1B4RkdsWl9oSDlaVUQyM0V1eDFMblFFejNhdjdILVlQVmNZVlhBaDIyMWNFUkk1Y3UzMFBHT01SdmNDVm8?oc=5",
@@ -27,14 +35,6 @@
       "tag": "palm"
     },
     {
-      "title": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变 - 汇通财经",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9paU9uYV8zZkxfdTEtTEZHeXlrS0ttS29RM0c3dk5fbWx2REZ3R014dktqU1Ewb0x6R09iYzFrU1UwdDhIZ2hoRzItZF83WENpRG1Ic3g4N3FRNkE?oc=5",
-      "source": "汇通财经",
-      "published_at": "2026-12-22T16:12:00+00:00",
-      "summary": "巴西提高生物柴油掺混比例，豆油压榨与豆粕出口格局生变 汇通财经",
-      "tag": "soy_oil"
-    },
-    {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "source": "EIA｜能源资讯",
@@ -50,14 +50,14 @@
       "evidence": [
         "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
       ],
-      "count": 3,
+      "count": 4,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
       "bias": "中性观察",
       "detail": "本轮未发现足够明确的方向性新闻线索。",
       "evidence": [],
-      "count": 1,
+      "count": 0,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_meal": {
