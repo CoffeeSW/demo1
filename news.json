@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-30T10:36:42.547663+00:00",
-  "summary": "本轮采集到 6 条近期开源资讯；palm 5 条、macro 1 条。",
+  "updated_at": "2026-12-30T17:58:19.197398+00:00",
+  "summary": "本轮采集到 7 条近期开源资讯；macro 2 条、palm 5 条。",
   "items": [
+    {
+      "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68684",
+      "source": "EIA｜能源资讯",
+      "published_at": "2026-12-30T14:00:00+00:00",
+      "summary": "Pipelines that move crude oil produced in Saudi Arabia, the United Arab Emirates (UAE), and Iraq while avoiding the Strait of Hormuz have served as vital outlets for transporting crude oil out of the Middle East since March 2026. Several pipelines move crude oil to the ports of Yanbu, Saudi Arabia; Fujairah, United Arab Emirates; and Ceyhan, Türkiye. Shipments from these ports more than doubled from about 2.4 million barrels per day (b/d) in 2025 to an average of about 5.5 million b/d from March through November 20",
+      "tag": "macro"
+    },
     {
       "title": "库存爆满油厂减少收购 棕油局:影响仅限部分地区 - e南洋",
       "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9FQmVaTWF5NmtmWUVQa2ZtcFNQRkFjYm9tU1F4eFJ4WGwyZ08wUFF0ZXNKV0JmWGtKLWhnWXZqZ1BZVVdvR2hxZEVRS0JYZUhFXzNnOFZwRGY0WURneHRzOVZNZw?oc=5",
