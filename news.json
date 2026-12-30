@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29T17:40:26.064780+00:00",
-  "summary": "本轮采集到 5 条近期开源资讯；palm 4 条、macro 1 条。",
+  "updated_at": "2026-12-30T10:36:42.547663+00:00",
+  "summary": "本轮采集到 6 条近期开源资讯；palm 5 条、macro 1 条。",
   "items": [
     {
-      "title": "棕油安全新规元旦上路 大马须拼品质抢攻高端 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TVVQ1dG5nam1MTlRKQU9KWFVSX0pBWVZvd1J3enIyQmpxT3d6bG5IQk1zV0cyeWt0NS1Ba0ZrdFlyRmVHamoxQlRjSFJVSkxCZkxmOXZGNF9PeXZyX0lKTWln?oc=5",
+      "title": "库存爆满油厂减少收购 棕油局:影响仅限部分地区 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9FQmVaTWF5NmtmWUVQa2ZtcFNQRkFjYm9tU1F4eFJ4WGwyZ08wUFF0ZXNKV0JmWGtKLWhnWXZqZ1BZVVdvR2hxZEVRS0JYZUhFXzNnOFZwRGY0WURneHRzOVZNZw?oc=5",
       "source": "e南洋",
-      "published_at": "2026-12-29T07:38:06+00:00",
-      "summary": "棕油安全新规元旦上路 大马须拼品质抢攻高端 e南洋",
+      "published_at": "2026-12-30T03:30:24+00:00",
+      "summary": "库存爆满油厂减少收购 棕油局:影响仅限部分地区 e南洋",
       "tag": "palm"
     },
     {
@@ -27,11 +27,19 @@
       "tag": "palm"
     },
     {
-      "title": "棕榈油强势领涨，豆菜油紧随其后 - 导油网",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5aNjhSbU5mNGtEdlptMnhURFhTRHZURFByeW5zVEt1Vk8wYUtPbFE3SXNkb3J0NFFQVW9zQUwwd2RKRGNyV3pQa2o4aE9BR2lHYk5VQXREVDZwN2JxQXY5MA?oc=5",
-      "source": "导油网",
-      "published_at": "2026-12-25T01:00:57+00:00",
-      "summary": "棕榈油强势领涨，豆菜油紧随其后 导油网",
+      "title": "库存微减棕油价看涨| e南洋 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5TcHl1dHdaWGQ2NVRqWHU4NV9TNDhkcmtONDVmOWQ4UWVJbkdaYmxDWEwyd0g4NVBjRjIwVnpiSDJiQzlDMXNtcnV3?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-27T16:00:00+00:00",
+      "summary": "库存微减棕油价看涨| e南洋 e南洋",
+      "tag": "palm"
+    },
+    {
+      "title": "印尼棕油输欧盟享出口征费豁免 大马出口竞争压力料加剧 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBIWWU4NVlQbWdaWGxMQ0RaMjVMSDhZQTdHTUZ0a196RjlJb2RRbmQ4YlJ5emp5RHYyVS1aaTk5bWlZNUxOc2VnT1MzWkU2N1VzeUJvdm5JMkRZQWhmUnhmTl9tRQ?oc=5",
+      "source": "e南洋",
+      "published_at": "2026-12-26T09:17:50+00:00",
+      "summary": "印尼棕油输欧盟享出口征费豁免 大马出口竞争压力料加剧 e南洋",
       "tag": "palm"
     },
     {
@@ -50,7 +58,7 @@
       "evidence": [
         "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
       ],
-      "count": 4,
+      "count": 5,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
