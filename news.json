@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T03:43:26.522966+00:00",
-  "summary": "本轮采集到 7 条近期开源资讯；macro 2 条、palm 5 条。",
+  "updated_at": "2026-12-31T11:37:47.765541+00:00",
+  "summary": "本轮采集到 6 条近期开源资讯；macro 2 条、palm 4 条。",
   "items": [
     {
       "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
@@ -11,11 +11,11 @@
       "tag": "macro"
     },
     {
-      "title": "库存爆满油厂减少收购 棕油局:影响仅限部分地区 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9FQmVaTWF5NmtmWUVQa2ZtcFNQRkFjYm9tU1F4eFJ4WGwyZ08wUFF0ZXNKV0JmWGtKLWhnWXZqZ1BZVVdvR2hxZEVRS0JYZUhFXzNnOFZwRGY0WURneHRzOVZNZw?oc=5",
+      "title": "棕油安全新规元旦上路 大马须拼品质抢攻高端 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TVVQ1dG5nam1MTlRKQU9KWFVSX0pBWVZvd1J3enIyQmpxT3d6bG5IQk1zV0cyeWt0NS1Ba0ZrdFlyRmVHamoxQlRjSFJVSkxCZkxmOXZGNF9PeXZyX0lKTWln?oc=5",
       "source": "e南洋",
-      "published_at": "2026-12-30T03:30:24+00:00",
-      "summary": "库存爆满油厂减少收购 棕油局:影响仅限部分地区 e南洋",
+      "published_at": "2026-12-29T07:38:06+00:00",
+      "summary": "棕油安全新规元旦上路 大马须拼品质抢攻高端 e南洋",
       "tag": "palm"
     },
     {
@@ -43,14 +43,6 @@
       "tag": "palm"
     },
     {
-      "title": "印尼棕油输欧盟享出口征费豁免 大马出口竞争压力料加剧 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBIWWU4NVlQbWdaWGxMQ0RaMjVMSDhZQTdHTUZ0a196RjlJb2RRbmQ4YlJ5emp5RHYyVS1aaTk5bWlZNUxOc2VnT1MzWkU2N1VzeUJvdm5JMkRZQWhmUnhmTl9tRQ?oc=5",
-      "source": "e南洋",
-      "published_at": "2026-12-26T09:17:50+00:00",
-      "summary": "印尼棕油输欧盟享出口征费豁免 大马出口竞争压力料加剧 e南洋",
-      "tag": "palm"
-    },
-    {
       "title": "Hawaii imports fuel to supplement its lone oil refinery",
       "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
       "source": "EIA｜能源资讯",
@@ -66,7 +58,7 @@
       "evidence": [
         "棕榈油：减产有待兑现与B50刚需共振，远月估值重心或有上移 - 新浪财经"
       ],
-      "count": 5,
+      "count": 4,
       "caveat": "新闻关键词仅用于线索筛选；供需判断以官方数据区为准。"
     },
     "soy_oil": {
