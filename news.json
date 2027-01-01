@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T11:37:47.765541+00:00",
-  "summary": "本轮采集到 6 条近期开源资讯；macro 2 条、palm 4 条。",
+  "updated_at": "2027-01-01T14:08:14.494525+00:00",
+  "summary": "本轮采集到 5 条近期开源资讯；macro 1 条、palm 4 条。",
   "items": [
     {
       "title": "Pipelines bypassing Strait of Hormuz provide critical outlets for Middle East crude oil",
@@ -35,20 +35,12 @@
       "tag": "palm"
     },
     {
-      "title": "库存微减棕油价看涨| e南洋 - e南洋",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5TcHl1dHdaWGQ2NVRqWHU4NV9TNDhkcmtONDVmOWQ4UWVJbkdaYmxDWEwyd0g4NVBjRjIwVnpiSDJiQzlDMXNtcnV3?oc=5",
+      "title": "库存微减 棕油价看涨 - e南洋",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lTUVGYnVFcFV6NU14ZFpzWEJOdGstcVBXODBXcDNnanJMLU8tQ1l2ZVZBdVR4MEdnNFV6OFBkVEV5aUR2eTBvbHl6czctSUJpc2lyU0xkX1NZNWpvUVBHdXJ0Yw?oc=5",
       "source": "e南洋",
       "published_at": "2026-12-27T16:00:00+00:00",
-      "summary": "库存微减棕油价看涨| e南洋 e南洋",
+      "summary": "库存微减 棕油价看涨 e南洋",
       "tag": "palm"
-    },
-    {
-      "title": "Hawaii imports fuel to supplement its lone oil refinery",
-      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68545",
-      "source": "EIA｜能源资讯",
-      "published_at": "2026-12-01T14:00:00+00:00",
-      "summary": "Hawaii has limited in-state refining capacity and is geographically isolated, making it reliant on maritime movements to import crude oil and transportation fuels, particularly jet fuel. Marine movements aren't just critical for supplying the state—they also move transportation fuels between islands.",
-      "tag": "macro"
     }
   ],
   "analysis": {
@@ -77,9 +69,12 @@
     }
   },
   "source_status": {
-    "successful_feeds": 9,
+    "successful_feeds": 7,
     "total_feeds": 9,
-    "errors": []
+    "errors": [
+      "USDA NASS｜农业报告: HTTPError: HTTP Error 403: Forbidden",
+      "USDA NASS｜新闻: HTTPError: HTTP Error 403: Forbidden"
+    ]
   },
   "method": "公开RSS采集 + 标题/摘要关键词筛选；不将新闻关键词视为已核验供需数据。",
   "official_links": [
